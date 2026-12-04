@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Reveal } from "@/components/Reveal";
 import { ServiceCta } from "@/components/ServiceCta";
@@ -123,9 +124,10 @@ export default function ServicesPage() {
               <li key={page.slug}>
                 <Link
                   href={`/services/${page.slug}`}
-                  className="text-sm font-semibold text-brass underline decoration-heat/60 underline-offset-4 hover:text-ink"
+                  className="group/arrow inline-flex items-center gap-1.5 text-sm font-semibold text-brass underline decoration-heat/60 underline-offset-4 hover:text-ink"
                 >
-                  {page.title} →
+                  {page.title}
+                  <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform group-hover/arrow:translate-x-0.5" />
                 </Link>
               </li>
             ))}

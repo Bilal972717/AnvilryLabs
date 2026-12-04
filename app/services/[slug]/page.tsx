@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
@@ -190,9 +191,10 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                       <li key={item.slug}>
                         <Link
                           href={`/services/${item.slug}`}
-                          className="text-sm font-semibold text-brass underline decoration-heat/60 underline-offset-4 hover:text-ink"
+                          className="group/arrow inline-flex items-center gap-1.5 text-sm font-semibold text-brass underline decoration-heat/60 underline-offset-4 hover:text-ink"
                         >
-                          {item.title} →
+                          {item.title}
+                          <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform group-hover/arrow:translate-x-0.5" />
                         </Link>
                       </li>
                     ))}
@@ -209,9 +211,10 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                       <li key={item.slug}>
                         <Link
                           href={`/journal/${item.slug}`}
-                          className="text-sm font-semibold text-brass underline decoration-heat/60 underline-offset-4 hover:text-ink"
+                          className="group/arrow inline-flex items-center gap-1.5 text-sm font-semibold text-brass underline decoration-heat/60 underline-offset-4 hover:text-ink"
                         >
-                          {item.title} →
+                          {item.title}
+                          <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform group-hover/arrow:translate-x-0.5" />
                         </Link>
                       </li>
                     ))}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Reveal } from "@/components/Reveal";
 import { journalArticles } from "@/lib/journal";
@@ -59,9 +60,10 @@ export default function JournalPage() {
               </p>
               <Link
                 href={`/journal/${article.slug}`}
-                className="mt-5 inline-flex text-sm font-semibold text-brass underline decoration-heat/60 underline-offset-4 hover:text-ink"
+                className="mt-5 group/arrow inline-flex items-center gap-1.5 text-sm font-semibold text-brass underline decoration-heat/60 underline-offset-4 hover:text-ink"
               >
-                Read article →
+                Read article
+                <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform group-hover/arrow:translate-x-0.5" />
               </Link>
             </Reveal>
           ))}

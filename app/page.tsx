@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Clock,
+  ShieldCheck,
+  Target,
+  Users,
+} from "lucide-react";
 import Script from "next/script";
 import { AuditTrigger } from "@/components/AuditTrigger";
 import { ConsultationTrigger } from "@/components/ConsultationTrigger";
@@ -44,46 +52,78 @@ const audiences = [
   },
 ];
 
-const services = [
+const serviceLines = [
   {
+    n: "01",
     line: "Bespoke",
-    title: "Custom software",
-    body: "Web apps and platforms shaped around how your business works.",
+    tagline: "Designed and engineered from scratch, around how you work.",
+    href: "/services/bespoke-builds",
+    items: [
+      {
+        title: "Custom software",
+        body: "Web apps and platforms shaped around how your business works.",
+        href: "/services/custom-software",
+      },
+      {
+        title: "Web development",
+        body: "Fast, secure websites, designed and engineered from scratch.",
+        href: "/services/web-development",
+      },
+      {
+        title: "App development",
+        body: "iOS and Android apps, from idea to the stores.",
+        href: "/services/app-development",
+      },
+    ],
   },
   {
-    line: "Bespoke",
-    title: "Web development",
-    body: "Fast, secure websites, designed and engineered from scratch.",
-  },
-  {
-    line: "Bespoke",
-    title: "App development",
-    body: "iOS and Android apps, from idea to the stores.",
-  },
-  {
+    n: "02",
     line: "Accelerated",
-    title: "Template-based builds",
-    body: "A polished launch in weeks, tailored to your brand.",
+    tagline: "Launch in weeks without looking like everyone else.",
+    href: "/services/accelerated-builds",
+    items: [
+      {
+        title: "Template-based builds",
+        body: "A polished launch in weeks, tailored to your brand.",
+        href: "/services/accelerated-builds",
+      },
+    ],
   },
   {
+    n: "03",
     line: "Managed",
-    title: "CMS-based builds",
-    body: "Sites your team can run, with training and support.",
+    tagline: "Platforms your team runs day to day, with us behind them.",
+    href: "/services/managed-platforms",
+    items: [
+      {
+        title: "CMS-based builds",
+        body: "Sites your team can run, with training and support.",
+        href: "/services/cms-builds",
+      },
+      {
+        title: "Ecommerce stores",
+        body: "Stores built for speed, conversion and easy management.",
+        href: "/services/ecommerce",
+      },
+    ],
   },
   {
-    line: "Managed",
-    title: "Ecommerce stores",
-    body: "Stores built for speed, conversion and easy management.",
-  },
-  {
+    n: "04",
     line: "Findability",
-    title: "SEO",
-    body: "Technical audits, on-page work and content strategy.",
-  },
-  {
-    line: "Findability",
-    title: "Reporting",
-    body: "Monthly numbers in plain language, with next steps.",
+    tagline: "Being found, and knowing what it is worth.",
+    href: "/services/findability",
+    items: [
+      {
+        title: "SEO",
+        body: "Technical audits, on-page work and content strategy.",
+        href: "/services/findability",
+      },
+      {
+        title: "Reporting",
+        body: "Monthly numbers in plain language, with next steps.",
+        href: "/services/findability",
+      },
+    ],
   },
 ];
 
@@ -105,21 +145,25 @@ const problems = [
 const reasons = [
   {
     n: "01",
+    icon: Users,
     title: "One team owns the build",
     body: "Scope, design, build and release in one place. No hand-offs.",
   },
   {
     n: "02",
+    icon: ShieldCheck,
     title: "Engineering rigor",
     body: "We prove it works before we say it works.",
   },
   {
     n: "03",
+    icon: Target,
     title: "Built around outcomes",
     body: "Traffic, enquiries and reliability, not just pages.",
   },
   {
     n: "04",
+    icon: Clock,
     title: "Aligned to how you work",
     body: "Time-zone overlap and a rhythm agreed up front.",
   },
@@ -145,7 +189,6 @@ const stack = [
   "Vercel",
   "Cloudflare",
 ];
-
 
 export default function Home() {
   return (
@@ -224,7 +267,9 @@ export default function Home() {
                   {stat}
                 </dt>
                 <dd className="mt-3">
-                  <p className="text-sm font-semibold text-[#ffffff]">{title}</p>
+                  <p className="text-sm font-semibold text-[#ffffff]">
+                    {title}
+                  </p>
                   <p className="mt-1 text-sm leading-snug text-[#ffffff]/60">
                     {label}
                   </p>
@@ -257,32 +302,43 @@ export default function Home() {
       {/* Who we help */}
       <section className="relative overflow-hidden bg-workshop py-20 sm:py-28">
         <div className="pointer-events-none absolute -left-20 top-20 h-72 w-72 rounded-full bg-heat/5 blur-3xl" />
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <Reveal>
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+          <Reveal className="lg:sticky lg:top-32 lg:self-start">
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
               Who we help
             </p>
-            <h2 className="mt-3 max-w-2xl font-display text-4xl font-bold tracking-tight text-heading sm:text-5xl">
+            <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-heading sm:text-5xl">
               Built for people who want it done properly.
             </h2>
-            <p className="mt-4 max-w-xl text-base text-steel">
+            <p className="mt-4 max-w-md text-base text-steel">
               The identity never changes. Only the emphasis does.
             </p>
+            <div className="mt-8">
+              <AuditTrigger className="btn-ghost rounded-lg px-6 py-3 text-sm font-semibold text-ink">
+                Get my free audit
+              </AuditTrigger>
+            </div>
           </Reveal>
 
-          <div className="mt-12 grid gap-4 sm:grid-cols-2">
+          <div className="border-b border-line">
             {audiences.map((item, i) => (
               <Reveal
                 key={item.n}
                 delayMs={i * 70}
-                className="surface-card group relative overflow-hidden rounded-2xl p-7 sm:p-8"
+                className="group relative grid grid-cols-[auto_1fr] gap-x-6 border-t border-line py-8 sm:gap-x-10 sm:py-10"
               >
-                <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-heat/0 blur-2xl transition duration-500 group-hover:bg-heat/8" />
-                <p className="relative font-mono text-[11px] text-brass">{item.n}</p>
-                <h3 className="relative mt-3 font-display text-2xl font-bold tracking-tight text-heading">
-                  {item.title}
-                </h3>
-                <p className="relative mt-3 text-base leading-relaxed text-steel">{item.body}</p>
+                <span className="absolute left-0 top-0 h-px w-0 bg-heat transition-all duration-500 group-hover:w-full" />
+                <p className="font-display text-3xl font-bold leading-none text-brass/50 transition-colors duration-300 group-hover:text-heat sm:text-4xl">
+                  {item.n}
+                </p>
+                <div>
+                  <h3 className="font-display text-2xl font-bold tracking-tight text-heading">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 max-w-md text-base leading-relaxed text-steel">
+                    {item.body}
+                  </p>
+                </div>
               </Reveal>
             ))}
           </div>
@@ -306,7 +362,10 @@ export default function Home() {
               </p>
             </Reveal>
 
-            <Reveal delayMs={120} className="panel-shadow overflow-hidden rounded-2xl border border-line bg-[#1e293b]">
+            <Reveal
+              delayMs={120}
+              className="panel-shadow overflow-hidden rounded-2xl border border-line bg-[#1e293b]"
+            >
               <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3 font-mono text-[11px] text-[#ffffff]/60">
                 <span className="h-2.5 w-2.5 rounded-full bg-heat" />
                 <span className="h-2.5 w-2.5 rounded-full bg-[#ffffff]/35" />
@@ -338,33 +397,81 @@ launch(site).thenCare();`}</code>
                   What we build.
                 </h2>
                 <p className="mt-4 max-w-xl text-base text-steel">
-                  Four service lines, one standard. We describe the work by the outcome.
+                  Four service lines, one standard. We describe the work by the
+                  outcome.
                 </p>
               </div>
               <Link
                 href="/services"
-                className="text-sm font-semibold text-brass underline decoration-heat/50 underline-offset-4 hover:text-ink hover:decoration-heat"
+                className="group/arrow inline-flex items-center gap-1.5 text-sm font-semibold text-brass underline decoration-heat/50 underline-offset-4 hover:text-ink hover:decoration-heat"
               >
-                Full service detail →
+                Full service detail
+                <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform group-hover/arrow:translate-x-0.5" />
               </Link>
             </div>
           </Reveal>
 
-          <div className="mt-12 space-y-2">
-            {services.map((item, i) => (
+          <div className="mt-12 grid gap-4 md:grid-cols-3">
+            {serviceLines.map((group, i) => (
               <Reveal
-                key={item.title}
-                delayMs={i * 35}
-                className="service-row rounded-xl border border-line bg-panel/90 px-5 py-6 shadow-[0_1px_0_rgba(16,19,26,0.03)] sm:px-6"
+                key={group.line}
+                delayMs={i * 80}
+                className={`surface-card group relative overflow-hidden rounded-2xl p-7 sm:p-8 ${
+                  i === 0 ? "md:col-span-3" : ""
+                }`}
               >
-                <div className="grid items-baseline gap-3 sm:grid-cols-[7.5rem_1fr_1.15fr]">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-brass">
-                    {item.line}
-                  </p>
-                  <h3 className="font-display text-2xl font-bold tracking-tight text-heading">
-                    {item.title}
-                  </h3>
-                  <p className="text-base leading-relaxed text-steel">{item.body}</p>
+                <span className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-heat transition-transform duration-500 group-hover:scale-x-100" />
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-heat">
+                      {group.n} / {group.line}
+                    </p>
+                    <p
+                      className={`mt-3 font-display font-bold leading-snug tracking-tight text-heading ${
+                        i === 0 ? "max-w-xl text-2xl sm:text-3xl" : "text-xl"
+                      }`}
+                    >
+                      {group.tagline}
+                    </p>
+                  </div>
+                  <Link
+                    href={group.href}
+                    aria-label={`${group.line} services`}
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-ink transition hover:border-heat hover:bg-heat hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat"
+                  >
+                    <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                  </Link>
+                </div>
+
+                <div className="pt-8">
+                  <ul
+                    className={`grid border-t border-line ${i === 0 ? "md:grid-cols-3 md:gap-x-10" : ""}`}
+                  >
+                    {group.items.map((item) => (
+                      <li
+                        key={item.title}
+                        className={`border-b border-line last:border-b-0 ${i === 0 ? "md:border-b-0" : ""}`}
+                      >
+                        <Link
+                          href={item.href}
+                          className="group/item flex items-start justify-between gap-4 py-5 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat"
+                        >
+                          <span>
+                            <span className="block font-display text-lg font-bold tracking-tight text-heading transition group-hover/item:text-heat-deep">
+                              {item.title}
+                            </span>
+                            <span className="mt-1 block text-sm leading-relaxed text-steel">
+                              {item.body}
+                            </span>
+                          </span>
+                          <ArrowRight
+                            aria-hidden="true"
+                            className="mt-1 h-4 w-4 shrink-0 text-steel transition group-hover/item:translate-x-1 group-hover/item:text-heat"
+                          />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </Reveal>
             ))}
@@ -393,9 +500,10 @@ launch(site).thenCare();`}</code>
           <div className="mt-8">
             <Link
               href="/process"
-              className="text-sm font-semibold text-brass underline decoration-heat/60 underline-offset-4 hover:text-ink"
+              className="group/arrow inline-flex items-center gap-1.5 text-sm font-semibold text-brass underline decoration-heat/60 underline-offset-4 hover:text-ink"
             >
-              See the full process →
+              See the full process
+              <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform group-hover/arrow:translate-x-0.5" />
             </Link>
           </div>
         </div>
@@ -439,9 +547,10 @@ launch(site).thenCare();`}</code>
               </AuditTrigger>
               <Link
                 href="/free-audit"
-                className="text-sm font-semibold text-brass underline decoration-heat/60 underline-offset-4 hover:text-ink"
+                className="group/arrow inline-flex items-center gap-1.5 text-sm font-semibold text-brass underline decoration-heat/60 underline-offset-4 hover:text-ink"
               >
-                How the audit works →
+                How the audit works
+                <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform group-hover/arrow:translate-x-0.5" />
               </Link>
             </div>
           </Reveal>
@@ -472,7 +581,9 @@ launch(site).thenCare();`}</code>
                 <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-heading">
                   {item.title}
                 </h3>
-                <p className="mt-3 text-base leading-relaxed text-steel">{item.body}</p>
+                <p className="mt-3 text-base leading-relaxed text-steel">
+                  {item.body}
+                </p>
               </Reveal>
             ))}
           </div>
@@ -502,35 +613,54 @@ launch(site).thenCare();`}</code>
             ))}
             <Link
               href="/industries"
-              className="rounded-full border border-heat/40 bg-heat/10 px-4 py-2 text-sm font-semibold text-heat-deep transition hover:border-heat hover:bg-heat/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat"
+              className="group/arrow inline-flex items-center gap-1.5 rounded-full border border-heat/40 bg-heat/10 px-4 py-2 text-sm font-semibold text-heat-deep transition hover:border-heat hover:bg-heat/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat"
             >
-              All industries →
+              All industries
+              <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform group-hover/arrow:translate-x-0.5" />
             </Link>
           </Reveal>
 
-          <Reveal className="mt-20">
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
-              Why Anvilry Labs
+          <Reveal className="mt-24 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
+                Why Anvilry Labs
+              </p>
+              <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-heading sm:text-5xl">
+                One team, end to end.
+              </h2>
+            </div>
+            <p className="max-w-sm text-base text-steel">
+              No agency relay race. The people who scope your project are the
+              people who ship it.
             </p>
-            <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-heading sm:text-5xl">
-              One team, end to end.
-            </h2>
           </Reveal>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
-            {reasons.map((item, i) => (
-              <Reveal
-                key={item.n}
-                delayMs={i * 60}
-                className="surface-card rounded-2xl bg-forge/40 p-6"
-              >
-                <p className="font-mono text-[11px] text-brass">{item.n}</p>
-                <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-heading">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-base text-steel">{item.body}</p>
-              </Reveal>
-            ))}
-          </div>
+
+          <Reveal
+            delayMs={80}
+            className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line shadow-[var(--shadow-soft)] sm:grid-cols-2 lg:grid-cols-4"
+          >
+            {reasons.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.n}
+                  className="group relative flex flex-col bg-panel p-7 transition-colors duration-300 hover:bg-forge"
+                >
+                  <span className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-heat transition-transform duration-500 group-hover:scale-x-100" />
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-heat/10 text-heat transition-colors duration-300 group-hover:bg-heat group-hover:text-white">
+                      <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
+                    </span>
+                    <span className="font-mono text-[11px] text-steel">{item.n}</span>
+                  </div>
+                  <h3 className="mt-8 font-display text-xl font-bold tracking-tight text-heading">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-steel">{item.body}</p>
+                </div>
+              );
+            })}
+          </Reveal>
         </div>
       </section>
 
