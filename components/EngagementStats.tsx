@@ -201,7 +201,7 @@ export function EngagementStats({ stack }: { stack: string[] }) {
                 Built into every engagement
               </p>
             </div>
-            <h2 className="mt-5 max-w-xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            <h2 className="mt-5 max-w-xl font-display text-[27px] font-bold tracking-tight text-white">
               The numbers we hold{" "}
               <span className="bg-linear-to-r from-amber-400 to-heat bg-clip-text text-transparent">
                 ourselves to.

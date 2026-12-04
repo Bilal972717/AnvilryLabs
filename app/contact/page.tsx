@@ -39,7 +39,7 @@ export default function ContactPage() {
       <div className="relative mx-auto grid max-w-6xl gap-12 px-5 pb-20 pt-14 sm:px-8 sm:pb-28 sm:pt-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <Reveal className="lg:sticky lg:top-40 lg:self-start">
           <Eyebrow accent>Contact</Eyebrow>
-          <h1 className="mt-6 font-display text-[clamp(2.6rem,6.5vw,4.75rem)] font-medium leading-[0.98] tracking-[-0.03em] text-heading">
+          <h1 className="mt-6 font-display text-[2.5rem] lg:text-[72px] font-medium leading-[1.05] tracking-[-0.03em] text-heading">
             Start a project.
           </h1>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-soft">

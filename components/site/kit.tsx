@@ -138,7 +138,7 @@ export function PageHero({
           <Eyebrow accent className={crumbs ? "mt-8" : ""}>
             {eyebrow}
           </Eyebrow>
-          <h1 className="mt-6 max-w-4xl font-display text-[clamp(2.6rem,6.5vw,4.75rem)] font-medium leading-[0.98] tracking-[-0.03em] text-heading">
+          <h1 className="mt-6 max-w-4xl font-display text-[2.5rem] lg:text-[72px] font-medium leading-[1.05] tracking-[-0.03em] text-heading">
             {title}
           </h1>
           {lead ? (
@@ -177,7 +177,7 @@ export function SectionHeader({
     >
       <div>
         {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-        <h2 className="mt-3 max-w-2xl font-display text-4xl font-bold tracking-tight text-heading sm:text-5xl">
+        <h2 className="mt-3 max-w-2xl font-display text-[27px] font-bold tracking-tight text-heading">
           {title}
         </h2>
         {body ? <p className="mt-4 max-w-xl text-base text-steel">{body}</p> : null}
@@ -423,7 +423,7 @@ export function SplitSection({
       <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <Reveal className="lg:sticky lg:top-40 lg:self-start">
           {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-          <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-heading sm:text-5xl">
+          <h2 className="mt-3 font-display text-[27px] font-bold tracking-tight text-heading">
             {title}
           </h2>
           {body ? <p className="mt-4 max-w-md text-base text-steel">{body}</p> : null}
@@ -479,7 +479,7 @@ export function CtaPanel({
               {eyebrow}
             </p>
           </div>
-          <h2 className="mt-6 max-w-xl font-display text-4xl font-bold leading-[1.02] tracking-tight text-white sm:text-6xl">
+          <h2 className="mt-6 max-w-xl font-display text-[27px] font-bold leading-[1.02] tracking-tight text-white">
             {title}
           </h2>
           {body ? (

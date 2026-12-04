@@ -108,7 +108,7 @@ export default async function JournalArticlePage({ params }: PageProps) {
                 <p className="font-mono text-[11px] text-heat">
                   {String(i + 1).padStart(2, "0")}
                 </p>
-                <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-heading sm:text-3xl">
+                <h2 className="mt-2 font-display text-[27px] font-bold tracking-tight text-heading">
                   {section.heading}
                 </h2>
                 <div className="mt-4 space-y-4">

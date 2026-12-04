@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
+  Check,
   Clock,
   ShieldCheck,
   Target,
@@ -131,16 +132,22 @@ const serviceLines = [
 
 const problems = [
   {
+    n: "01",
     title: "Launches slip",
-    body: "Dates agreed, then missed. We ship on the date we agree and show progress weekly.",
+    problem: "Dates agreed, then missed.",
+    fix: "We ship on the date we agree and show progress weekly.",
   },
   {
+    n: "02",
     title: "Sites nobody finds",
-    body: "A good build with no search plan. SEO is part of ours from the first sprint.",
+    problem: "A good build with no search plan.",
+    fix: "SEO is part of ours from the first sprint.",
   },
   {
+    n: "03",
     title: "Locked in",
-    body: "Agencies that hold the keys. We hand over code, assets and documentation.",
+    problem: "Agencies that hold the keys.",
+    fix: "We hand over code, assets and documentation.",
   },
 ];
 
@@ -225,7 +232,7 @@ export default function Home() {
               </p>
             </div>
 
-            <h1 className="animate-rise-delay-1 mt-6 font-display text-[clamp(3.75rem,11vw,7.75rem)] font-medium leading-[0.84] tracking-[-0.045em] text-heading">
+            <h1 className="animate-rise-delay-1 mt-6 font-display text-[2.5rem] lg:text-[72px] font-medium leading-[1] tracking-[-0.03em] text-heading">
               Anvilry
               <span className="block">Labs</span>
             </h1>
@@ -252,12 +259,12 @@ export default function Home() {
       {/* Who we help */}
       <section className="relative overflow-hidden bg-workshop py-20 sm:py-28">
         <div className="pointer-events-none absolute -left-20 top-20 h-72 w-72 rounded-full bg-heat/5 blur-3xl" />
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-          <Reveal className="lg:sticky lg:top-32 lg:self-start">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:gap-16">
+          <Reveal className="max-w-2xl">
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
               Who we help
             </p>
-            <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-heading sm:text-5xl">
+            <h2 className="mt-3 font-display text-[27px] font-bold tracking-tight text-heading">
               Built for people who want it done properly.
             </h2>
             <p className="mt-4 max-w-md text-base text-steel">
@@ -270,25 +277,23 @@ export default function Home() {
             </div>
           </Reveal>
 
-          <div className="border-b border-line">
+          <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {audiences.map((item, i) => (
               <Reveal
                 key={item.n}
                 delayMs={i * 70}
-                className="group relative grid grid-cols-[auto_1fr] gap-x-6 border-t border-line py-8 sm:gap-x-10 sm:py-10"
+                className="group relative border-t border-line pt-6"
               >
                 <span className="absolute left-0 top-0 h-px w-0 bg-heat transition-all duration-500 group-hover:w-full" />
                 <p className="font-display text-3xl font-bold leading-none text-brass/50 transition-colors duration-300 group-hover:text-heat sm:text-4xl">
                   {item.n}
                 </p>
-                <div>
-                  <h3 className="font-display text-2xl font-bold tracking-tight text-heading">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 max-w-md text-base leading-relaxed text-steel">
-                    {item.body}
-                  </p>
-                </div>
+                <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-heading">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-base leading-relaxed text-steel">
+                  {item.body}
+                </p>
               </Reveal>
             ))}
           </div>
@@ -304,7 +309,7 @@ export default function Home() {
               <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
                 Craft you can see
               </p>
-              <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-heading sm:text-5xl">
+              <h2 className="mt-3 font-display text-[27px] font-bold tracking-tight text-heading">
                 Design and engineering, side by side.
               </h2>
               <p className="mt-4 max-w-md text-base text-steel">
@@ -343,7 +348,7 @@ launch(site).thenCare();`}</code>
                 <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
                   Services
                 </p>
-                <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-heading sm:text-5xl">
+                <h2 className="mt-3 font-display text-[27px] font-bold tracking-tight text-heading">
                   What we build.
                 </h2>
                 <p className="mt-4 max-w-xl text-base text-steel">
@@ -437,7 +442,7 @@ launch(site).thenCare();`}</code>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
               Process reel
             </p>
-            <h2 className="mt-3 max-w-2xl font-display text-4xl font-bold tracking-tight text-heading sm:text-5xl">
+            <h2 className="mt-3 max-w-2xl font-display text-[27px] font-bold tracking-tight text-heading">
               Watch a project take shape.
             </h2>
             <p className="mt-4 max-w-xl text-base text-steel">
@@ -459,54 +464,6 @@ launch(site).thenCare();`}</code>
         </div>
       </section>
 
-      {/* Free consultation + audit */}
-      <section className="relative overflow-hidden border-y border-line bg-paper-elevated py-16 sm:py-20">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_right,rgba(180,83,9,0.14),transparent_55%)]" />
-        <div className="relative mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
-              Free consultation
-            </p>
-            <h2 className="mt-3 max-w-xl font-display text-3xl font-bold tracking-tight text-heading sm:text-4xl">
-              Talk through what you’re building.
-            </h2>
-            <p className="mt-3 max-w-lg text-base text-steel">
-              A short discovery call covering goals, approach and fit — with
-              clear next steps in writing. No obligation.
-            </p>
-            <div className="mt-6">
-              <ConsultationTrigger className="btn-heat rounded-lg px-6 py-3 text-sm font-semibold text-ink">
-                Book a free consultation
-              </ConsultationTrigger>
-            </div>
-          </Reveal>
-          <Reveal delayMs={80}>
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
-              Free audit
-            </p>
-            <h2 className="mt-3 max-w-xl font-display text-3xl font-bold tracking-tight text-heading sm:text-4xl">
-              Find out what is holding your site back.
-            </h2>
-            <p className="mt-3 max-w-lg text-base text-steel">
-              A short, written review of your site’s speed, SEO and structure,
-              with the highest-impact fixes first. No obligation.
-            </p>
-            <div className="mt-6 flex flex-wrap items-center gap-4">
-              <AuditTrigger className="btn-ghost rounded-lg px-6 py-3 text-sm font-semibold text-ink">
-                Get my free audit
-              </AuditTrigger>
-              <Link
-                href="/free-audit"
-                className="group/arrow inline-flex items-center gap-1.5 text-sm font-semibold text-brass underline decoration-heat/60 underline-offset-4 hover:text-ink"
-              >
-                How the audit works
-                <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform group-hover/arrow:translate-x-0.5" />
-              </Link>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
       {/* Problems */}
       <section className="bg-workshop py-20 sm:py-28">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
@@ -514,26 +471,46 @@ launch(site).thenCare();`}</code>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
               Problems we solve
             </p>
-            <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-heading sm:text-5xl">
+            <h2 className="mt-3 font-display text-[27px] font-bold tracking-tight text-heading">
               The problems behind the brief.
             </h2>
           </Reveal>
-          <div className="mt-12 grid gap-4 md:grid-cols-3">
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
             {problems.map((item, i) => (
               <Reveal
                 key={item.title}
                 delayMs={i * 80}
-                className="surface-card rounded-2xl p-6"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-paper-elevated shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-heat/40 hover:shadow-lg"
               >
-                <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
-                  Problem
-                </p>
-                <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-heading">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-base leading-relaxed text-steel">
-                  {item.body}
-                </p>
+                <div className="relative flex-1 p-7">
+                  <span
+                    aria-hidden="true"
+                    className="absolute right-6 top-5 font-display text-6xl font-bold leading-none text-line transition-colors duration-300 group-hover:text-heat/20"
+                  >
+                    {item.n}
+                  </span>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
+                    The problem
+                  </p>
+                  <h3 className="mt-3 pr-14 font-display text-2xl font-bold tracking-tight text-heading">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-base leading-relaxed text-steel">
+                    {item.problem}
+                  </p>
+                </div>
+                <div className="relative border-t border-line bg-heat/5 p-7">
+                  <span className="absolute left-0 top-0 h-px w-12 bg-heat transition-all duration-500 group-hover:w-full" />
+                  <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-heat-deep">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-heat text-white">
+                      <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
+                    </span>
+                    Our fix
+                  </p>
+                  <p className="mt-3 text-base leading-relaxed text-ink-soft">
+                    {item.fix}
+                  </p>
+                </div>
               </Reveal>
             ))}
           </div>
@@ -547,7 +524,7 @@ launch(site).thenCare();`}</code>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
               Industries
             </p>
-            <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-heading sm:text-5xl">
+            <h2 className="mt-3 font-display text-[27px] font-bold tracking-tight text-heading">
               Industries we work in.
             </h2>
           </Reveal>
@@ -575,7 +552,7 @@ launch(site).thenCare();`}</code>
               <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
                 Why Anvilry Labs
               </p>
-              <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-heading sm:text-5xl">
+              <h2 className="mt-3 font-display text-[27px] font-bold tracking-tight text-heading">
                 One team, end to end.
               </h2>
             </div>
@@ -622,7 +599,7 @@ launch(site).thenCare();`}</code>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-copper">
               Client words
             </p>
-            <h2 className="mt-3 max-w-2xl font-display text-4xl font-medium tracking-tight text-bone sm:text-5xl">
+            <h2 className="mt-3 max-w-2xl font-display text-[27px] font-medium tracking-tight text-bone">
               Glad they chose us.
             </h2>
             <p className="mt-4 max-w-xl text-base text-bone/60">
@@ -641,7 +618,7 @@ launch(site).thenCare();`}</code>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
               FAQ
             </p>
-            <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-heading sm:text-5xl">
+            <h2 className="mt-3 font-display text-[27px] font-bold tracking-tight text-heading">
               Questions, answered.
             </h2>
           </Reveal>
