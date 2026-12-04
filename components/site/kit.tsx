@@ -103,20 +103,118 @@ export function HeroBackdrop({
   );
 }
 
-/** Page-top hero: breadcrumbs, accent eyebrow, large title, lead, actions, optional aside. */
+/** Splits a string title so the part after the first sentence can be highlighted. */
+function heroTitle(title: ReactNode, highlight?: string, dark = false) {
+  const grad = dark
+    ? "bg-linear-to-r from-amber-300 via-amber-400 to-heat bg-clip-text text-transparent"
+    : "bg-linear-to-r from-heat-deep via-heat to-amber-600 bg-clip-text text-transparent";
+  if (typeof title !== "string") return title;
+  let head = title;
+  let tail = "";
+  if (highlight && title.includes(highlight)) {
+    const i = title.lastIndexOf(highlight);
+    head = title.slice(0, i);
+    tail = highlight + title.slice(i + highlight.length);
+  } else {
+    const i = title.indexOf(". ");
+    if (i > 0 && i < title.length - 2) {
+      head = title.slice(0, i + 2);
+      tail = title.slice(i + 2);
+    }
+  }
+  if (!tail) return title;
+  return (
+    <>
+      {head}
+      <span className={`${grad} italic`}>{tail}</span>
+    </>
+  );
+}
+
+const heroPromises = ["Named contact", "Written scope", "Demo every milestone"];
+
+function HeroPromises({ dark = false }: { dark?: boolean }) {
+  return (
+    <ul
+      className={`mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm ${
+        dark ? "text-white/70" : "text-ink-soft"
+      }`}
+    >
+      {heroPromises.map((item) => (
+        <li key={item} className="inline-flex items-center gap-2">
+          <span
+            aria-hidden="true"
+            className="flex h-5 w-5 items-center justify-center rounded-full bg-heat text-white"
+          >
+            <Check className="h-3 w-3" strokeWidth={3} />
+          </span>
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Faint grid texture and a drifting copper glow shared by every hero. */
+function HeroDecor({ dark = false }: { dark?: boolean }) {
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div
+        className={`absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_30%_40%,black,transparent)] ${
+          dark ? "opacity-[0.07]" : "opacity-[0.35]"
+        }`}
+        style={{
+          backgroundImage: `linear-gradient(${dark ? "#fff" : "var(--line)"} 1px, transparent 1px), linear-gradient(90deg, ${dark ? "#fff" : "var(--line)"} 1px, transparent 1px)`,
+          backgroundSize: "56px 56px",
+        }}
+      />
+      <div
+        className={`glow-drift absolute -left-32 top-1/3 h-[28rem] w-[28rem] rounded-full blur-3xl ${
+          dark ? "bg-heat/30" : "bg-heat/10"
+        }`}
+      />
+      {dark ? (
+        <div className="glow-drift absolute -right-24 -top-24 h-96 w-96 rounded-full bg-amber-500/15 blur-3xl [animation-delay:-7s]" />
+      ) : null}
+    </div>
+  );
+}
+
+/**
+ * Page-top hero in one of three layouts:
+ * - "image": photo backdrop fading to white behind the copy (default)
+ * - "dark": navy band with copper glows and white type
+ * - "split": copy on the left, a framed photo or video with floating chips on the right
+ * Every layout highlights the title's second sentence (or `highlight`) in copper
+ * and lists the three delivery promises under the actions.
+ */
 export function PageHero({
   crumbs,
   eyebrow,
   title,
+  highlight,
   lead,
   actions,
   aside,
   meta,
   image,
   imagePosition,
+  video,
+  variant = "image",
+  chips = [
+    { label: "Progress", value: "Shown weekly" },
+    { label: "Handover", value: "Code, assets, docs" },
+  ],
+  promises = true,
 }: {
   image?: string;
   imagePosition?: string;
+  /** Video for the split layout; `image` is used as its poster. */
+  video?: string;
+  variant?: "image" | "dark" | "split";
+  chips?: { label: string; value: string }[];
+  highlight?: string;
+  promises?: boolean;
   crumbs?: Crumb[];
   eyebrow: ReactNode;
   title: ReactNode;
@@ -125,32 +223,161 @@ export function PageHero({
   aside?: ReactNode;
   meta?: ReactNode;
 }) {
+  const dark = variant === "dark";
+  const split = variant === "split" && !aside;
+
+  const copy = (
+    <Reveal>
+      {crumbs ? (
+        <div className={dark ? "[&_[aria-current]]:text-white [&_nav]:text-white/55 [&_a:hover]:text-white" : ""}>
+          <Breadcrumbs items={crumbs} />
+        </div>
+      ) : null}
+      {dark ? (
+        <div className={`flex items-center gap-3 ${crumbs ? "mt-8" : ""}`}>
+          <span className="h-px w-8 bg-amber-400 sm:w-10" aria-hidden="true" />
+          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-amber-400">
+            {eyebrow}
+          </p>
+        </div>
+      ) : (
+        <Eyebrow accent className={crumbs ? "mt-8" : ""}>
+          {eyebrow}
+        </Eyebrow>
+      )}
+      <h1
+        className={`mt-6 max-w-4xl font-display text-[2.5rem] font-medium leading-[1.05] tracking-[-0.03em] lg:text-[72px] ${
+          dark ? "text-white" : "text-heading"
+        }`}
+      >
+        {heroTitle(title, highlight, dark)}
+      </h1>
+      {lead ? (
+        <p
+          className={`mt-6 max-w-2xl text-lg leading-relaxed sm:text-xl ${
+            dark ? "text-white/70" : "text-ink-soft"
+          }`}
+        >
+          {lead}
+        </p>
+      ) : null}
+      {meta ? (
+        <div className={`mt-5 text-sm ${dark ? "text-white/55" : "text-steel"}`}>{meta}</div>
+      ) : null}
+      {actions ? (
+        <div className="mt-9 flex flex-wrap items-center gap-3">{actions}</div>
+      ) : null}
+      {promises ? <HeroPromises dark={dark} /> : null}
+    </Reveal>
+  );
+
+  if (dark) {
+    return (
+      <section className="hero-dark relative overflow-hidden bg-forge-navy text-white">
+        {image ? (
+          <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+            <Image
+              src={image}
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="hero-kenburns object-cover opacity-25 mix-blend-luminosity"
+              style={{ objectPosition: imagePosition ?? "70% 40%" }}
+            />
+            <div className="absolute inset-0 bg-linear-to-r from-forge-navy via-forge-navy/85 to-forge-navy/30" />
+          </div>
+        ) : null}
+        <HeroDecor dark />
+        <div className="heat-bar absolute inset-x-0 bottom-0 h-1" />
+        <div
+          className={`relative mx-auto grid max-w-6xl gap-12 px-5 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-24 ${
+            aside ? "lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-16" : ""
+          }`}
+        >
+          {copy}
+          {aside ? <Reveal delayMs={100}>{aside}</Reveal> : null}
+        </div>
+      </section>
+    );
+  }
+
+  if (split) {
+    return (
+      <section className="relative overflow-hidden border-b border-line bg-workshop">
+        <HeroDecor />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-16 sm:px-8 sm:pb-24 sm:pt-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
+          {copy}
+          <Reveal delayMs={120} className="relative mx-auto w-full max-w-md lg:max-w-none">
+            <div
+              aria-hidden="true"
+              className="absolute -inset-3 translate-x-4 translate-y-4 rotate-2 rounded-[2rem] border border-heat/30 bg-heat/5"
+            />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-line bg-forge-navy shadow-2xl sm:aspect-[5/4] lg:aspect-[4/5]">
+              {video ? (
+                <video
+                  className="absolute inset-0 h-full w-full object-cover"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  poster={image}
+                  aria-hidden="true"
+                >
+                  <source src={video.replace(/\.mp4$/, ".webm")} type="video/webm" />
+                  <source src={video} type="video/mp4" />
+                </video>
+              ) : (
+                <Image
+                  src={image ?? "/hero-lab.jpg"}
+                  alt=""
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 40vw, 90vw"
+                  className="hero-kenburns object-cover"
+                  style={{ objectPosition: imagePosition ?? "60% 40%" }}
+                />
+              )}
+              <div className="absolute inset-0 bg-linear-to-t from-forge-navy/60 via-transparent to-transparent" />
+              <div className="absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-white backdrop-blur-md">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-amber-400" />
+                </span>
+                In the forge
+              </div>
+            </div>
+            {chips.map((chip, i) => (
+              <div
+                key={chip.label}
+                className={`absolute hidden rounded-2xl border border-line bg-paper-elevated/95 px-4 py-3 shadow-xl backdrop-blur sm:block ${
+                  i === 0 ? "-left-6 top-10" : "-right-4 bottom-16"
+                }`}
+              >
+                <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-steel">
+                  {chip.label}
+                </p>
+                <p className="mt-1 font-display text-base font-bold text-heading">
+                  {chip.value}
+                </p>
+              </div>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="relative overflow-hidden border-b border-line bg-paper">
       <HeroBackdrop image={image} position={imagePosition} />
+      <HeroDecor />
       <div
         className={`relative mx-auto grid max-w-6xl gap-12 px-5 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-24 ${
           aside ? "lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-16" : ""
         }`}
       >
-        <Reveal>
-          {crumbs ? <Breadcrumbs items={crumbs} /> : null}
-          <Eyebrow accent className={crumbs ? "mt-8" : ""}>
-            {eyebrow}
-          </Eyebrow>
-          <h1 className="mt-6 max-w-4xl font-display text-[2.5rem] lg:text-[72px] font-medium leading-[1.05] tracking-[-0.03em] text-heading">
-            {title}
-          </h1>
-          {lead ? (
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft sm:text-xl">
-              {lead}
-            </p>
-          ) : null}
-          {meta ? <div className="mt-5 text-sm text-steel">{meta}</div> : null}
-          {actions ? (
-            <div className="mt-9 flex flex-wrap items-center gap-3">{actions}</div>
-          ) : null}
-        </Reveal>
+        {copy}
         {aside ? <Reveal delayMs={100}>{aside}</Reveal> : null}
       </div>
     </section>

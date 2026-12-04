@@ -51,6 +51,7 @@ export default function IndustriesPage() {
         ]}
         eyebrow="Industries"
         title="Built for how your sector actually works."
+        highlight="actually works."
         lead="Same delivery standard — named contact, written scope, milestone demos — applied to the problems each industry hits most often."
       />
 

@@ -134,6 +134,13 @@ const serviceLines = [
   },
 ];
 
+const heroProof = [
+  { label: "Audit in", value: "One working day" },
+  { label: "Progress", value: "Shown weekly" },
+  { label: "SEO", value: "From sprint one" },
+  { label: "Handover", value: "You own the code" },
+];
+
 const problems = [
   {
     n: "01",
@@ -225,24 +232,29 @@ export default function Home() {
       />
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-paper">
+      <section className="hero-dark relative overflow-hidden bg-forge-navy text-white">
         <ForgeBackdrop />
-        <div className="relative mx-auto flex min-h-[calc(100svh-var(--site-header-h))] max-w-6xl items-end px-5 pb-16 pt-20 sm:items-center sm:px-8 sm:pb-24 sm:pt-16">
-          <div className="relative z-10 max-w-xl lg:max-w-2xl">
+        <div className="relative mx-auto flex min-h-[calc(100svh-var(--site-header-h))] max-w-6xl flex-col justify-center px-5 pb-12 pt-20 sm:px-8 sm:pt-16">
+          <div className="relative z-10 max-w-3xl">
             <div className="animate-rise flex items-center gap-3">
-              <span className="h-px w-8 bg-heat sm:w-10" aria-hidden="true" />
-              <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-heat-deep">
+              <span className="h-px w-8 bg-amber-400 sm:w-10" aria-hidden="true" />
+              <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-amber-400">
                 Software, properly forged
               </p>
             </div>
 
-            <h1 className="animate-rise-delay-1 mt-6 font-display text-[2.5rem] lg:text-[72px] font-medium leading-[1] tracking-[-0.03em] text-heading">
-              Anvilry
-              <span className="block">Labs</span>
+            <h1 className="animate-rise-delay-1 mt-6 font-display text-[2.5rem] font-medium leading-[1] tracking-[-0.03em] text-white lg:text-[72px]">
+              Anvilry{" "}
+              <span className="bg-linear-to-r from-amber-300 via-amber-400 to-heat bg-clip-text italic text-transparent">
+                Labs
+              </span>
             </h1>
 
-            <p className="animate-rise-delay-2 mt-7 max-w-md text-lg leading-relaxed text-ink-soft sm:mt-8 sm:text-xl">
-              Software that holds up — then made easy to find.
+            <p className="animate-rise-delay-2 mt-7 max-w-xl text-lg leading-relaxed text-white/75 sm:mt-8 sm:text-2xl">
+              Software that holds up — then{" "}
+              <span className="text-white underline decoration-heat decoration-2 underline-offset-[6px]">
+                made easy to find.
+              </span>
             </p>
 
             <div className="animate-rise-delay-3 mt-9 flex flex-wrap items-center gap-3 sm:mt-11">
@@ -253,7 +265,38 @@ export default function Home() {
                 Get my free audit
               </AuditTrigger>
             </div>
+
+            <ul className="animate-rise-delay-3 mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/70">
+              {["Named contact", "Written scope", "Demo every milestone"].map((item) => (
+                <li key={item} className="inline-flex items-center gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="flex h-5 w-5 items-center justify-center rounded-full bg-heat text-white"
+                  >
+                    <Check className="h-3 w-3" strokeWidth={3} />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
+
+          {/* Proof strip */}
+          <dl className="animate-rise-delay-3 relative z-10 mt-14 grid grid-cols-2 gap-3 sm:mt-20 lg:grid-cols-4">
+            {heroProof.map((item) => (
+              <div
+                key={item.label}
+                className="group rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-heat/60 hover:bg-white/[0.08] sm:p-5"
+              >
+                <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-white/50">
+                  {item.label}
+                </dt>
+                <dd className="mt-1.5 font-display text-lg font-bold tracking-tight text-white transition-colors group-hover:text-amber-300 sm:text-xl">
+                  {item.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

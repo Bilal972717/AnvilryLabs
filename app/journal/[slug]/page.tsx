@@ -66,6 +66,7 @@ export default async function JournalArticlePage({ params }: PageProps) {
       <JsonLd data={articleLd} />
 
       <PageHero
+        promises={false}
         image="/hero-dev-poster.jpg"
         imagePosition="70% 50%"
         crumbs={[

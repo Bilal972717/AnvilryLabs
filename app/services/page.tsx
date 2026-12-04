@@ -64,6 +64,12 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
+        variant="split"
+        video="/hero-dev.mp4"
+        chips={[
+          { label: "Service lines", value: "Four, one team" },
+          { label: "SEO", value: "From sprint one" },
+        ]}
         image="/hero-dev-poster.jpg"
         imagePosition="70% 50%"
         crumbs={[

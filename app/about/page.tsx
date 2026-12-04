@@ -53,8 +53,15 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
+        variant="split"
+        image="/hero-lab.jpg"
+        chips={[
+          { label: "Built to", value: "Hold up" },
+          { label: "Tested", value: "Until it holds" },
+        ]}
         eyebrow="About"
         title="Raw material, shaped properly."
+        highlight="shaped properly."
         lead="An anvil gives the work something solid to be shaped against, until what leaves the forge is stronger than what went in."
         actions={
           <>

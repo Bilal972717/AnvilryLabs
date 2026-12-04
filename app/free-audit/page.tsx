@@ -85,6 +85,7 @@ export default function FreeAuditPage() {
         ]}
         eyebrow="Free audit"
         title="Find out what is holding your site back."
+        highlight="holding your site back."
         lead="A short, written review of your site’s speed, SEO and structure — with the highest-impact fixes first. No obligation."
         actions={
           <>

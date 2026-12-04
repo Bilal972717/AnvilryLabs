@@ -62,8 +62,11 @@ export default function WorkPage() {
   return (
     <>
       <PageHero
+        variant="dark"
+        image="/hero-dev-poster.jpg"
         eyebrow="Work"
         title="Proof over promises."
+        highlight="promises."
         lead="Public case studies are in preparation. Until they ship, we share selected work on a call — same format every time: problem, approach, result, handover."
         actions={
           <>

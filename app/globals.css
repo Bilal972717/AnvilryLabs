@@ -464,6 +464,18 @@ body {
   transform: translateY(-1px);
 }
 
+/* Secondary CTA on dark heroes: light outline instead of the navy one. */
+.hero-dark .btn-ghost {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.hero-dark .btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #ffffff;
+}
+
 .panel-shadow {
   box-shadow: var(--shadow-panel);
 }

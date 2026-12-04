@@ -83,6 +83,8 @@ export default function ProcessPage() {
   return (
     <div className="bg-workshop">
       <PageHero
+        variant="dark"
+        image="/hero-lab.jpg"
         eyebrow="Process"
         title="Six stages. No surprises."
         lead="The process is part of the brand. A working demo at every milestone — not a leap of faith."
