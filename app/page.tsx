@@ -202,10 +202,10 @@ export default function Home() {
       </section>
 
       {/* Commitments + stack */}
-      <section className="relative overflow-hidden border-y border-line bg-[#101a2e] text-[#f6f2ea]">
+      <section className="relative overflow-hidden border-y border-line bg-[#0b1220] text-[#ffffff]">
         <div className="heat-bar absolute inset-x-0 top-0 h-px" />
         <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
-          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#cf7f48]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#fbbf24]">
             Built into every engagement
           </p>
 
@@ -220,12 +220,12 @@ export default function Home() {
                 key={title}
                 className={`sm:px-6 ${i > 0 ? "sm:border-l sm:border-white/10" : "sm:pl-0"}`}
               >
-                <dt className="font-display text-5xl font-medium tracking-tight text-[#f6f2ea] sm:text-6xl">
+                <dt className="font-display text-5xl font-medium tracking-tight text-[#ffffff] sm:text-6xl">
                   {stat}
                 </dt>
                 <dd className="mt-3">
-                  <p className="text-sm font-semibold text-[#f6f2ea]">{title}</p>
-                  <p className="mt-1 text-sm leading-snug text-[#f6f2ea]/60">
+                  <p className="text-sm font-semibold text-[#ffffff]">{title}</p>
+                  <p className="mt-1 text-sm leading-snug text-[#ffffff]/60">
                     {label}
                   </p>
                 </dd>
@@ -238,16 +238,16 @@ export default function Home() {
           className="relative overflow-hidden border-t border-white/10 py-4"
           aria-hidden="true"
         >
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#101a2e] to-transparent sm:w-24" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#101a2e] to-transparent sm:w-24" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#0b1220] to-transparent sm:w-24" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#0b1220] to-transparent sm:w-24" />
           <div className="marquee-track flex w-max items-center gap-8 whitespace-nowrap px-6">
             {[...stack, ...stack].map((item, i) => (
               <span
                 key={`${item}-${i}`}
-                className="inline-flex items-center gap-8 font-mono text-[11px] uppercase tracking-[0.08em] text-[#f6f2ea]/55"
+                className="inline-flex items-center gap-8 font-mono text-[11px] uppercase tracking-[0.08em] text-[#ffffff]/55"
               >
                 {item}
-                <span className="h-1 w-1 rounded-full bg-[#cf7f48]/70" />
+                <span className="h-1 w-1 rounded-full bg-[#b45309]/70" />
               </span>
             ))}
           </div>
@@ -306,14 +306,14 @@ export default function Home() {
               </p>
             </Reveal>
 
-            <Reveal delayMs={120} className="panel-shadow overflow-hidden rounded-2xl border border-line bg-[#1a2740]">
-              <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3 font-mono text-[11px] text-[#f6f2ea]/60">
+            <Reveal delayMs={120} className="panel-shadow overflow-hidden rounded-2xl border border-line bg-[#1e293b]">
+              <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3 font-mono text-[11px] text-[#ffffff]/60">
                 <span className="h-2.5 w-2.5 rounded-full bg-heat" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#f6f2ea]/35" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#f6f2ea]/20" />
-                <span className="ml-2 text-[#f6f2ea]/70">build.ts</span>
+                <span className="h-2.5 w-2.5 rounded-full bg-[#ffffff]/35" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#ffffff]/20" />
+                <span className="ml-2 text-[#ffffff]/70">build.ts</span>
               </div>
-              <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-7 text-[#f6f2ea]/85 sm:p-8 sm:text-sm">
+              <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-7 text-[#ffffff]/85 sm:p-8 sm:text-sm">
                 <code>{`const brief = await listen();
 const plan = blueprint(brief);
 const site = forge(plan, { demo: true });
@@ -403,7 +403,7 @@ launch(site).thenCare();`}</code>
 
       {/* Free consultation + audit */}
       <section className="relative overflow-hidden border-y border-line bg-paper-elevated py-16 sm:py-20">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_right,rgba(207,127,72,0.14),transparent_55%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_right,rgba(180,83,9,0.14),transparent_55%)]" />
         <div className="relative mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
@@ -535,17 +535,17 @@ launch(site).thenCare();`}</code>
       </section>
 
       {/* Testimonials */}
-      <section className="relative overflow-hidden border-y border-line bg-[#101a2e] py-20 text-[#f6f2ea] sm:py-28">
+      <section className="relative overflow-hidden border-y border-line bg-[#0b1220] py-20 text-[#ffffff] sm:py-28">
         <div className="heat-bar absolute inset-x-0 top-0 h-px" />
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <Reveal>
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#cf7f48]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#fbbf24]">
               Client words
             </p>
-            <h2 className="mt-3 max-w-2xl font-display text-4xl font-medium tracking-tight text-[#f6f2ea] sm:text-5xl">
+            <h2 className="mt-3 max-w-2xl font-display text-4xl font-medium tracking-tight text-[#ffffff] sm:text-5xl">
               Glad they chose us.
             </h2>
-            <p className="mt-4 max-w-xl text-base text-[#f6f2ea]/60">
+            <p className="mt-4 max-w-xl text-base text-[#ffffff]/60">
               Real projects. Plain feedback. The same standard every time.
             </p>
           </Reveal>

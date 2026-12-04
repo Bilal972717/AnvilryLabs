@@ -53,7 +53,7 @@ export default function FreeAuditPage() {
       <JsonLd data={faqPageJsonLd(faqs)} />
 
       <section className="relative overflow-hidden border-b border-line bg-paper-elevated">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_right,rgba(207,127,72,0.14),transparent_55%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_right,rgba(180,83,9,0.14),transparent_55%)]" />
         <div className="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
           <Reveal>
             <Breadcrumbs

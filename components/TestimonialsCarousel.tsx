@@ -90,17 +90,17 @@ export function TestimonialsCarousel() {
           className={reduceMotion ? undefined : "animate-rise"}
           aria-live={reduceMotion ? "polite" : "off"}
         >
-          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#cf7f48]/80">
+          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#fbbf24]/80">
             {String(active + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
           </p>
-          <blockquote className="mt-5 max-w-3xl font-display text-2xl font-medium leading-snug tracking-tight text-[#f6f2ea] sm:text-3xl">
+          <blockquote className="mt-5 max-w-3xl font-display text-2xl font-medium leading-snug tracking-tight text-[#ffffff] sm:text-3xl">
             “{item.quote}”
           </blockquote>
           <footer className="mt-8 flex flex-col gap-1">
-            <cite className="not-italic text-sm font-semibold text-[#f6f2ea]">
+            <cite className="not-italic text-sm font-semibold text-[#ffffff]">
               {item.name}
             </cite>
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#cf7f48]/85">
+            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#fbbf24]/85">
               {item.meta}
             </p>
           </footer>
@@ -118,7 +118,7 @@ export function TestimonialsCarousel() {
                 onClick={() => setActive(i)}
                 className={`h-1.5 rounded-full transition ${
                   i === active
-                    ? "w-8 bg-[#cf7f48]"
+                    ? "w-8 bg-[#b45309]"
                     : "w-1.5 bg-white/25 hover:bg-white/45"
                 }`}
               />
@@ -129,7 +129,7 @@ export function TestimonialsCarousel() {
             <button
               type="button"
               onClick={() => go(-1)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-[#f6f2ea] transition hover:border-[#cf7f48]/50 hover:text-[#cf7f48] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cf7f48]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-[#ffffff] transition hover:border-[#b45309]/50 hover:text-[#fbbf24] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b45309]"
               aria-label="Previous testimonial"
             >
               ←
@@ -137,7 +137,7 @@ export function TestimonialsCarousel() {
             <button
               type="button"
               onClick={() => go(1)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-[#f6f2ea] transition hover:border-[#cf7f48]/50 hover:text-[#cf7f48] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cf7f48]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-[#ffffff] transition hover:border-[#b45309]/50 hover:text-[#fbbf24] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b45309]"
               aria-label="Next testimonial"
             >
               →

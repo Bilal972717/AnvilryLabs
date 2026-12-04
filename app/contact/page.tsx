@@ -34,7 +34,7 @@ export default function ContactPage() {
       <section className="relative mx-auto max-w-6xl px-5 pb-10 pt-16 text-center sm:px-8 sm:pt-24">
         <Reveal className="mx-auto max-w-3xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-line bg-panel-muted px-3 py-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-heat shadow-[0_0_10px_rgba(207,127,72,0.9)]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-heat shadow-[0_0_10px_rgba(180,83,9,0.9)]" />
             <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-brass">
               Contact
             </p>

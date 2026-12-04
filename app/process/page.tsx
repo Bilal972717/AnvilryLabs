@@ -167,7 +167,7 @@ export default function ProcessPage() {
 
       {/* Commitments */}
       <section className="relative overflow-hidden border-y border-line bg-forge py-20 text-ink sm:py-28">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_80%_0%,rgba(207,127,72,0.18),transparent_55%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_80%_0%,rgba(180,83,9,0.18),transparent_55%)]" />
         <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
           <Reveal>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">

@@ -122,7 +122,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <JsonLd data={professionalServiceLd} />
         <a
           href="#main"
-          className="absolute left-4 top-4 z-[100] -translate-y-[200%] rounded-md bg-heat px-4 py-2 text-sm font-semibold text-ink transition focus:translate-y-0"
+          className="absolute left-4 top-4 z-[100] -translate-y-[200%] rounded-md bg-heat px-4 py-2 text-sm font-semibold text-white transition focus:translate-y-0"
         >
           Skip to content
         </a>

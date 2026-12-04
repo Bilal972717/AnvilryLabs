@@ -107,11 +107,11 @@ export function Header() {
             trackEvent("audit_cta_click", { location: "announcement_bar" });
             openAudit();
           }}
-          className="group flex w-full cursor-pointer items-center justify-center border-b border-line bg-[#101a2e] px-4 py-2.5 text-center text-[#f6f2ea] transition hover:bg-[#1a2740] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-heat"
+          className="group flex w-full cursor-pointer items-center justify-center border-b border-line bg-[#0b1220] px-4 py-2.5 text-center text-[#ffffff] transition hover:bg-[#1e293b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-heat"
         >
-          <span className="max-w-[22rem] text-[12px] font-medium leading-snug text-[#f6f2ea]/85 sm:max-w-none sm:text-[13px]">
+          <span className="max-w-[22rem] text-[12px] font-medium leading-snug text-[#ffffff]/85 sm:max-w-none sm:text-[13px]">
             Free website and SEO audit for new enquiries.{" "}
-            <span className="inline-flex items-center gap-1 font-semibold text-[#cf7f48] transition group-hover:text-[#d9925c]">
+            <span className="inline-flex items-center gap-1 font-semibold text-[#fbbf24] transition group-hover:text-[#f59e0b]">
               Claim yours
               <span
                 aria-hidden="true"
