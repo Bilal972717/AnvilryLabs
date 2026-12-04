@@ -11,11 +11,13 @@ import {
 import Script from "next/script";
 import { AuditTrigger } from "@/components/AuditTrigger";
 import { ConsultationTrigger } from "@/components/ConsultationTrigger";
+import { EngagementStats } from "@/components/EngagementStats";
 import { Faq } from "@/components/Faq";
 import { ForgeBackdrop } from "@/components/ForgeBackdrop";
 import { JsonLd } from "@/components/JsonLd";
 import { ProcessStages } from "@/components/ProcessStages";
 import { Reveal } from "@/components/Reveal";
+import { CtaPanel } from "@/components/site/kit";
 import { TestimonialsCarousel } from "@/components/TestimonialsCarousel";
 import { faqPageJsonLd, homeFaqs } from "@/lib/faqs";
 import { industryPages } from "@/lib/industries";
@@ -245,59 +247,7 @@ export default function Home() {
       </section>
 
       {/* Commitments + stack */}
-      <section className="relative overflow-hidden border-y border-line bg-[#0b1220] text-[#ffffff]">
-        <div className="heat-bar absolute inset-x-0 top-0 h-px" />
-        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
-          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-heading">
-            Built into every engagement
-          </p>
-
-          <dl className="mt-10 grid grid-cols-2 gap-8 sm:grid-cols-4 sm:gap-0">
-            {[
-              ["6", "Stages", "Each with a visible output"],
-              ["4", "Service lines", "One standard throughout"],
-              ["1", "Named contact", "On every project"],
-              ["0", "Hidden costs", "Changes quoted first"],
-            ].map(([stat, title, label], i) => (
-              <div
-                key={title}
-                className={`sm:px-6 ${i > 0 ? "sm:border-l sm:border-white/10" : "sm:pl-0"}`}
-              >
-                <dt className="font-display text-5xl font-medium tracking-tight text-[#ffffff] sm:text-6xl">
-                  {stat}
-                </dt>
-                <dd className="mt-3">
-                  <p className="text-sm font-semibold text-[#ffffff]">
-                    {title}
-                  </p>
-                  <p className="mt-1 text-sm leading-snug text-[#ffffff]/60">
-                    {label}
-                  </p>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        <div
-          className="relative overflow-hidden border-t border-white/10 py-4"
-          aria-hidden="true"
-        >
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#0b1220] to-transparent sm:w-24" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#0b1220] to-transparent sm:w-24" />
-          <div className="marquee-track flex w-max items-center gap-8 whitespace-nowrap px-6">
-            {[...stack, ...stack].map((item, i) => (
-              <span
-                key={`${item}-${i}`}
-                className="inline-flex items-center gap-8 font-mono text-[11px] uppercase tracking-[0.08em] text-[#ffffff]/55"
-              >
-                {item}
-                <span className="h-1 w-1 rounded-full bg-[#b45309]/70" />
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
+      <EngagementStats stack={stack} />
 
       {/* Who we help */}
       <section className="relative overflow-hidden bg-workshop py-20 sm:py-28">
@@ -364,15 +314,15 @@ export default function Home() {
 
             <Reveal
               delayMs={120}
-              className="panel-shadow overflow-hidden rounded-2xl border border-line bg-[#1e293b]"
+              className="panel-shadow overflow-hidden rounded-2xl border border-line bg-deep-steel"
             >
-              <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3 font-mono text-[11px] text-[#ffffff]/60">
+              <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3 font-mono text-[11px] text-bone/60">
                 <span className="h-2.5 w-2.5 rounded-full bg-heat" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#ffffff]/35" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#ffffff]/20" />
-                <span className="ml-2 text-[#ffffff]/70">build.ts</span>
+                <span className="h-2.5 w-2.5 rounded-full bg-bone/35" />
+                <span className="h-2.5 w-2.5 rounded-full bg-bone/20" />
+                <span className="ml-2 text-bone/70">build.ts</span>
               </div>
-              <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-7 text-[#ffffff]/85 sm:p-8 sm:text-sm">
+              <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-7 text-bone/85 sm:p-8 sm:text-sm">
                 <code>{`const brief = await listen();
 const plan = blueprint(brief);
 const site = forge(plan, { demo: true });
@@ -437,7 +387,7 @@ launch(site).thenCare();`}</code>
                   <Link
                     href={group.href}
                     aria-label={`${group.line} services`}
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-ink transition hover:border-heat hover:bg-heat hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-ink transition hover:border-heat hover:bg-heat hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat"
                   >
                     <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
                   </Link>
@@ -454,7 +404,7 @@ launch(site).thenCare();`}</code>
                       >
                         <Link
                           href={item.href}
-                          className="group/item flex items-start justify-between gap-4 py-5 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat"
+                          className="group/item flex items-start justify-between gap-4 py-5 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat"
                         >
                           <span>
                             <span className="block font-display text-lg font-bold tracking-tight text-heading transition group-hover/item:text-heat-deep">
@@ -606,14 +556,14 @@ launch(site).thenCare();`}</code>
               <Link
                 key={item.slug}
                 href={`/industries/${item.slug}`}
-                className="rounded-full border border-line bg-panel px-4 py-2 text-sm text-ink-soft shadow-[0_1px_0_rgba(16,19,26,0.03)] transition hover:border-heat/35 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat"
+                className="rounded-full border border-line bg-panel px-4 py-2 text-sm text-ink-soft shadow-[0_1px_0_rgba(16,19,26,0.03)] transition hover:border-heat/35 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat"
               >
                 {item.title}
               </Link>
             ))}
             <Link
               href="/industries"
-              className="group/arrow inline-flex items-center gap-1.5 rounded-full border border-heat/40 bg-heat/10 px-4 py-2 text-sm font-semibold text-heat-deep transition hover:border-heat hover:bg-heat/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat"
+              className="group/arrow inline-flex items-center gap-1.5 rounded-full border border-heat/40 bg-heat/10 px-4 py-2 text-sm font-semibold text-heat-deep transition hover:border-heat hover:bg-heat/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat"
             >
               All industries
               <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform group-hover/arrow:translate-x-0.5" />
@@ -637,7 +587,7 @@ launch(site).thenCare();`}</code>
 
           <Reveal
             delayMs={80}
-            className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line shadow-[var(--shadow-soft)] sm:grid-cols-2 lg:grid-cols-4"
+            className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line shadow-(--shadow-soft) sm:grid-cols-2 lg:grid-cols-4"
           >
             {reasons.map((item) => {
               const Icon = item.icon;
@@ -665,17 +615,17 @@ launch(site).thenCare();`}</code>
       </section>
 
       {/* Testimonials */}
-      <section className="relative overflow-hidden border-y border-line bg-[#0b1220] py-20 text-[#ffffff] sm:py-28">
+      <section className="relative overflow-hidden border-y border-line bg-forge-navy py-20 text-bone sm:py-28">
         <div className="heat-bar absolute inset-x-0 top-0 h-px" />
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <Reveal>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-heading">
               Client words
             </p>
-            <h2 className="mt-3 max-w-2xl font-display text-4xl font-medium tracking-tight text-[#ffffff] sm:text-5xl">
+            <h2 className="mt-3 max-w-2xl font-display text-4xl font-medium tracking-tight text-bone sm:text-5xl">
               Glad they chose us.
             </h2>
-            <p className="mt-4 max-w-xl text-base text-[#ffffff]/60">
+            <p className="mt-4 max-w-xl text-base text-bone/60">
               Real projects. Plain feedback. The same standard every time.
             </p>
           </Reveal>
@@ -702,28 +652,14 @@ launch(site).thenCare();`}</code>
       </section>
 
       {/* Final CTA */}
-      <section className="relative overflow-hidden bg-forge-plane py-24 sm:py-32">
-        <div className="noise-overlay absolute inset-0" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1 heat-bar opacity-90" />
-        <div className="relative mx-auto max-w-6xl px-5 text-center sm:px-8">
+      <section className="bg-workshop pb-20 pt-4 sm:pb-28">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <Reveal>
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
-              Software, properly forged.
-            </p>
-            <h2 className="mx-auto mt-5 max-w-3xl font-display text-4xl font-bold tracking-tight text-heading sm:text-6xl">
-              Tell us what you’re building.
-            </h2>
-            <p className="mx-auto mt-4 max-w-lg text-base text-steel">
-              We’ll tell you exactly how we’d approach it.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-              <ConsultationTrigger className="btn-heat rounded-lg px-6 py-3.5 text-sm font-semibold text-ink">
-                Book a free consultation
-              </ConsultationTrigger>
-              <AuditTrigger className="btn-ghost rounded-lg px-6 py-3.5 text-sm font-semibold text-ink">
-                Get my free audit
-              </AuditTrigger>
-            </div>
+            <CtaPanel
+              title="Tell us what you’re building."
+              body="We’ll tell you exactly how we’d approach it, with clear next steps in writing."
+              location="home_final_cta"
+            />
           </Reveal>
         </div>
       </section>

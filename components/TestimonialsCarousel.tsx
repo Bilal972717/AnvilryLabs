@@ -94,11 +94,11 @@ export function TestimonialsCarousel() {
           <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-heading/80">
             {String(active + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
           </p>
-          <blockquote className="mt-5 max-w-3xl font-display text-2xl font-medium leading-snug tracking-tight text-[#ffffff] sm:text-3xl">
+          <blockquote className="mt-5 max-w-3xl font-display text-2xl font-medium leading-snug tracking-tight text-bone sm:text-3xl">
             “{item.quote}”
           </blockquote>
           <footer className="mt-8 flex flex-col gap-1">
-            <cite className="not-italic text-sm font-semibold text-[#ffffff]">
+            <cite className="not-italic text-sm font-semibold text-bone">
               {item.name}
             </cite>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-heading/85">
@@ -119,7 +119,7 @@ export function TestimonialsCarousel() {
                 onClick={() => setActive(i)}
                 className={`h-1.5 rounded-full transition ${
                   i === active
-                    ? "w-8 bg-[#b45309]"
+                    ? "w-8 bg-forge-copper"
                     : "w-1.5 bg-white/25 hover:bg-white/45"
                 }`}
               />
@@ -130,7 +130,7 @@ export function TestimonialsCarousel() {
             <button
               type="button"
               onClick={() => go(-1)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-[#ffffff] transition hover:border-[#b45309]/50 hover:text-heading focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b45309]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-bone transition hover:border-forge-copper/50 hover:text-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-copper"
               aria-label="Previous testimonial"
             >
               <ArrowLeft aria-hidden="true" className="h-4 w-4" />
@@ -138,7 +138,7 @@ export function TestimonialsCarousel() {
             <button
               type="button"
               onClick={() => go(1)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-[#ffffff] transition hover:border-[#b45309]/50 hover:text-heading focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b45309]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-bone transition hover:border-forge-copper/50 hover:text-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-copper"
               aria-label="Next testimonial"
             >
               <ArrowRight aria-hidden="true" className="h-4 w-4" />

@@ -1,9 +1,20 @@
 import type { Metadata } from "next";
 import { AuditTrigger } from "@/components/AuditTrigger";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ConsultationTrigger } from "@/components/ConsultationTrigger";
+import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
+import { ServiceCta } from "@/components/ServiceCta";
+import {
+  CheckList,
+  Eyebrow,
+  NumberedRows,
+  PageHero,
+  Section,
+  SplitSection,
+  btnPrimary,
+  btnSecondary,
+} from "@/components/site/kit";
 import { faqPageJsonLd, type FaqItem } from "@/lib/faqs";
 import { absoluteUrl } from "@/lib/site";
 
@@ -47,87 +58,86 @@ const faqs: FaqItem[] = [
   },
 ];
 
+const steps = [
+  {
+    title: "Share your site",
+    body: "Your URL, a work email and what matters most: enquiries, speed, rankings or a new build.",
+  },
+  {
+    title: "We review it",
+    body: "Speed, technical SEO and structure, checked by a person, not just a scanner.",
+  },
+  {
+    title: "You get it in writing",
+    body: "A short report with the highest-impact fixes first, within one working day.",
+  },
+];
+
 export default function FreeAuditPage() {
   return (
-    <div className="bg-workshop">
+    <>
       <JsonLd data={faqPageJsonLd(faqs)} />
 
-      <section className="relative overflow-hidden border-b border-line bg-paper-elevated">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_right,rgba(180,83,9,0.14),transparent_55%)]" />
-        <div className="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-          <Reveal>
-            <Breadcrumbs
-              items={[
-                { label: "Home", href: "/" },
-                { label: "Free audit" },
-              ]}
-            />
-            <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
-              Free audit
-            </p>
-            <h1 className="mt-4 max-w-3xl font-display text-4xl font-medium tracking-tight text-heading sm:text-6xl">
-              Find out what is holding your site back.
-            </h1>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-steel">
-              A short, written review of your site’s speed, SEO and structure —
-              with the highest-impact fixes first. No obligation. For new
-              enquiries from businesses that want qualified traffic, not vanity
-              metrics.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <AuditTrigger className="btn-heat rounded-lg px-7 py-3.5 text-sm font-semibold text-ink">
-                Claim my free audit
-              </AuditTrigger>
-              <ConsultationTrigger className="btn-ghost rounded-lg px-7 py-3.5 text-sm font-semibold text-ink">
-                Book a free consultation
-              </ConsultationTrigger>
+      <PageHero
+        crumbs={[
+          { label: "Home", href: "/" },
+          { label: "Free audit" },
+        ]}
+        eyebrow="Free audit"
+        title="Find out what is holding your site back."
+        lead="A short, written review of your site’s speed, SEO and structure — with the highest-impact fixes first. No obligation."
+        actions={
+          <>
+            <AuditTrigger location="free_audit_hero" className={btnPrimary}>
+              Claim my free audit
+            </AuditTrigger>
+            <ConsultationTrigger location="free_audit_hero" className={btnSecondary}>
+              Book a free consultation
+            </ConsultationTrigger>
+          </>
+        }
+        aside={
+          <div className="surface-card rounded-2xl p-7">
+            <Eyebrow>What you get</Eyebrow>
+            <div className="mt-4">
+              <CheckList items={includes} columns={1} />
             </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-        <Reveal>
-          <h2 className="font-display text-3xl font-bold tracking-tight text-heading">
-            What you get
-          </h2>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-            {includes.map((item) => (
-              <li
-                key={item}
-                className="flex items-start gap-3 border border-line bg-paper-elevated px-4 py-3 text-sm text-ink-soft"
-              >
-                <span className="mt-0.5 text-heat-deep">✓</span>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-
-        <Reveal className="mt-16">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-heading">
-            Questions
-          </h2>
-          <div className="mt-6 divide-y divide-line border-y border-line">
-            {faqs.map((item) => (
-              <div key={item.q} className="py-5">
-                <h3 className="font-display text-xl font-semibold tracking-tight text-heading">
-                  {item.q}
-                </h3>
-                <p className="mt-2 max-w-3xl text-base leading-relaxed text-steel">
-                  {item.a}
-                </p>
-              </div>
-            ))}
           </div>
-        </Reveal>
+        }
+      />
 
-        <Reveal className="mt-16 text-center">
-          <AuditTrigger className="btn-heat rounded-lg px-7 py-3.5 text-sm font-semibold text-ink">
+      <SplitSection
+        eyebrow="How it works"
+        title="Three steps. No sales script."
+        body="For new enquiries from businesses that want qualified traffic, not vanity metrics."
+        action={
+          <AuditTrigger location="free_audit_steps" className={btnPrimary}>
             Claim my free audit
           </AuditTrigger>
+        }
+      >
+        <NumberedRows items={steps} />
+      </SplitSection>
+
+      <SplitSection
+        eyebrow="FAQ"
+        title="Questions, answered."
+        className="border-y border-line bg-forge-plane"
+      >
+        <Reveal delayMs={80}>
+          <Faq items={faqs} />
         </Reveal>
-      </section>
-    </div>
+      </SplitSection>
+
+      <Section>
+        <Reveal>
+          <ServiceCta
+            title="Rather start with a call?"
+            body="Book a free consultation, or claim the written audit."
+            location="free_audit_cta"
+          />
+        </Reveal>
+      </Section>
+    </>
   );
 }

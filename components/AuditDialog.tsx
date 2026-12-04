@@ -167,7 +167,7 @@ export function AuditDialog({ open, mode, onClose }: AuditDialogProps) {
             {copy.eyebrow}
           </p>
           <DialogClose
-            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-line bg-panel-muted text-lg leading-none text-steel transition hover:bg-mist hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat"
+            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-line bg-panel-muted text-lg leading-none text-steel transition hover:bg-mist hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat"
             aria-label="Close"
           >
             ×
@@ -176,7 +176,7 @@ export function AuditDialog({ open, mode, onClose }: AuditDialogProps) {
 
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch]">
           <div className="grid md:grid-cols-2">
-            <section className="border-b border-line bg-gradient-to-br from-accent via-forge-mid to-paper px-4 py-5 sm:px-8 sm:py-7 md:border-b-0 md:border-r md:border-line">
+            <section className="border-b border-line bg-linear-to-br from-accent via-forge-mid to-paper px-4 py-5 sm:px-8 sm:py-7 md:border-b-0 md:border-r md:border-line">
               <DialogTitle className="font-display text-[1.45rem] font-bold leading-[1.2] tracking-tight text-ink sm:text-3xl md:text-[2rem] lg:text-[2.15rem]">
                 {draft ? "Finish in your email app." : copy.title}
               </DialogTitle>

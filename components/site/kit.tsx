@@ -1,0 +1,535 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { LucideIcon } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CalendarCheck,
+  Check,
+  Clock,
+  FileSearch,
+} from "lucide-react";
+import type { ReactNode } from "react";
+import { AuditTrigger } from "@/components/AuditTrigger";
+import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
+import { ConsultationTrigger } from "@/components/ConsultationTrigger";
+import { Reveal } from "@/components/Reveal";
+
+/*
+ * Shared building blocks that carry the home page design language to every
+ * other page: split section headers, hairline numbered rows, icon panels,
+ * cards with a copper hover line, check lists and arrow links.
+ */
+
+export const btnPrimary =
+  "btn-heat inline-flex items-center justify-center rounded-lg px-6 py-3 text-sm font-semibold text-ink";
+export const btnSecondary =
+  "btn-ghost inline-flex items-center justify-center rounded-lg px-6 py-3 text-sm font-semibold text-ink";
+
+export function Eyebrow({
+  children,
+  accent = false,
+  className = "",
+}: {
+  children: ReactNode;
+  accent?: boolean;
+  className?: string;
+}) {
+  if (accent) {
+    return (
+      <div className={`flex items-center gap-3 ${className}`}>
+        <span className="h-px w-8 bg-heat sm:w-10" aria-hidden="true" />
+        <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-heat-deep">
+          {children}
+        </p>
+      </div>
+    );
+  }
+  return (
+    <p
+      className={`font-mono text-[11px] uppercase tracking-[0.08em] text-steel ${className}`}
+    >
+      {children}
+    </p>
+  );
+}
+
+export function TextLink({
+  href,
+  children,
+  className = "",
+}: {
+  href: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <Link
+      href={href}
+      className={`group/arrow inline-flex items-center gap-1.5 text-sm font-semibold text-brass underline decoration-heat/50 underline-offset-4 transition hover:text-ink hover:decoration-heat focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat ${className}`}
+    >
+      {children}
+      <ArrowRight
+        aria-hidden="true"
+        className="h-4 w-4 shrink-0 transition-transform group-hover/arrow:translate-x-0.5"
+      />
+    </Link>
+  );
+}
+
+/** Photo backdrop for page heroes: image on the right, white fade where copy sits. */
+export function HeroBackdrop({
+  image = "/hero-lab.jpg",
+  position = "70% 40%",
+}: {
+  image?: string;
+  position?: string;
+}) {
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <Image
+        src={image}
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover"
+        style={{ objectPosition: position }}
+      />
+      <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(255,255,255,0.97)_0%,rgba(255,255,255,0.9)_35%,rgba(255,255,255,0.55)_60%,rgba(255,255,255,0.2)_80%,rgba(255,255,255,0.05)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.4)_0%,transparent_25%,transparent_60%,rgba(255,255,255,0.9)_100%)]" />
+      <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-paper via-paper/70 to-transparent" />
+    </div>
+  );
+}
+
+/** Page-top hero: breadcrumbs, accent eyebrow, large title, lead, actions, optional aside. */
+export function PageHero({
+  crumbs,
+  eyebrow,
+  title,
+  lead,
+  actions,
+  aside,
+  meta,
+  image,
+  imagePosition,
+}: {
+  image?: string;
+  imagePosition?: string;
+  crumbs?: Crumb[];
+  eyebrow: ReactNode;
+  title: ReactNode;
+  lead?: ReactNode;
+  actions?: ReactNode;
+  aside?: ReactNode;
+  meta?: ReactNode;
+}) {
+  return (
+    <section className="relative overflow-hidden border-b border-line bg-paper">
+      <HeroBackdrop image={image} position={imagePosition} />
+      <div
+        className={`relative mx-auto grid max-w-6xl gap-12 px-5 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-24 ${
+          aside ? "lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-16" : ""
+        }`}
+      >
+        <Reveal>
+          {crumbs ? <Breadcrumbs items={crumbs} /> : null}
+          <Eyebrow accent className={crumbs ? "mt-8" : ""}>
+            {eyebrow}
+          </Eyebrow>
+          <h1 className="mt-6 max-w-4xl font-display text-[clamp(2.6rem,6.5vw,4.75rem)] font-medium leading-[0.98] tracking-[-0.03em] text-heading">
+            {title}
+          </h1>
+          {lead ? (
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft sm:text-xl">
+              {lead}
+            </p>
+          ) : null}
+          {meta ? <div className="mt-5 text-sm text-steel">{meta}</div> : null}
+          {actions ? (
+            <div className="mt-9 flex flex-wrap items-center gap-3">{actions}</div>
+          ) : null}
+        </Reveal>
+        {aside ? <Reveal delayMs={100}>{aside}</Reveal> : null}
+      </div>
+    </section>
+  );
+}
+
+/** Section header: eyebrow + heading on the left, supporting text or link on the right. */
+export function SectionHeader({
+  eyebrow,
+  title,
+  body,
+  aside,
+  className = "",
+}: {
+  eyebrow?: ReactNode;
+  title: ReactNode;
+  body?: ReactNode;
+  aside?: ReactNode;
+  className?: string;
+}) {
+  return (
+    <Reveal
+      className={`flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between ${className}`}
+    >
+      <div>
+        {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
+        <h2 className="mt-3 max-w-2xl font-display text-4xl font-bold tracking-tight text-heading sm:text-5xl">
+          {title}
+        </h2>
+        {body ? <p className="mt-4 max-w-xl text-base text-steel">{body}</p> : null}
+      </div>
+      {aside ? <div className="max-w-sm shrink-0 text-base text-steel">{aside}</div> : null}
+    </Reveal>
+  );
+}
+
+/** Hairline rows with a large number, as in "Who we help". */
+export function NumberedRows({
+  items,
+  compact = false,
+}: {
+  items: { title: ReactNode; body?: ReactNode; extra?: ReactNode }[];
+  compact?: boolean;
+}) {
+  return (
+    <div className="border-b border-line">
+      {items.map((item, i) => (
+        <Reveal
+          key={i}
+          delayMs={Math.min(i * 60, 240)}
+          className={`group relative grid grid-cols-[auto_1fr] gap-x-6 border-t border-line sm:gap-x-10 ${
+            compact ? "py-6 sm:py-7" : "py-8 sm:py-10"
+          }`}
+        >
+          <span className="absolute left-0 top-0 h-px w-0 bg-heat transition-all duration-500 group-hover:w-full" />
+          <p
+            className={`font-display font-bold leading-none text-brass/50 transition-colors duration-300 group-hover:text-heat ${
+              compact ? "text-2xl sm:text-3xl" : "text-3xl sm:text-4xl"
+            }`}
+          >
+            {String(i + 1).padStart(2, "0")}
+          </p>
+          <div>
+            <h3
+              className={`font-display font-bold tracking-tight text-heading ${
+                compact ? "text-lg leading-snug sm:text-xl" : "text-2xl"
+              }`}
+            >
+              {item.title}
+            </h3>
+            {item.body ? (
+              <p className="mt-2 max-w-xl text-base leading-relaxed text-steel">
+                {item.body}
+              </p>
+            ) : null}
+            {item.extra}
+          </div>
+        </Reveal>
+      ))}
+    </div>
+  );
+}
+
+/** One bordered panel split into icon columns, as in "Why Anvilry Labs". */
+export function IconPanel({
+  items,
+  columns = 4,
+}: {
+  items: { icon: LucideIcon; title: ReactNode; body: ReactNode }[];
+  columns?: 2 | 3 | 4;
+}) {
+  const cols =
+    columns === 4
+      ? "sm:grid-cols-2 lg:grid-cols-4"
+      : columns === 3
+        ? "md:grid-cols-3"
+        : "sm:grid-cols-2";
+  return (
+    <Reveal
+      delayMs={80}
+      className={`grid gap-px overflow-hidden rounded-2xl border border-line bg-line shadow-[var(--shadow-soft)] ${cols}`}
+    >
+      {items.map((item, i) => {
+        const Icon = item.icon;
+        return (
+          <div
+            key={i}
+            className="group relative flex flex-col bg-panel p-7 transition-colors duration-300 hover:bg-forge"
+          >
+            <span className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-heat transition-transform duration-500 group-hover:scale-x-100" />
+            <div className="flex items-center justify-between">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-heat/10 text-heat transition-colors duration-300 group-hover:bg-heat group-hover:text-white">
+                <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
+              </span>
+              <span className="font-mono text-[11px] text-steel">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+            </div>
+            <h3 className="mt-8 font-display text-xl font-bold tracking-tight text-heading">
+              {item.title}
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-steel">{item.body}</p>
+          </div>
+        );
+      })}
+    </Reveal>
+  );
+}
+
+/** Card with copper hover line and round arrow, as in "What we build". */
+export function LinkCard({
+  href,
+  eyebrow,
+  title,
+  body,
+  children,
+  delayMs = 0,
+  className = "",
+}: {
+  href: string;
+  eyebrow?: ReactNode;
+  title: ReactNode;
+  body?: ReactNode;
+  children?: ReactNode;
+  delayMs?: number;
+  className?: string;
+}) {
+  return (
+    <Reveal
+      delayMs={delayMs}
+      className={`surface-card group relative flex flex-col overflow-hidden rounded-2xl p-7 sm:p-8 ${className}`}
+    >
+      <span className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-heat transition-transform duration-500 group-hover:scale-x-100" />
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          {eyebrow ? (
+            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-heat">
+              {eyebrow}
+            </p>
+          ) : null}
+          <h3
+            className={`font-display text-2xl font-bold leading-snug tracking-tight text-heading ${
+              eyebrow ? "mt-3" : ""
+            }`}
+          >
+            <Link
+              href={href}
+              className="after:absolute after:inset-0 focus-visible:outline-none"
+            >
+              {title}
+            </Link>
+          </h3>
+        </div>
+        <span
+          aria-hidden="true"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-ink transition group-hover:border-heat group-hover:bg-heat group-hover:text-white group-has-[a:focus-visible]:outline group-has-[a:focus-visible]:outline-2 group-has-[a:focus-visible]:outline-offset-2 group-has-[a:focus-visible]:outline-heat"
+        >
+          <ArrowUpRight className="h-4 w-4" />
+        </span>
+      </div>
+      {body ? (
+        <p className="mt-3 max-w-lg text-base leading-relaxed text-steel">{body}</p>
+      ) : null}
+      {children ? <div className="relative z-10 mt-auto pt-6">{children}</div> : null}
+    </Reveal>
+  );
+}
+
+/** Two-column hairline list with copper check marks. */
+export function CheckList({
+  items,
+  columns = 2,
+}: {
+  items: ReactNode[];
+  columns?: 1 | 2;
+}) {
+  return (
+    <ul
+      className={`grid border-b border-line ${columns === 2 ? "sm:grid-cols-2 sm:gap-x-12" : ""}`}
+    >
+      {items.map((item, i) => (
+        <li key={i} className="flex gap-4 border-t border-line py-5">
+          <span
+            className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-heat/10 text-heat"
+            aria-hidden="true"
+          >
+            <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
+          </span>
+          <span className="text-base leading-relaxed text-ink-soft">{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Small arrow list of links, used for "keep reading" style blocks. */
+export function ArrowLinkList({
+  items,
+  columns = 1,
+}: {
+  items: { href: string; label: ReactNode }[];
+  columns?: 1 | 2 | 3;
+}) {
+  const cols =
+    columns === 3
+      ? "sm:grid-cols-2 lg:grid-cols-3 sm:gap-x-10"
+      : columns === 2
+        ? "sm:grid-cols-2 sm:gap-x-10"
+        : "";
+  return (
+    <ul className={`grid border-b border-line ${cols}`}>
+      {items.map((item) => (
+        <li key={item.href} className="border-t border-line">
+          <Link
+            href={item.href}
+            className="group/item flex items-center justify-between gap-4 py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat"
+          >
+            <span className="font-display text-lg font-bold tracking-tight text-heading transition group-hover/item:text-heat-deep">
+              {item.label}
+            </span>
+            <ArrowRight
+              aria-hidden="true"
+              className="h-4 w-4 shrink-0 text-steel transition group-hover/item:translate-x-1 group-hover/item:text-heat"
+            />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Sticky heading on the left, content on the right, as in "Who we help". */
+export function SplitSection({
+  eyebrow,
+  title,
+  body,
+  action,
+  children,
+  className = "bg-workshop",
+}: {
+  eyebrow?: ReactNode;
+  title: ReactNode;
+  body?: ReactNode;
+  action?: ReactNode;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <section className={`relative overflow-hidden py-20 sm:py-28 ${className}`}>
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <Reveal className="lg:sticky lg:top-40 lg:self-start">
+          {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
+          <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-heading sm:text-5xl">
+            {title}
+          </h2>
+          {body ? <p className="mt-4 max-w-md text-base text-steel">{body}</p> : null}
+          {action ? <div className="mt-8">{action}</div> : null}
+        </Reveal>
+        <div>{children}</div>
+      </div>
+    </section>
+  );
+}
+
+/** Shell for a full-width section with the standard container. */
+export function Section({
+  children,
+  className = "bg-workshop",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <section className={`relative overflow-hidden py-20 sm:py-28 ${className}`}>
+      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">{children}</div>
+    </section>
+  );
+}
+
+/** Dark call-to-action panel with two action tiles. Used on every page. */
+export function CtaPanel({
+  eyebrow = "Software, properly forged.",
+  title,
+  body,
+  location = "cta_panel",
+}: {
+  eyebrow?: ReactNode;
+  title: ReactNode;
+  body?: ReactNode;
+  location?: string;
+}) {
+  const tile =
+    "group/tile relative flex w-full cursor-pointer items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5 text-left transition duration-300 hover:-translate-y-0.5 hover:border-heat/60 hover:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat";
+  return (
+    <div className="relative overflow-hidden rounded-3xl bg-ink px-6 py-12 text-white shadow-[0_30px_80px_rgba(11,18,32,0.25)] sm:px-12 sm:py-16">
+      <div className="noise-overlay absolute inset-0 opacity-40" />
+      <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-heat/25 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-heat/10 blur-3xl" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1 heat-bar" />
+
+      <div className="relative grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-16">
+        <div>
+          <div className="flex items-center gap-3">
+            <span className="h-px w-8 bg-heat sm:w-10" aria-hidden="true" />
+            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-amber-400">
+              {eyebrow}
+            </p>
+          </div>
+          <h2 className="mt-6 max-w-xl font-display text-4xl font-bold leading-[1.02] tracking-tight text-white sm:text-6xl">
+            {title}
+          </h2>
+          {body ? (
+            <p className="mt-5 max-w-md text-base leading-relaxed text-white/65 sm:text-lg">
+              {body}
+            </p>
+          ) : null}
+        </div>
+
+        <div className="grid gap-3">
+          <ConsultationTrigger location={location} className={tile}>
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-heat text-white">
+              <CalendarCheck aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
+            </span>
+            <span className="flex-1">
+              <span className="block font-display text-lg font-bold tracking-tight text-white">
+                Book a free consultation
+              </span>
+              <span className="mt-0.5 block text-sm text-white/60">
+                A short call on goals, approach and fit.
+              </span>
+            </span>
+            <ArrowUpRight
+              aria-hidden="true"
+              className="h-5 w-5 shrink-0 text-white/50 transition duration-300 group-hover/tile:rotate-45 group-hover/tile:text-amber-400"
+            />
+          </ConsultationTrigger>
+          <AuditTrigger location={location} className={tile}>
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-amber-400">
+              <FileSearch aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
+            </span>
+            <span className="flex-1">
+              <span className="block font-display text-lg font-bold tracking-tight text-white">
+                Get my free audit
+              </span>
+              <span className="mt-0.5 block text-sm text-white/60">
+                Speed, SEO and structure, fixes first.
+              </span>
+            </span>
+            <ArrowUpRight
+              aria-hidden="true"
+              className="h-5 w-5 shrink-0 text-white/50 transition duration-300 group-hover/tile:rotate-45 group-hover/tile:text-amber-400"
+            />
+          </AuditTrigger>
+          <p className="mt-2 flex items-center gap-2 text-sm text-white/50">
+            <Clock aria-hidden="true" className="h-4 w-4" />
+            We reply within one working day.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}

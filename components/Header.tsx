@@ -138,21 +138,15 @@ export function Header() {
         ref={headerRef}
         className="sticky top-0 z-40 border-b border-line/80 bg-paper/75 backdrop-blur-2xl"
       >
-        <span
-          ref={progressRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 -bottom-px h-0.5 origin-left bg-gradient-to-r from-heat/70 to-heat"
-          style={{ transform: "scaleX(0)" }}
-        />
         <button
           type="button"
           onClick={() => {
             trackEvent("audit_cta_click", { location: "announcement_bar" });
             openAudit();
           }}
-          className="group flex w-full cursor-pointer items-center justify-center border-b border-line bg-[#0b1220] px-4 py-2.5 text-center text-[#ffffff] transition hover:bg-[#1e293b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-heat"
+          className="group flex w-full cursor-pointer items-center justify-center border-b border-line bg-forge-navy px-4 py-2.5 text-center text-bone transition hover:bg-deep-steel focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-heat"
         >
-          <span className="max-w-[22rem] text-[12px] font-medium leading-snug text-[#ffffff]/85 sm:max-w-none sm:text-[13px]">
+          <span className="max-w-[22rem] text-[12px] font-medium leading-snug text-bone/85 sm:max-w-none sm:text-[13px]">
             Free website and SEO audit for new enquiries.{" "}
             <span className="inline-flex items-center gap-1 font-semibold text-heading transition group-hover:text-[#a4662c]">
               Claim yours
@@ -164,10 +158,18 @@ export function Header() {
           </span>
         </button>
 
+        <div className="relative" aria-hidden="true">
+          <span
+            ref={progressRef}
+            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 origin-left bg-linear-to-r from-heat/70 to-heat"
+            style={{ transform: "scaleX(0)" }}
+          />
+        </div>
+
         <div className="mx-auto flex h-[4.75rem] max-w-6xl items-center justify-between gap-4 px-5 sm:h-20 sm:px-8">
           <Link
             href="/"
-            className="group flex items-center rounded-sm text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat"
+            className="group flex items-center rounded-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat"
             onClick={() => setMenuOpen(false)}
           >
             <Image
@@ -206,7 +208,7 @@ export function Header() {
                     active ? hideUnderline() : moveUnderline(e.currentTarget)
                   }
                   onBlur={hideUnderline}
-                  className={`relative flex h-full items-center px-3.5 text-[15px] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-heat xl:px-4 ${
+                  className={`relative flex h-full items-center px-3.5 text-[15px] transition-colors duration-200 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-heat xl:px-4 ${
                     active ? "font-semibold text-ink" : "text-steel hover:text-ink"
                   }`}
                   aria-current={active ? "page" : undefined}
@@ -237,7 +239,7 @@ export function Header() {
             <button
               ref={menuButtonRef}
               type="button"
-              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-line text-ink transition hover:bg-mist focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat lg:hidden"
+              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-line text-ink transition hover:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat lg:hidden"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               aria-controls={menuOpen ? "mobile-sidebar" : undefined}
@@ -302,7 +304,7 @@ export function Header() {
               ref={closeButtonRef}
               type="button"
               onClick={() => setMenuOpen(false)}
-              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-line text-ink transition hover:rotate-90 hover:bg-mist focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat"
+              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-line text-ink transition hover:rotate-90 hover:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat"
               aria-label="Close menu"
             >
               <X aria-hidden="true" className="h-4 w-4" />
@@ -330,7 +332,7 @@ export function Header() {
                       href={link.href}
                       onClick={() => setMenuOpen(false)}
                       aria-current={active ? "page" : undefined}
-                      className={`group relative flex items-center gap-4 rounded-2xl px-3 py-3.5 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat ${
+                      className={`group relative flex items-center gap-4 rounded-2xl px-3 py-3.5 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat ${
                         active ? "bg-heat/10" : "hover:bg-forge"
                       }`}
                     >

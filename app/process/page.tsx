@@ -1,8 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AuditTrigger } from "@/components/AuditTrigger";
+import { ChevronRight } from "lucide-react";
 import { ProcessStages } from "@/components/ProcessStages";
 import { Reveal } from "@/components/Reveal";
+import { ServiceCta } from "@/components/ServiceCta";
+import {
+  CheckList,
+  PageHero,
+  Section,
+  SectionHeader,
+  SplitSection,
+  btnPrimary,
+  btnSecondary,
+} from "@/components/site/kit";
 
 export const metadata: Metadata = {
   title: "Process",
@@ -68,54 +79,45 @@ const commitments = [
 export default function ProcessPage() {
   return (
     <div className="bg-workshop">
-      {/* Hero: one composition */}
-      <section className="relative overflow-hidden border-b border-line">
-        <div className="pointer-events-none absolute inset-0 bg-forge-plane opacity-90" />
-        <div className="pointer-events-none absolute -right-20 top-10 h-72 w-72 rounded-full bg-heat/8 blur-3xl" />
-        <div className="pointer-events-none absolute -left-16 bottom-0 h-64 w-64 rounded-full bg-brass/10 blur-3xl" />
+      <PageHero
+        eyebrow="Process"
+        title="Six stages. No surprises."
+        lead="The process is part of the brand. A working demo at every milestone — not a leap of faith."
+        actions={
+          <>
+            <Link href="/contact" className={btnPrimary}>
+              Start a project
+            </Link>
+            <AuditTrigger location="process_hero" className={btnSecondary}>
+              Get my free audit
+            </AuditTrigger>
+          </>
+        }
+      />
 
-        <div className="relative mx-auto max-w-6xl px-5 pb-14 pt-16 text-center sm:px-8 sm:pb-20 sm:pt-24">
-          <Reveal className="mx-auto max-w-3xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-brass">
-              Process
-            </p>
-            <h1 className="mt-5 font-display text-[clamp(2.75rem,8vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.03em] text-heading">
-              Six stages.{" "}
-              <span className="bg-gradient-to-r from-ink via-brass to-heat bg-clip-text text-transparent">
-                No surprises.
-              </span>
-            </h1>
-            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-steel sm:text-xl">
-              The process is part of the brand. A working demo at every
-              milestone — not a leap of faith.
-            </p>
-          </Reveal>
-
-          <Reveal delayMs={120} className="mx-auto mt-12 max-w-4xl text-left sm:mt-14">
-            <ProcessStages />
-          </Reveal>
-        </div>
-      </section>
+      <Section className="border-b border-line bg-forge-plane">
+        <SectionHeader
+          eyebrow="Process reel"
+          title="Watch a project take shape."
+          aside="Six stages, each ending in something you can hold."
+        />
+        <Reveal delayMs={100} className="mt-10">
+          <ProcessStages />
+        </Reveal>
+      </Section>
 
       {/* Forge path */}
       <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-        <Reveal>
-          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
-            The forge path
-          </p>
-          <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight text-heading sm:text-4xl">
-            What happens in each stage.
-          </h2>
-          <p className="mt-4 max-w-xl text-base text-steel sm:text-lg">
-            Every stage ends with something you can hold: a document, a demo or
-            a live system.
-          </p>
-        </Reveal>
+        <SectionHeader
+          eyebrow="The forge path"
+          title="What happens in each stage."
+          aside="Every stage ends with something you can hold: a document, a demo or a live system."
+        />
 
         <ol className="relative mt-14 space-y-0">
           <div
             aria-hidden="true"
-            className="absolute left-[1.15rem] top-3 bottom-3 w-px bg-gradient-to-b from-heat via-brass/40 to-white/10 sm:left-[1.35rem]"
+            className="absolute left-[1.15rem] top-3 bottom-3 w-px bg-linear-to-b from-heat via-brass/40 to-white/10 sm:left-[1.35rem]"
           />
 
           {stages.map((stage, i) => (
@@ -123,7 +125,7 @@ export default function ProcessPage() {
               <li className="relative grid gap-6 py-10 pl-12 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] sm:gap-10 sm:pl-16 lg:gap-16">
                 <span
                   aria-hidden="true"
-                  className="absolute left-0 top-10 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-panel font-mono text-[11px] text-ink sm:h-11 sm:w-11 sm:text-xs"
+                  className="absolute left-0 top-10 flex h-9 w-9 items-center justify-center rounded-full border border-heat/30 bg-panel font-mono text-[11px] text-heat-deep shadow-[0_0_0_6px_var(--paper)] sm:h-11 sm:w-11 sm:text-xs"
                 >
                   {stage.n}
                 </span>
@@ -141,9 +143,7 @@ export default function ProcessPage() {
                         key={mark}
                         className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-soft"
                       >
-                        <span className="text-heat-deep" aria-hidden="true">
-                          ▸
-                        </span>
+                        <ChevronRight aria-hidden="true" className="h-3.5 w-3.5 text-heat" />
                         {mark}
                       </li>
                     ))}
@@ -155,7 +155,7 @@ export default function ProcessPage() {
                   <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-brass">
                     What you see
                   </p>
-                  <p className="mt-3 font-display text-xl font-semibold leading-snug text-ink sm:text-2xl">
+                  <p className="mt-3 font-display text-xl font-semibold leading-snug text-heading sm:text-2xl">
                     {stage.see}
                   </p>
                 </div>
@@ -166,64 +166,27 @@ export default function ProcessPage() {
       </section>
 
       {/* Commitments */}
-      <section className="relative overflow-hidden border-y border-line bg-forge py-20 text-ink sm:py-28">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_80%_0%,rgba(180,83,9,0.18),transparent_55%)]" />
-        <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-          <Reveal>
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
-              Our commitments
-            </p>
-            <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight text-heading sm:text-4xl">
-              What we hold ourselves to.
-            </h2>
-          </Reveal>
-
-          <ul className="mt-12 grid gap-x-12 gap-y-0 sm:grid-cols-2">
-            {commitments.map((item, i) => (
-              <Reveal key={item} delayMs={i * 40}>
-                <li className="flex gap-4 border-t border-line py-5">
-                  <span
-                    className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-heat/5 text-xs text-heat-deep"
-                    aria-hidden="true"
-                  >
-                    ✓
-                  </span>
-                  <span className="text-base leading-relaxed text-ink-soft">
-                    {item}
-                  </span>
-                </li>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <SplitSection
+        eyebrow="Our commitments"
+        title="What we hold ourselves to."
+        body="Written into every Blueprint, so you can hold us to them too."
+        className="border-y border-line bg-forge-plane"
+      >
+        <Reveal delayMs={80}>
+          <CheckList items={commitments} columns={1} />
+        </Reveal>
+      </SplitSection>
 
       {/* Close */}
-      <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+      <Section>
         <Reveal>
-          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
-            Next step
-          </p>
-          <h2 className="mt-3 max-w-2xl font-display text-4xl font-bold tracking-tight text-heading sm:text-5xl">
-            Ready to start at Brief?
-          </h2>
-          <p className="mt-4 max-w-lg text-lg text-steel">
-            Tell us what you’re building, or claim a free audit of what you
-            already have.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/contact"
-              className="btn-heat inline-flex rounded-md px-5 py-3.5 text-sm font-semibold text-ink"
-            >
-              Start a project
-            </Link>
-            <AuditTrigger className="btn-ghost inline-flex rounded-md px-5 py-3.5 text-sm font-semibold text-ink">
-              Get my free audit
-            </AuditTrigger>
-          </div>
+          <ServiceCta
+            title="Ready to start at Brief?"
+            body="Tell us what you’re building, or claim a free audit of what you already have."
+            location="process_cta"
+          />
         </Reveal>
-      </section>
+      </Section>
     </div>
   );
 }

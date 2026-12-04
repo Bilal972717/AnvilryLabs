@@ -1,11 +1,24 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { AuditTrigger } from "@/components/AuditTrigger";
+import { ConsultationTrigger } from "@/components/ConsultationTrigger";
+import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
 import { ServiceCta } from "@/components/ServiceCta";
+import {
+  ArrowLinkList,
+  CheckList,
+  Eyebrow,
+  NumberedRows,
+  PageHero,
+  Section,
+  SectionHeader,
+  SplitSection,
+  TextLink,
+  btnPrimary,
+  btnSecondary,
+} from "@/components/site/kit";
 import { faqPageJsonLd } from "@/lib/faqs";
 import { getArticle } from "@/lib/journal";
 import { getService, serviceSlugs } from "@/lib/services";
@@ -63,172 +76,150 @@ export default async function ServiceDetailPage({ params }: PageProps) {
     areaServed: ["US", "GB", "EU", "AE", "SA"],
   };
 
+  const steps = service.process.map((step) => {
+    const [title, ...rest] = step.split(": ");
+    const body = rest.join(": ");
+    return body
+      ? { title, body: body.charAt(0).toUpperCase() + body.slice(1) }
+      : { title: step };
+  });
+
   return (
-    <div className="bg-workshop">
+    <>
       <JsonLd data={professionalServiceLd} />
       <JsonLd data={faqPageJsonLd(service.faqs)} />
 
-      <section className="mx-auto max-w-6xl px-5 pb-10 pt-16 sm:px-8 sm:pt-24">
-        <Reveal>
-          <Breadcrumbs
-            items={[
-              { label: "Home", href: "/" },
-              { label: "Services", href: "/services" },
-              { label: service.title },
-            ]}
-          />
-          <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
-            {service.line} · {service.title}
-          </p>
-          <h1 className="mt-4 max-w-3xl font-display text-4xl font-medium tracking-tight text-heading sm:text-6xl">
-            {service.h1}
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-steel">
-            {service.intro}
-          </p>
-          <p className="mt-4 text-sm text-ink-soft">
-            Built for: {service.audience}
-          </p>
-        </Reveal>
-      </section>
-
-      <section className="mx-auto max-w-6xl space-y-16 px-5 pb-24 sm:px-8">
-        <Reveal className="border-t border-line pt-10">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-heading">
-            How we deliver it
-          </h2>
-          <ol className="mt-6 grid gap-3 sm:grid-cols-2">
-            {service.process.map((step, index) => (
-              <li
-                key={step}
-                className="border border-line bg-paper-elevated px-4 py-3 text-sm text-ink-soft"
-              >
-                <span className="font-mono text-[11px] text-heat-deep">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <p className="mt-2">{step}</p>
-              </li>
-            ))}
-          </ol>
-        </Reveal>
-
-        <Reveal className="border-t border-line pt-10">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-heading">
-            Deliverables
-          </h2>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-            {service.deliverables.map((item) => (
-              <li
-                key={item}
-                className="border border-line bg-paper-elevated px-4 py-3 text-sm text-ink-soft"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-
-        <div className="grid gap-10 border-t border-line pt-10 lg:grid-cols-2">
-          <Reveal>
-            <h2 className="font-display text-3xl font-bold tracking-tight text-heading">
-              Tech stack
-            </h2>
-            <ul className="mt-6 space-y-3">
-              {service.stack.map((item) => (
-                <li key={item} className="text-sm leading-relaxed text-steel">
-                  <span className="mr-2 text-heat-deep">✓</span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-          <Reveal delayMs={60}>
-            <h2 className="font-display text-3xl font-bold tracking-tight text-heading">
-              Trust signals
-            </h2>
-            <ul className="mt-6 space-y-3">
-              {service.proof.map((item) => (
-                <li key={item} className="text-sm leading-relaxed text-steel">
-                  <span className="mr-2 text-heat-deep">✓</span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
-
-        <Reveal className="border-t border-line pt-10">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-heading">
-            Questions
-          </h2>
-          <div className="mt-6 divide-y divide-line border-y border-line">
-            {service.faqs.map((item) => (
-              <div key={item.q} className="py-5">
-                <h3 className="font-display text-xl font-semibold tracking-tight text-heading">
-                  {item.q}
-                </h3>
-                <p className="mt-2 max-w-3xl text-base leading-relaxed text-steel">
-                  {item.a}
-                </p>
+      <PageHero
+        image="/hero-dev-poster.jpg"
+        imagePosition="70% 50%"
+        crumbs={[
+          { label: "Home", href: "/" },
+          { label: "Services", href: "/services" },
+          { label: service.title },
+        ]}
+        eyebrow={`${service.line} · ${service.title}`}
+        title={service.h1}
+        lead={service.intro}
+        actions={
+          <>
+            <ConsultationTrigger location={`service_${service.slug}`} className={btnPrimary}>
+              Book a free consultation
+            </ConsultationTrigger>
+            <AuditTrigger location={`service_${service.slug}`} className={btnSecondary}>
+              Get my free audit
+            </AuditTrigger>
+          </>
+        }
+        aside={
+          <div className="surface-card rounded-2xl p-7">
+            <Eyebrow>At a glance</Eyebrow>
+            <dl className="mt-5 divide-y divide-line border-y border-line text-sm">
+              <div className="flex justify-between gap-6 py-3.5">
+                <dt className="text-steel">Service line</dt>
+                <dd className="text-right font-semibold text-ink">{service.line}</dd>
               </div>
-            ))}
+              <div className="flex justify-between gap-6 py-3.5">
+                <dt className="text-steel">Built for</dt>
+                <dd className="text-right font-semibold text-ink">{service.audience}</dd>
+              </div>
+              <div className="flex justify-between gap-6 py-3.5">
+                <dt className="text-steel">Pricing</dt>
+                <dd className="text-right font-semibold text-ink">Fixed scope, in writing</dd>
+              </div>
+            </dl>
+            <TextLink href="/pricing-guide" className="mt-5">
+              Read the pricing guide
+            </TextLink>
           </div>
+        }
+      />
+
+      <SplitSection
+        eyebrow="Process"
+        title="How we deliver it."
+        body="Every stage ends with something you can hold: a document, a demo or a live system."
+        action={<TextLink href="/process">See the full process</TextLink>}
+      >
+        <NumberedRows items={steps} compact />
+      </SplitSection>
+
+      <Section className="border-y border-line bg-forge-plane">
+        <SectionHeader
+          eyebrow="Deliverables"
+          title="What you walk away with."
+          aside="Everything below is yours at handover: code, assets, documentation and access."
+        />
+        <Reveal delayMs={80} className="mt-10">
+          <CheckList items={service.deliverables} />
         </Reveal>
+      </Section>
 
-        {(relatedServices.length > 0 || relatedArticles.length > 0) && (
-          <Reveal className="border-t border-line pt-10">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-heading">
-              Keep reading
-            </h2>
-            <div className="mt-6 grid gap-8 sm:grid-cols-2">
-              {relatedServices.length > 0 ? (
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
-                    Related services
-                  </p>
-                  <ul className="mt-3 space-y-2">
-                    {relatedServices.map((item) => (
-                      <li key={item.slug}>
-                        <Link
-                          href={`/services/${item.slug}`}
-                          className="group/arrow inline-flex items-center gap-1.5 text-sm font-semibold text-brass underline decoration-heat/60 underline-offset-4 hover:text-ink"
-                        >
-                          {item.title}
-                          <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform group-hover/arrow:translate-x-0.5" />
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-              {relatedArticles.length > 0 ? (
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
-                    Related articles
-                  </p>
-                  <ul className="mt-3 space-y-2">
-                    {relatedArticles.map((item) => (
-                      <li key={item.slug}>
-                        <Link
-                          href={`/journal/${item.slug}`}
-                          className="group/arrow inline-flex items-center gap-1.5 text-sm font-semibold text-brass underline decoration-heat/60 underline-offset-4 hover:text-ink"
-                        >
-                          {item.title}
-                          <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform group-hover/arrow:translate-x-0.5" />
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-            </div>
-          </Reveal>
-        )}
+      <Section>
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <SectionHeader eyebrow="Tech stack" title="Built on proven tools." />
+            <Reveal delayMs={80} className="mt-8">
+              <CheckList items={service.stack} columns={1} />
+            </Reveal>
+          </div>
+          <div>
+            <SectionHeader eyebrow="Trust signals" title="How you know it holds." />
+            <Reveal delayMs={120} className="mt-8">
+              <CheckList items={service.proof} columns={1} />
+            </Reveal>
+          </div>
+        </div>
+      </Section>
 
+      <SplitSection
+        eyebrow="FAQ"
+        title="Questions, answered."
+        className="border-t border-line bg-workshop"
+      >
+        <Reveal delayMs={80}>
+          <Faq items={service.faqs} />
+        </Reveal>
+      </SplitSection>
+
+      {(relatedServices.length > 0 || relatedArticles.length > 0) && (
+        <Section className="border-t border-line bg-forge-plane">
+          <SectionHeader eyebrow="Keep reading" title="Related work and guides." />
+          <div className="mt-10 grid gap-10 md:grid-cols-2">
+            {relatedServices.length > 0 ? (
+              <Reveal>
+                <Eyebrow>Related services</Eyebrow>
+                <div className="mt-4">
+                  <ArrowLinkList
+                    items={relatedServices.map((item) => ({
+                      href: `/services/${item.slug}`,
+                      label: item.title,
+                    }))}
+                  />
+                </div>
+              </Reveal>
+            ) : null}
+            {relatedArticles.length > 0 ? (
+              <Reveal delayMs={80}>
+                <Eyebrow>Related articles</Eyebrow>
+                <div className="mt-4">
+                  <ArrowLinkList
+                    items={relatedArticles.map((item) => ({
+                      href: `/journal/${item.slug}`,
+                      label: item.title,
+                    }))}
+                  />
+                </div>
+              </Reveal>
+            ) : null}
+          </div>
+        </Section>
+      )}
+
+      <Section>
         <Reveal>
           <ServiceCta />
         </Reveal>
-      </section>
-    </div>
+      </Section>
+    </>
   );
 }

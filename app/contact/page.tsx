@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { AnvilryLogo } from "@/components/AnvilryLogo";
 import { ContactForm } from "@/components/ContactForm";
+import { ArrowUpRight, Clock, Mail, Receipt, UserRound } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
+import { Eyebrow, HeroBackdrop } from "@/components/site/kit";
+import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -12,14 +15,17 @@ export const metadata: Metadata = {
 
 const points = [
   {
+    icon: Clock,
     title: "One working day",
     body: "We reply with a clear next step, not a sales script.",
   },
   {
+    icon: UserRound,
     title: "Named contact",
     body: "One person owns the conversation from first reply onward.",
   },
   {
+    icon: Receipt,
     title: "No hidden costs",
     body: "Scope and pricing stay in writing before anything is built.",
   },
@@ -27,80 +33,75 @@ const points = [
 
 export default function ContactPage() {
   return (
-    <div className="relative overflow-hidden bg-workshop">
-      <div className="pointer-events-none absolute -left-24 top-24 h-80 w-80 rounded-full bg-heat/5 blur-3xl" />
-      <div className="pointer-events-none absolute -right-16 bottom-10 h-96 w-96 rounded-full bg-brass/10 blur-3xl" />
+    <section className="relative overflow-hidden bg-paper">
+      <HeroBackdrop />
 
-      <section className="relative mx-auto max-w-6xl px-5 pb-10 pt-16 text-center sm:px-8 sm:pt-24">
-        <Reveal className="mx-auto max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-line bg-panel-muted px-3 py-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-heat shadow-[0_0_10px_rgba(180,83,9,0.9)]" />
-            <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-brass">
-              Contact
-            </p>
-          </div>
-
-          <h1 className="mt-6 font-display text-5xl font-medium tracking-tight text-heading sm:text-6xl">
-            Start a{" "}
-            <span className="bg-gradient-to-r from-ink via-brass to-heat bg-clip-text text-transparent">
-              project.
-            </span>
+      <div className="relative mx-auto grid max-w-6xl gap-12 px-5 pb-20 pt-14 sm:px-8 sm:pb-28 sm:pt-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <Reveal className="lg:sticky lg:top-40 lg:self-start">
+          <Eyebrow accent>Contact</Eyebrow>
+          <h1 className="mt-6 font-display text-[clamp(2.6rem,6.5vw,4.75rem)] font-medium leading-[0.98] tracking-[-0.03em] text-heading">
+            Start a project.
           </h1>
-          <p className="mx-auto mt-5 max-w-md text-lg leading-relaxed text-steel">
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-soft">
             Tell us what you are building. We’ll tell you exactly how we’d
             approach it — usually within one working day.
           </p>
 
           <a
-            href="mailto:hello@anvilrylabs.com"
-            className="mt-7 inline-flex items-center gap-3 rounded-lg border border-line bg-panel-muted px-4 py-3 font-mono text-sm text-ink transition hover:border-brass/40 hover:bg-mist"
+            href={`mailto:${siteConfig.email}`}
+            className="group mt-8 inline-flex items-center gap-3 rounded-xl border border-line bg-panel px-4 py-3 text-sm font-semibold text-ink shadow-[var(--shadow-soft)] transition hover:border-heat/50"
           >
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-heat/5 text-[11px] font-semibold text-heat-deep">
-              @
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-heat/10 text-heat transition group-hover:bg-heat group-hover:text-white">
+              <Mail aria-hidden="true" className="h-4 w-4" />
             </span>
-            hello@anvilrylabs.com
+            {siteConfig.email}
+            <ArrowUpRight aria-hidden="true" className="h-4 w-4 text-steel transition group-hover:rotate-45 group-hover:text-heat" />
           </a>
+
+          <ul className="mt-10 border-b border-line">
+            {points.map((point) => {
+              const Icon = point.icon;
+              return (
+                <li key={point.title} className="flex gap-4 border-t border-line py-5">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-heat/10 text-heat">
+                    <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
+                  </span>
+                  <span>
+                    <span className="block font-display text-lg font-bold tracking-tight text-heading">
+                      {point.title}
+                    </span>
+                    <span className="mt-0.5 block text-sm leading-relaxed text-steel">
+                      {point.body}
+                    </span>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
         </Reveal>
 
-        <Reveal delayMs={80} className="mx-auto mt-10 grid max-w-4xl gap-4 text-left sm:grid-cols-3">
-          {points.map((point) => (
-            <div
-              key={point.title}
-              className="rounded-xl border border-line bg-panel-muted p-4 text-center"
-            >
-              <p className="font-display text-lg font-semibold text-ink">
-                {point.title}
-              </p>
-              <p className="mt-1 text-sm leading-relaxed text-steel">
-                {point.body}
-              </p>
-            </div>
-          ))}
-        </Reveal>
-      </section>
-
-      <section className="relative mx-auto max-w-2xl px-5 pb-20 sm:px-8 sm:pb-28">
         <Reveal
           delayMs={90}
-          className="panel-shadow relative overflow-hidden rounded-2xl border border-line bg-panel"
+          className="panel-shadow relative overflow-hidden rounded-3xl border border-line bg-panel"
         >
-          <div className="relative flex items-center justify-between border-b border-line px-6 py-4 sm:px-8">
+          <span className="absolute inset-x-0 top-0 h-0.5 heat-bar" />
+          <div className="flex items-center justify-between border-b border-line px-6 py-4 sm:px-8">
             <div className="flex flex-col gap-1 text-left">
               <AnvilryLogo variant="light" className="h-11" />
               <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-steel">
                 Enquiry desk
               </p>
             </div>
-            <span className="rounded-full border border-line bg-mist px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-soft">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-forge px-3 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-soft">
+              <span className="h-1.5 w-1.5 rounded-full bg-heat" aria-hidden="true" />
               Reply in 1 day
             </span>
           </div>
-
-          <div className="relative p-6 text-left sm:p-8">
+          <div className="p-6 text-left sm:p-8">
             <ContactForm />
           </div>
         </Reveal>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }

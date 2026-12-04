@@ -1,15 +1,16 @@
 "use client";
 
+import { Minus, Plus } from "lucide-react";
 import { useId, useState } from "react";
-import { homeFaqs } from "@/lib/faqs";
+import { homeFaqs, type FaqItem } from "@/lib/faqs";
 
-export function Faq() {
+export function Faq({ items = homeFaqs }: { items?: FaqItem[] }) {
   const [open, setOpen] = useState(0);
   const baseId = useId();
 
   return (
     <div className="divide-y divide-line border-y border-line">
-      {homeFaqs.map((item, index) => {
+      {items.map((item, index) => {
         const isOpen = open === index;
         const panelId = `${baseId}-panel-${index}`;
         const buttonId = `${baseId}-button-${index}`;
@@ -19,7 +20,7 @@ export function Faq() {
             <button
               type="button"
               id={buttonId}
-              className="flex w-full items-center justify-between gap-4 py-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat"
+              className="flex w-full items-center justify-between gap-4 py-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat"
               aria-expanded={isOpen}
               aria-controls={panelId}
               onClick={() => setOpen(isOpen ? -1 : index)}
@@ -35,7 +36,11 @@ export function Faq() {
                 }`}
                 aria-hidden="true"
               >
-                {isOpen ? "−" : "+"}
+                {isOpen ? (
+                  <Minus className="h-4 w-4" />
+                ) : (
+                  <Plus className="h-4 w-4" />
+                )}
               </span>
             </button>
             <div

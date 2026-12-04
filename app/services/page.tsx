@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { AuditTrigger } from "@/components/AuditTrigger";
+import { ConsultationTrigger } from "@/components/ConsultationTrigger";
 import { Reveal } from "@/components/Reveal";
 import { ServiceCta } from "@/components/ServiceCta";
+import {
+  ArrowLinkList,
+  LinkCard,
+  PageHero,
+  SectionHeader,
+  btnPrimary,
+  btnSecondary,
+} from "@/components/site/kit";
 import { servicePages } from "@/lib/services";
 
 export const metadata: Metadata = {
@@ -55,92 +62,92 @@ const lines = [
 
 export default function ServicesPage() {
   return (
-    <div className="bg-workshop">
-      <section className="mx-auto max-w-6xl px-5 pb-10 pt-16 text-center sm:px-8 sm:pt-24">
-        <Reveal className="mx-auto max-w-3xl">
-          <div className="flex justify-center">
-            <Breadcrumbs
-              items={[
-                { label: "Home", href: "/" },
-                { label: "Services" },
-              ]}
-            />
-          </div>
-          <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
-            Services
-          </p>
-          <h1 className="mt-4 font-display text-5xl font-medium tracking-tight text-heading sm:text-6xl">
-            Built to last. Easy to find.
-          </h1>
-          <p className="mx-auto mt-5 max-w-xl text-lg text-steel">
-            Four service lines, with dedicated pages for the searches that lead
-            to real enquiries. We describe the work by the outcome, not only the
-            technology.
-          </p>
-        </Reveal>
-      </section>
+    <>
+      <PageHero
+        image="/hero-dev-poster.jpg"
+        imagePosition="70% 50%"
+        crumbs={[
+          { label: "Home", href: "/" },
+          { label: "Services" },
+        ]}
+        eyebrow="Services"
+        title="Built to last. Easy to find."
+        lead="Four service lines, with dedicated pages for the searches that lead to real enquiries. We describe the work by the outcome, not only the technology."
+        actions={
+          <>
+            <ConsultationTrigger location="services_hero" className={btnPrimary}>
+              Book a free consultation
+            </ConsultationTrigger>
+            <AuditTrigger location="services_hero" className={btnSecondary}>
+              Get my free audit
+            </AuditTrigger>
+          </>
+        }
+      />
 
-      <section className="mx-auto max-w-6xl space-y-16 px-5 pb-24 sm:px-8">
-        {lines.map((line, i) => (
-          <Reveal key={line.n} delayMs={i * 40} className="border-t border-line pt-10">
-            <p className="font-mono text-[11px] text-heat-deep">{line.n}</p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-heading sm:text-4xl">
-              <Link
-                href={line.href}
-                className="transition hover:text-heat-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat"
-              >
-                {line.title}
-              </Link>
-            </h2>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-steel">
-              {line.body}
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                href={line.href}
-                className="btn-heat rounded-md px-5 py-3 text-sm font-semibold text-ink"
-              >
-                View {line.title}
-              </Link>
-              {line.children.map((child) => (
-                <Link
-                  key={child.href}
-                  href={child.href}
-                  className="btn-ghost rounded-md px-5 py-3 text-sm font-semibold text-ink"
-                >
-                  {child.label}
-                </Link>
-              ))}
-            </div>
-          </Reveal>
-        ))}
-
-        <Reveal className="border-t border-line pt-10">
-          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
-            All service pages
-          </p>
-          <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {servicePages.map((page) => (
-              <li key={page.slug}>
-                <Link
-                  href={`/services/${page.slug}`}
-                  className="group/arrow inline-flex items-center gap-1.5 text-sm font-semibold text-brass underline decoration-heat/60 underline-offset-4 hover:text-ink"
-                >
-                  {page.title}
-                  <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform group-hover/arrow:translate-x-0.5" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-
-        <Reveal>
-          <ServiceCta
-            title="Not sure which fits?"
-            body="Book a free consultation and we’ll map the right service line to your goal."
+      <section className="bg-workshop py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <SectionHeader
+            eyebrow="Service lines"
+            title="Pick the track that fits."
+            aside="Same standard on every line: written scope, a named contact and a working demo at each milestone."
           />
-        </Reveal>
+
+          <div className="mt-12 grid gap-4 md:grid-cols-3">
+            {lines.map((line, i) => (
+              <LinkCard
+                key={line.n}
+                href={line.href}
+                eyebrow={`${line.n} / ${line.title.split(" ")[0]}`}
+                title={line.title}
+                body={line.body}
+                delayMs={i * 80}
+                className={i === 0 ? "md:col-span-3" : ""}
+              >
+                {line.children.length > 0 ? (
+                  <ArrowLinkList
+                    columns={i === 0 ? 3 : 1}
+                    items={line.children.map((child) => ({
+                      href: child.href,
+                      label: child.label,
+                    }))}
+                  />
+                ) : null}
+              </LinkCard>
+            ))}
+          </div>
+        </div>
       </section>
-    </div>
+
+      <section className="border-y border-line bg-forge-plane py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <SectionHeader
+            eyebrow="All service pages"
+            title="Every page, one list."
+            body="Jump straight to the service you came for."
+          />
+          <Reveal delayMs={80} className="mt-10">
+            <ArrowLinkList
+              columns={3}
+              items={servicePages.map((page) => ({
+                href: `/services/${page.slug}`,
+                label: page.title,
+              }))}
+            />
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="bg-workshop py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <Reveal>
+            <ServiceCta
+              title="Not sure which fits?"
+              body="Book a free consultation and we’ll map the right service line to your goal."
+            />
+          </Reveal>
+        </div>
+      </section>
+    </>
   );
 }

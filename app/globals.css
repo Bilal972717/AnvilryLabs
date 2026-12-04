@@ -518,3 +518,8 @@ body {
     @apply bg-paper text-ink;
   }
 }
+
+.marquee-reverse {
+  animation-direction: reverse;
+  animation-duration: 34s;
+}

@@ -77,7 +77,7 @@ export function FixedAuditButton() {
           trackEvent("audit_cta_click", { location: "fixed_button" });
           openAudit();
         }}
-        className="group pointer-events-auto relative inline-flex items-center gap-3 rounded-full bg-ink py-1.5 pl-5 pr-1.5 text-sm font-semibold text-white shadow-[0_14px_34px_rgba(11,18,32,0.28)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(11,18,32,0.34)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat"
+        className="group pointer-events-auto relative inline-flex items-center gap-3 rounded-full bg-ink py-1.5 pl-5 pr-1.5 text-sm font-semibold text-white shadow-[0_14px_34px_rgba(11,18,32,0.28)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(11,18,32,0.34)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat"
         aria-label="Open free audit"
       >
         {size.w > 0 ? (
@@ -107,7 +107,7 @@ export function FixedAuditButton() {
               strokeWidth={STROKE}
               strokeLinecap="round"
               pathLength={100}
-              className="stroke-[#fbbf24] transition-[stroke-dashoffset] duration-150 ease-out motion-reduce:transition-none"
+              className="stroke-amber-400 transition-[stroke-dashoffset] duration-150 ease-out motion-reduce:transition-none"
               style={{ strokeDasharray: 100, strokeDashoffset: 100, opacity: 0 }}
             />
           </svg>

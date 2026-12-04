@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Reveal } from "@/components/Reveal";
+import { ServiceCta } from "@/components/ServiceCta";
+import {
+  LinkCard,
+  PageHero,
+  Section,
+  SectionHeader,
+} from "@/components/site/kit";
 import { journalArticles } from "@/lib/journal";
 
 export const metadata: Metadata = {
@@ -14,61 +19,54 @@ export const metadata: Metadata = {
 
 export default function JournalPage() {
   return (
-    <div className="bg-workshop">
-      <section className="mx-auto max-w-6xl px-5 pb-10 pt-16 sm:px-8 sm:pt-24">
-        <Reveal>
-          <Breadcrumbs
-            items={[
-              { label: "Home", href: "/" },
-              { label: "Journal" },
-            ]}
-          />
-          <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
-            Journal
-          </p>
-          <h1 className="mt-4 max-w-3xl font-display text-5xl font-medium tracking-tight text-heading sm:text-6xl">
-            Clear answers before the brief.
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg text-steel">
-            Practical guides for founders and operators. Each piece ends with a
-            next step — consultation, audit or a related service.
-          </p>
-        </Reveal>
-      </section>
+    <>
+      <PageHero
+        image="/hero-dev-poster.jpg"
+        imagePosition="70% 50%"
+        crumbs={[
+          { label: "Home", href: "/" },
+          { label: "Journal" },
+        ]}
+        eyebrow="Journal"
+        title="Clear answers before the brief."
+        lead="Practical guides for founders and operators. Each piece ends with a next step — consultation, audit or a related service."
+      />
 
-      <section className="mx-auto max-w-6xl px-5 pb-24 sm:px-8">
-        <div className="grid gap-4 md:grid-cols-2">
+      <Section>
+        <SectionHeader
+          eyebrow="Latest"
+          title="Read before you build."
+          aside={`${journalArticles.length} answer-first guides on websites, software, SEO and working with an agency.`}
+        />
+        <div className="mt-12 grid gap-4 md:grid-cols-2">
           {journalArticles.map((article, index) => (
-            <Reveal
+            <LinkCard
               key={article.slug}
-              delayMs={index * 40}
-              className="border border-line bg-paper-elevated p-6 transition hover:border-heat/35"
+              href={`/journal/${article.slug}`}
+              eyebrow={article.date}
+              title={article.title}
+              body={article.summary}
+              delayMs={Math.min(index * 60, 240)}
+              className={index === 0 ? "md:col-span-2" : ""}
             >
-              <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
-                {article.date}
-              </p>
-              <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-heading">
-                <Link
-                  href={`/journal/${article.slug}`}
-                  className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat"
-                >
-                  {article.title}
-                </Link>
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-steel">
-                {article.summary}
-              </p>
-              <Link
-                href={`/journal/${article.slug}`}
-                className="mt-5 group/arrow inline-flex items-center gap-1.5 text-sm font-semibold text-brass underline decoration-heat/60 underline-offset-4 hover:text-ink"
-              >
+              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-brass">
                 Read article
-                <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform group-hover/arrow:translate-x-0.5" />
-              </Link>
-            </Reveal>
+                <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </LinkCard>
           ))}
         </div>
-      </section>
-    </div>
+      </Section>
+
+      <Section className="pt-0 sm:pt-0">
+        <Reveal>
+          <ServiceCta
+            title="Rather talk it through?"
+            body="Book a free consultation, or claim a written audit of your current site."
+            location="journal_cta"
+          />
+        </Reveal>
+      </Section>
+    </>
   );
 }

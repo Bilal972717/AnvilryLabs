@@ -73,7 +73,7 @@ export function ProcessStages() {
 
   return (
     <div
-      className="relative overflow-hidden rounded-2xl border border-line bg-[#0b1220] text-[#ffffff]"
+      className="relative overflow-hidden rounded-2xl border border-line bg-forge-navy text-bone"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -91,11 +91,11 @@ export function ProcessStages() {
             <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-heading">
               Six-stage forge path
             </p>
-            <p className="mt-1 text-sm text-[#ffffff]/55">
+            <p className="mt-1 text-sm text-bone/55">
               A working demo at every milestone.
             </p>
           </div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#ffffff]/50">
+          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-bone/50">
             {String(active + 1).padStart(2, "0")} / {String(stages.length).padStart(2, "0")}
           </p>
         </div>
@@ -103,7 +103,7 @@ export function ProcessStages() {
         <div className="relative">
           <div className="absolute left-0 right-0 top-[0.95rem] hidden h-px bg-white/10 sm:block" />
           <div
-            className="absolute left-0 top-[0.95rem] hidden h-px bg-[#b45309]/70 transition-[width] duration-500 ease-out sm:block"
+            className="absolute left-0 top-[0.95rem] hidden h-px bg-forge-copper/70 transition-[width] duration-500 ease-out sm:block"
             style={{ width: `${(active / (stages.length - 1)) * 100}%` }}
           />
 
@@ -130,17 +130,17 @@ export function ProcessStages() {
                   <span
                     className={`relative z-[1] flex h-8 w-8 items-center justify-center rounded-md border font-mono text-[11px] transition ${
                       selected
-                        ? "border-[#b45309] bg-[#b45309] text-[#0b1220]"
+                        ? "border-forge-copper bg-forge-copper text-forge-navy"
                         : done
-                          ? "border-[#b45309]/50 bg-[#1e293b] text-heading"
-                          : "border-white/15 bg-[#1e293b] text-[#ffffff]/55 group-hover:border-[#b45309]/40 group-hover:text-[#ffffff]"
+                          ? "border-forge-copper/50 bg-deep-steel text-heading"
+                          : "border-white/15 bg-deep-steel text-bone/55 group-hover:border-forge-copper/40 group-hover:text-bone"
                     }`}
                   >
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span
                     className={`text-sm font-medium transition ${
-                      selected ? "text-[#ffffff]" : "text-[#ffffff]/45 group-hover:text-[#ffffff]/75"
+                      selected ? "text-bone" : "text-bone/45 group-hover:text-bone/75"
                     }`}
                   >
                     {item.label}
@@ -149,7 +149,7 @@ export function ProcessStages() {
                     <span className="absolute inset-x-0 -bottom-1 h-0.5 overflow-hidden rounded-full bg-white/10 sm:left-0 sm:right-auto sm:w-8">
                       <span
                         key={stage.id}
-                        className="progress-fill block h-full rounded-full bg-[#b45309]"
+                        className="progress-fill block h-full rounded-full bg-forge-copper"
                       />
                     </span>
                   ) : null}
@@ -171,10 +171,10 @@ export function ProcessStages() {
           <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-heading">
             Stage {String(active + 1).padStart(2, "0")} · {stage.label}
           </p>
-          <h3 className="mt-4 font-display text-3xl font-medium tracking-tight text-[#ffffff] sm:text-4xl">
+          <h3 className="mt-4 font-display text-3xl font-medium tracking-tight text-bone sm:text-4xl">
             {stage.title}
           </h3>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#ffffff]/65">
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-bone/65">
             {stage.body}
           </p>
         </div>
@@ -186,7 +186,7 @@ export function ProcessStages() {
           {stage.proof.map((item, i) => (
             <li
               key={item}
-              className="flex items-baseline gap-4 border-b border-white/10 py-3.5 text-sm text-[#ffffff]/80"
+              className="flex items-baseline gap-4 border-b border-white/10 py-3.5 text-sm text-bone/80"
             >
               <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-heading/80">
                 {String(i + 1).padStart(2, "0")}
@@ -199,7 +199,7 @@ export function ProcessStages() {
 
       <div className="h-1 w-full bg-white/5" aria-hidden="true">
         <div
-          className="h-full bg-[#b45309]/80 transition-[width] duration-500 ease-out"
+          className="h-full bg-forge-copper/80 transition-[width] duration-500 ease-out"
           style={{ width: `${progress}%` }}
         />
       </div>
