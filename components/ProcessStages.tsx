@@ -88,7 +88,7 @@ export function ProcessStages() {
       <div className="relative border-b border-white/10 px-5 py-5 sm:px-8 sm:py-6">
         <div className="mb-6 flex items-end justify-between gap-3">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-heading">
+            <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-copper">
               Six-stage forge path
             </p>
             <p className="mt-1 text-sm text-bone/55">
@@ -132,7 +132,7 @@ export function ProcessStages() {
                       selected
                         ? "border-forge-copper bg-forge-copper text-forge-navy"
                         : done
-                          ? "border-forge-copper/50 bg-deep-steel text-heading"
+                          ? "border-forge-copper/50 bg-deep-steel text-copper"
                           : "border-white/15 bg-deep-steel text-bone/55 group-hover:border-forge-copper/40 group-hover:text-bone"
                     }`}
                   >
@@ -168,7 +168,7 @@ export function ProcessStages() {
         className="relative grid gap-10 px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14"
       >
         <div key={`${stage.id}-copy`} className={reduceMotion ? undefined : "animate-rise"}>
-          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-heading">
+          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-copper">
             Stage {String(active + 1).padStart(2, "0")} · {stage.label}
           </p>
           <h3 className="mt-4 font-display text-3xl font-medium tracking-tight text-bone sm:text-4xl">
@@ -188,7 +188,7 @@ export function ProcessStages() {
               key={item}
               className="flex items-baseline gap-4 border-b border-white/10 py-3.5 text-sm text-bone/80"
             >
-              <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-heading/80">
+              <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-copper/80">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span>{item}</span>

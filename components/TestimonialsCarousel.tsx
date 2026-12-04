@@ -91,7 +91,7 @@ export function TestimonialsCarousel() {
           className={reduceMotion ? undefined : "animate-rise"}
           aria-live={reduceMotion ? "polite" : "off"}
         >
-          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-heading/80">
+          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-copper/80">
             {String(active + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
           </p>
           <blockquote className="mt-5 max-w-3xl font-display text-2xl font-medium leading-snug tracking-tight text-bone sm:text-3xl">
@@ -101,7 +101,7 @@ export function TestimonialsCarousel() {
             <cite className="not-italic text-sm font-semibold text-bone">
               {item.name}
             </cite>
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-heading/85">
+            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-copper/85">
               {item.meta}
             </p>
           </footer>
@@ -130,7 +130,7 @@ export function TestimonialsCarousel() {
             <button
               type="button"
               onClick={() => go(-1)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-bone transition hover:border-forge-copper/50 hover:text-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-copper"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-bone transition hover:border-forge-copper/50 hover:text-copper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-copper"
               aria-label="Previous testimonial"
             >
               <ArrowLeft aria-hidden="true" className="h-4 w-4" />
@@ -138,7 +138,7 @@ export function TestimonialsCarousel() {
             <button
               type="button"
               onClick={() => go(1)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-bone transition hover:border-forge-copper/50 hover:text-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-copper"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-bone transition hover:border-forge-copper/50 hover:text-copper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-copper"
               aria-label="Next testimonial"
             >
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
