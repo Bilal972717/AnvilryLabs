@@ -7,7 +7,7 @@
      60% white / cool gray  #ffffff · #f8fafc · #f1f5f9 · borders #e2e8f0
      30% ink                #0b1220 (dark bands) · headings use CTA copper #935725 · #334155 (body) · #556275 (muted)
      10% gold + bronze      CTA copper-caramel #a4662c→#935725 with white text · bronze #b45309 for accent text/lines
-     Contrast: white on CTA 4.5:1+ · bronze on white 5.0:1 · gold #fbbf24 on dark 11.2:1
+     Contrast: white on CTA 4.5:1+ · bronze on white 5.0:1 · copper #935725 used for headings and accents on dark too
      (Variable names like --forge-copper are kept so components don't change; it now holds bronze.) */
   --forge-navy: #0b1220;
   --bone: #ffffff;

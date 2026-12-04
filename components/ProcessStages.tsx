@@ -88,7 +88,7 @@ export function ProcessStages() {
       <div className="relative border-b border-white/10 px-5 py-5 sm:px-8 sm:py-6">
         <div className="mb-6 flex items-end justify-between gap-3">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#fbbf24]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-heading">
               Six-stage forge path
             </p>
             <p className="mt-1 text-sm text-[#ffffff]/55">
@@ -132,7 +132,7 @@ export function ProcessStages() {
                       selected
                         ? "border-[#b45309] bg-[#b45309] text-[#0b1220]"
                         : done
-                          ? "border-[#b45309]/50 bg-[#1e293b] text-[#fbbf24]"
+                          ? "border-[#b45309]/50 bg-[#1e293b] text-heading"
                           : "border-white/15 bg-[#1e293b] text-[#ffffff]/55 group-hover:border-[#b45309]/40 group-hover:text-[#ffffff]"
                     }`}
                   >
@@ -168,7 +168,7 @@ export function ProcessStages() {
         className="relative grid gap-10 px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14"
       >
         <div key={`${stage.id}-copy`} className={reduceMotion ? undefined : "animate-rise"}>
-          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#fbbf24]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-heading">
             Stage {String(active + 1).padStart(2, "0")} · {stage.label}
           </p>
           <h3 className="mt-4 font-display text-3xl font-medium tracking-tight text-[#ffffff] sm:text-4xl">
@@ -188,7 +188,7 @@ export function ProcessStages() {
               key={item}
               className="flex items-baseline gap-4 border-b border-white/10 py-3.5 text-sm text-[#ffffff]/80"
             >
-              <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#fbbf24]/80">
+              <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-heading/80">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span>{item}</span>

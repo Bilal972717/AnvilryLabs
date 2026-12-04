@@ -26,7 +26,7 @@ export function Footer() {
           </p>
         </div>
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#fbbf24]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-heading">
             Explore
           </p>
           <ul className="mt-4 space-y-2.5">
@@ -43,7 +43,7 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#fbbf24]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-heading">
             Connect
           </p>
           <ul className="mt-4 space-y-2.5">

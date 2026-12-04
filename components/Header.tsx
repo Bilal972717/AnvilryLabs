@@ -111,7 +111,7 @@ export function Header() {
         >
           <span className="max-w-[22rem] text-[12px] font-medium leading-snug text-[#ffffff]/85 sm:max-w-none sm:text-[13px]">
             Free website and SEO audit for new enquiries.{" "}
-            <span className="inline-flex items-center gap-1 font-semibold text-[#fbbf24] transition group-hover:text-[#f59e0b]">
+            <span className="inline-flex items-center gap-1 font-semibold text-heading transition group-hover:text-[#a4662c]">
               Claim yours
               <span
                 aria-hidden="true"

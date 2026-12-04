@@ -205,7 +205,7 @@ export default function Home() {
       <section className="relative overflow-hidden border-y border-line bg-[#0b1220] text-[#ffffff]">
         <div className="heat-bar absolute inset-x-0 top-0 h-px" />
         <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
-          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#fbbf24]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-heading">
             Built into every engagement
           </p>
 
@@ -539,7 +539,7 @@ launch(site).thenCare();`}</code>
         <div className="heat-bar absolute inset-x-0 top-0 h-px" />
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <Reveal>
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#fbbf24]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-heading">
               Client words
             </p>
             <h2 className="mt-3 max-w-2xl font-display text-4xl font-medium tracking-tight text-[#ffffff] sm:text-5xl">

@@ -90,7 +90,7 @@ export function TestimonialsCarousel() {
           className={reduceMotion ? undefined : "animate-rise"}
           aria-live={reduceMotion ? "polite" : "off"}
         >
-          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#fbbf24]/80">
+          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-heading/80">
             {String(active + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
           </p>
           <blockquote className="mt-5 max-w-3xl font-display text-2xl font-medium leading-snug tracking-tight text-[#ffffff] sm:text-3xl">
@@ -100,7 +100,7 @@ export function TestimonialsCarousel() {
             <cite className="not-italic text-sm font-semibold text-[#ffffff]">
               {item.name}
             </cite>
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#fbbf24]/85">
+            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-heading/85">
               {item.meta}
             </p>
           </footer>
@@ -129,7 +129,7 @@ export function TestimonialsCarousel() {
             <button
               type="button"
               onClick={() => go(-1)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-[#ffffff] transition hover:border-[#b45309]/50 hover:text-[#fbbf24] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b45309]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-[#ffffff] transition hover:border-[#b45309]/50 hover:text-heading focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b45309]"
               aria-label="Previous testimonial"
             >
               ←
@@ -137,7 +137,7 @@ export function TestimonialsCarousel() {
             <button
               type="button"
               onClick={() => go(1)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-[#ffffff] transition hover:border-[#b45309]/50 hover:text-[#fbbf24] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b45309]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-[#ffffff] transition hover:border-[#b45309]/50 hover:text-heading focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b45309]"
               aria-label="Next testimonial"
             >
               →
