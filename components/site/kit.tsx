@@ -160,7 +160,7 @@ function HeroDecor({ dark = false }: { dark?: boolean }) {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
       <div
-        className={`absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_30%_40%,black,transparent)] ${
+        className={`absolute inset-0 mask-[radial-gradient(ellipse_70%_60%_at_30%_40%,black,transparent)] ${
           dark ? "opacity-[0.07]" : "opacity-[0.35]"
         }`}
         style={{
@@ -169,7 +169,7 @@ function HeroDecor({ dark = false }: { dark?: boolean }) {
         }}
       />
       <div
-        className={`glow-drift absolute -left-32 top-1/3 h-[28rem] w-[28rem] rounded-full blur-3xl ${
+        className={`glow-drift absolute -left-32 top-1/3 h-112 w-md rounded-full blur-3xl ${
           dark ? "bg-heat/30" : "bg-heat/10"
         }`}
       />
@@ -229,7 +229,7 @@ export function PageHero({
   const copy = (
     <Reveal>
       {crumbs ? (
-        <div className={dark ? "[&_[aria-current]]:text-white [&_nav]:text-white/55 [&_a:hover]:text-white" : ""}>
+        <div className={dark ? "**:aria-[current]:text-white [&_nav]:text-white/55 [&_a:hover]:text-white" : ""}>
           <Breadcrumbs items={crumbs} />
         </div>
       ) : null}
@@ -313,7 +313,7 @@ export function PageHero({
               aria-hidden="true"
               className="absolute -inset-3 translate-x-4 translate-y-4 rotate-2 rounded-[2rem] border border-heat/30 bg-heat/5"
             />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-line bg-forge-navy shadow-2xl sm:aspect-[5/4] lg:aspect-[4/5]">
+            <div className="relative aspect-4/5 overflow-hidden rounded-[1.75rem] border border-line bg-forge-navy shadow-2xl sm:aspect-5/4 lg:aspect-4/5">
               {video ? (
                 <video
                   className="absolute inset-0 h-full w-full object-cover"
@@ -680,7 +680,7 @@ export function LinkCard({
         </div>
         <span
           aria-hidden="true"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-ink transition group-hover:border-heat group-hover:bg-heat group-hover:text-white group-has-[a:focus-visible]:outline group-has-[a:focus-visible]:outline-2 group-has-[a:focus-visible]:outline-offset-2 group-has-[a:focus-visible]:outline-heat"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-ink transition group-hover:border-heat group-hover:bg-heat group-hover:text-white group-has-[a:focus-visible]:outline-2 group-has-[a:focus-visible]:outline-offset-2 group-has-[a:focus-visible]:outline-heat"
         >
           <ArrowUpRight className="h-4 w-4" />
         </span>
@@ -817,7 +817,7 @@ export function CtaPanel({
   location?: string;
 }) {
   const tile =
-    "group/tile relative flex w-full cursor-pointer items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5 text-left transition duration-300 hover:-translate-y-0.5 hover:border-heat/60 hover:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat";
+    "group/tile relative flex w-full cursor-pointer items-center gap-4 rounded-2xl border border-white/10 bg-white/4 p-5 text-left transition duration-300 hover:-translate-y-0.5 hover:border-heat/60 hover:bg-white/8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat";
   return (
     <div className="relative overflow-hidden rounded-3xl bg-ink px-6 py-12 text-white shadow-[0_30px_80px_rgba(11,18,32,0.25)] sm:px-12 sm:py-16">
       <div className="noise-overlay absolute inset-0 opacity-40" />
@@ -862,7 +862,7 @@ export function CtaPanel({
             />
           </ConsultationTrigger>
           <AuditTrigger location={location} className={tile}>
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-amber-400">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/6 text-amber-400">
               <FileSearch aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
             </span>
             <span className="flex-1">

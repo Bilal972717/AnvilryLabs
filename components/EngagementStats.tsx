@@ -162,7 +162,7 @@ function Marquee({ items, reverse = false }: { items: string[]; reverse?: boolea
         {[...items, ...items].map((item, i) => (
           <span
             key={`${item}-${i}`}
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-white/60 transition hover:border-heat/60 hover:text-amber-400"
+            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/3 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-white/60 transition hover:border-heat/60 hover:text-amber-400"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-heat/80" />
             {item}
@@ -189,7 +189,7 @@ export function EngagementStats({ stack }: { stack: string[] }) {
           maskImage: "radial-gradient(ellipse 70% 80% at 50% 30%, black, transparent)",
         }}
       />
-      <div className="pointer-events-none absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-heat/20 blur-3xl" />
+      <div className="pointer-events-none absolute -right-32 -top-32 h-112 w-md rounded-full bg-heat/20 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-40 -left-24 h-80 w-80 rounded-full bg-heat/10 blur-3xl" />
 
       <div ref={ref} className="relative mx-auto max-w-6xl px-5 pb-12 pt-16 sm:px-8 sm:pb-16 sm:pt-20">
@@ -219,7 +219,7 @@ export function EngagementStats({ stack }: { stack: string[] }) {
             return (
               <div
                 key={stat.title}
-                className={`group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm transition duration-500 hover:-translate-y-1 hover:border-heat/50 hover:bg-white/[0.06] ${
+                className={`group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/3 p-6 backdrop-blur-sm transition duration-500 hover:-translate-y-1 hover:border-heat/50 hover:bg-white/6 ${
                   inView ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
                 } motion-reduce:translate-y-0 motion-reduce:opacity-100`}
                 style={{ transitionDelay: inView ? `${i * 100}ms` : "0ms" }}

@@ -49,7 +49,7 @@ export default function ContactPage() {
 
           <a
             href={`mailto:${siteConfig.email}`}
-            className="group mt-8 inline-flex items-center gap-3 rounded-xl border border-line bg-panel px-4 py-3 text-sm font-semibold text-ink shadow-[var(--shadow-soft)] transition hover:border-heat/50"
+            className="group mt-8 inline-flex items-center gap-3 rounded-xl border border-line bg-panel px-4 py-3 text-sm font-semibold text-ink shadow-(--shadow-soft) transition hover:border-heat/50"
           >
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-heat/10 text-heat transition group-hover:bg-heat group-hover:text-white">
               <Mail aria-hidden="true" className="h-4 w-4" />

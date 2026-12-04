@@ -236,7 +236,7 @@ export default function Home() {
               </p>
             </div>
 
-            <h1 className="animate-rise-delay-1 mt-6 font-display text-[2.5rem] lg:text-[72px] font-medium leading-[1] tracking-[-0.03em] text-heading">
+            <h1 className="animate-rise-delay-1 mt-6 font-display text-[2.5rem] lg:text-[72px] font-medium leading-none tracking-[-0.03em] text-heading">
               Anvilry
               <span className="block">Labs</span>
             </h1>
