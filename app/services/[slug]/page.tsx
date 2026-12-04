@@ -140,7 +140,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         body="Every stage ends with something you can hold: a document, a demo or a live system."
         action={<TextLink href="/process">See the full process</TextLink>}
       >
-        <NumberedRows items={steps} compact />
+        <NumberedRows items={steps} compact variant="steps" />
       </SplitSection>
 
       <Section className="border-y border-line bg-forge-plane">

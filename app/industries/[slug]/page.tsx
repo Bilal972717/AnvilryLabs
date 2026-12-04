@@ -87,7 +87,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
         title="What usually goes wrong."
         body="The problems we see most often in this sector, before anyone calls us."
       >
-        <NumberedRows compact items={industry.challenges.map((item) => ({ title: item }))} />
+        <NumberedRows compact variant="rows" items={industry.challenges.map((item) => ({ title: item }))} />
       </SplitSection>
 
       <Section className="border-y border-line bg-forge-plane">

@@ -136,7 +136,7 @@ export default function PricingGuidePage() {
           </TextLink>
         }
       >
-        <NumberedRows items={quoteSteps} compact />
+        <NumberedRows items={quoteSteps} compact variant="steps" />
       </SplitSection>
 
       <Section className="pt-0 sm:pt-0">

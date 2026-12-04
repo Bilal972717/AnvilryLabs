@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AuditTrigger } from "@/components/AuditTrigger";
-import { ChevronRight } from "lucide-react";
+import { Check, ChevronRight } from "lucide-react";
 import { ProcessStages } from "@/components/ProcessStages";
 import { Reveal } from "@/components/Reveal";
 import { ServiceCta } from "@/components/ServiceCta";
 import {
+  CardAccent,
+  CardNumber,
+  cardBase,
   CheckList,
   PageHero,
   Section,
@@ -114,30 +117,26 @@ export default function ProcessPage() {
           aside="Every stage ends with something you can hold: a document, a demo or a live system."
         />
 
-        <ol className="relative mt-14 space-y-0">
-          <div
-            aria-hidden="true"
-            className="absolute left-[1.15rem] top-3 bottom-3 w-px bg-linear-to-b from-heat via-brass/40 to-white/10 sm:left-[1.35rem]"
-          />
-
+        <ol className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {stages.map((stage, i) => (
-            <Reveal key={stage.n} delayMs={Math.min(i * 40, 160)}>
-              <li className="relative grid gap-6 py-10 pl-12 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] sm:gap-10 sm:pl-16 lg:gap-16">
-                <span
-                  aria-hidden="true"
-                  className="absolute left-0 top-10 flex h-9 w-9 items-center justify-center rounded-full border border-heat/30 bg-panel font-mono text-[11px] text-heat-deep shadow-[0_0_0_6px_var(--paper)] sm:h-11 sm:w-11 sm:text-xs"
-                >
-                  {stage.n}
-                </span>
-
-                <div>
-                  <h3 className="font-display text-3xl font-bold tracking-tight text-heading sm:text-4xl">
+            <Reveal
+              key={stage.n}
+              delayMs={Math.min(i * 60, 240)}
+              className={cardBase}
+            >
+              <li className="flex flex-1 flex-col">
+                <div className="relative flex-1 p-7">
+                  <CardNumber n={i + 1} />
+                  <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
+                    Stage {stage.n}
+                  </p>
+                  <h3 className="mt-3 pr-14 font-display text-2xl font-bold tracking-tight text-heading">
                     {stage.title}
                   </h3>
-                  <p className="mt-3 max-w-md text-base leading-relaxed text-steel">
+                  <p className="mt-3 text-base leading-relaxed text-steel">
                     {stage.body}
                   </p>
-                  <ul className="mt-5 flex flex-wrap gap-2">
+                  <ul className="mt-5 flex flex-wrap gap-x-3 gap-y-2">
                     {stage.marks.map((mark) => (
                       <li
                         key={mark}
@@ -149,13 +148,15 @@ export default function ProcessPage() {
                     ))}
                   </ul>
                 </div>
-
-                <div className="relative border-l border-line pl-5 sm:border-l-0 sm:border-t-0 sm:pl-0 sm:pt-1">
-                  <div className="absolute inset-x-0 top-0 h-px heat-bar opacity-60 sm:left-0 sm:right-auto sm:top-0 sm:h-full sm:w-px" />
-                  <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-brass">
+                <div className="relative border-t border-line bg-heat/5 p-7">
+                  <CardAccent />
+                  <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-heat-deep">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-heat text-white">
+                      <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
+                    </span>
                     What you see
                   </p>
-                  <p className="mt-3 font-display text-xl font-semibold leading-snug text-heading sm:text-2xl">
+                  <p className="mt-3 text-base leading-relaxed text-ink-soft">
                     {stage.see}
                   </p>
                 </div>

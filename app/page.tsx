@@ -18,7 +18,11 @@ import { ForgeBackdrop } from "@/components/ForgeBackdrop";
 import { JsonLd } from "@/components/JsonLd";
 import { ProcessStages } from "@/components/ProcessStages";
 import { Reveal } from "@/components/Reveal";
-import { CtaPanel } from "@/components/site/kit";
+import {
+  CardAccent,
+  CtaPanel,
+  IconPanel,
+} from "@/components/site/kit";
 import { TestimonialsCarousel } from "@/components/TestimonialsCarousel";
 import { faqPageJsonLd, homeFaqs } from "@/lib/faqs";
 import { industryPages } from "@/lib/industries";
@@ -282,10 +286,9 @@ export default function Home() {
               <Reveal
                 key={item.n}
                 delayMs={i * 70}
-                className="group relative border-t border-line pt-6"
+                className="group relative border-l-2 border-line pl-6 transition-colors duration-300 hover:border-heat"
               >
-                <span className="absolute left-0 top-0 h-px w-0 bg-heat transition-all duration-500 group-hover:w-full" />
-                <p className="font-display text-3xl font-bold leading-none text-brass/50 transition-colors duration-300 group-hover:text-heat sm:text-4xl">
+                <p className="font-display text-4xl font-bold leading-none text-line transition-colors duration-300 group-hover:text-heat">
                   {item.n}
                 </p>
                 <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-heading">
@@ -366,7 +369,7 @@ launch(site).thenCare();`}</code>
             </div>
           </Reveal>
 
-          <div className="mt-12 grid gap-4 md:grid-cols-3">
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
             {serviceLines.map((group, i) => (
               <Reveal
                 key={group.line}
@@ -375,7 +378,7 @@ launch(site).thenCare();`}</code>
                   i === 0 ? "md:col-span-3" : ""
                 }`}
               >
-                <span className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-heat transition-transform duration-500 group-hover:scale-x-100" />
+                <CardAccent />
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-heat">
@@ -562,32 +565,9 @@ launch(site).thenCare();`}</code>
             </p>
           </Reveal>
 
-          <Reveal
-            delayMs={80}
-            className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line shadow-(--shadow-soft) sm:grid-cols-2 lg:grid-cols-4"
-          >
-            {reasons.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.n}
-                  className="group relative flex flex-col bg-panel p-7 transition-colors duration-300 hover:bg-forge"
-                >
-                  <span className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-heat transition-transform duration-500 group-hover:scale-x-100" />
-                  <div className="flex items-center justify-between">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-heat/10 text-heat transition-colors duration-300 group-hover:bg-heat group-hover:text-white">
-                      <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
-                    </span>
-                    <span className="font-mono text-[11px] text-steel">{item.n}</span>
-                  </div>
-                  <h3 className="mt-8 font-display text-xl font-bold tracking-tight text-heading">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-steel">{item.body}</p>
-                </div>
-              );
-            })}
-          </Reveal>
+          <div className="mt-10">
+            <IconPanel items={reasons} variant="dark" />
+          </div>
         </div>
       </section>
 

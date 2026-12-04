@@ -81,7 +81,7 @@ export default function IndustriesPage() {
           aside="The sector changes the problems. It never changes how we deliver."
         />
         <div className="mt-10">
-          <IconPanel items={standard} />
+          <IconPanel items={standard} variant="dark" />
         </div>
       </Section>
 

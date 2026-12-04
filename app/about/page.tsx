@@ -75,7 +75,7 @@ export default function AboutPage() {
           aside="Three words, one idea: careful craft, tested until it holds."
         />
         <div className="mt-10">
-          <IconPanel items={nameParts} columns={3} />
+          <IconPanel items={nameParts} columns={3} variant="minimal" />
         </div>
       </Section>
 
@@ -104,7 +104,7 @@ export default function AboutPage() {
         body="Five rules we hold ourselves to on every project, big or small."
         action={<TextLink href="/process">See the full process</TextLink>}
       >
-        <NumberedRows items={principles} />
+        <NumberedRows items={principles} variant="rows" />
       </SplitSection>
 
       <Section className="pt-0 sm:pt-0">

@@ -187,60 +187,148 @@ export function SectionHeader({
   );
 }
 
-/** Hairline rows with a large number, as in "Who we help". */
+/** Shared card shell: the approved "Problems we solve" card style. */
+export const cardBase =
+  "group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-paper-elevated shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-heat/40 hover:shadow-lg";
+
+/** Large faint number in the card's top-right corner. */
+export function CardNumber({ n }: { n: number }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute right-6 top-5 font-display text-5xl font-bold leading-none text-line transition-colors duration-300 group-hover:text-heat/20 sm:text-6xl"
+    >
+      {String(n).padStart(2, "0")}
+    </span>
+  );
+}
+
+/** Short copper line at the card's top edge that runs full width on hover. */
+export function CardAccent() {
+  return (
+    <span
+      aria-hidden="true"
+      className="absolute left-0 top-0 h-px w-12 bg-heat transition-all duration-500 group-hover:w-full"
+    />
+  );
+}
+
+/**
+ * Numbered items in one of three styles:
+ * - "cards": numbered cards in a grid (default)
+ * - "steps": a vertical timeline with copper number circles
+ * - "rows": editorial hairline rows with a large number on the left
+ */
 export function NumberedRows({
   items,
   compact = false,
+  variant = "cards",
 }: {
   items: { title: ReactNode; body?: ReactNode; extra?: ReactNode }[];
   compact?: boolean;
+  variant?: "cards" | "steps" | "rows";
 }) {
+  const num = (i: number) => String(i + 1).padStart(2, "0");
+  const titleSize = compact ? "text-xl leading-snug" : "text-2xl";
+
+  if (variant === "steps") {
+    return (
+      <ol className="relative max-w-3xl">
+        <span
+          aria-hidden="true"
+          className="absolute bottom-6 left-[1.35rem] top-6 w-px bg-linear-to-b from-heat via-heat/40 to-line"
+        />
+        {items.map((item, i) => (
+          <Reveal key={i} delayMs={Math.min(i * 60, 240)} className="pb-10 last:pb-0">
+            <li className="group relative grid grid-cols-[auto_1fr] gap-x-6 sm:gap-x-8">
+              <span className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border border-heat/40 bg-paper-elevated font-mono text-xs text-heat-deep shadow-[0_0_0_6px_var(--paper)] transition-colors duration-300 group-hover:border-heat group-hover:bg-heat group-hover:text-white">
+                {num(i)}
+              </span>
+              <div className="pt-2">
+                <h3 className={`font-display font-bold tracking-tight text-heading ${titleSize}`}>
+                  {item.title}
+                </h3>
+                {item.body ? (
+                  <p className="mt-2 max-w-xl text-base leading-relaxed text-steel">{item.body}</p>
+                ) : null}
+                {item.extra}
+              </div>
+            </li>
+          </Reveal>
+        ))}
+      </ol>
+    );
+  }
+
+  if (variant === "rows") {
+    return (
+      <div className="border-b border-line">
+        {items.map((item, i) => (
+          <Reveal
+            key={i}
+            delayMs={Math.min(i * 60, 240)}
+            className={`group relative grid grid-cols-[auto_1fr] gap-x-6 border-t border-line sm:grid-cols-[6rem_1fr_1.2fr] sm:gap-x-10 ${
+              compact ? "py-6 sm:py-7" : "py-8 sm:py-10"
+            }`}
+          >
+            <span className="absolute left-0 top-0 h-px w-0 bg-heat transition-all duration-500 group-hover:w-full" />
+            <p className="font-display text-4xl font-bold leading-none text-line transition-colors duration-300 group-hover:text-heat sm:text-5xl">
+              {num(i)}
+            </p>
+            <h3 className={`font-display font-bold tracking-tight text-heading ${titleSize}`}>
+              {item.title}
+            </h3>
+            {item.body || item.extra ? (
+              <div className="col-start-2 sm:col-start-3">
+                {item.body ? (
+                  <p className="mt-2 text-base leading-relaxed text-steel sm:mt-0">{item.body}</p>
+                ) : null}
+                {item.extra}
+              </div>
+            ) : null}
+          </Reveal>
+        ))}
+      </div>
+    );
+  }
+
   return (
-    <div className="border-b border-line">
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item, i) => (
         <Reveal
           key={i}
           delayMs={Math.min(i * 60, 240)}
-          className={`group relative grid grid-cols-[auto_1fr] gap-x-6 border-t border-line sm:gap-x-10 ${
-            compact ? "py-6 sm:py-7" : "py-8 sm:py-10"
-          }`}
+          className={`${cardBase} p-7`}
         >
-          <span className="absolute left-0 top-0 h-px w-0 bg-heat transition-all duration-500 group-hover:w-full" />
-          <p
-            className={`font-display font-bold leading-none text-brass/50 transition-colors duration-300 group-hover:text-heat ${
-              compact ? "text-2xl sm:text-3xl" : "text-3xl sm:text-4xl"
-            }`}
-          >
-            {String(i + 1).padStart(2, "0")}
-          </p>
-          <div>
-            <h3
-              className={`font-display font-bold tracking-tight text-heading ${
-                compact ? "text-lg leading-snug sm:text-xl" : "text-2xl"
-              }`}
-            >
-              {item.title}
-            </h3>
-            {item.body ? (
-              <p className="mt-2 max-w-xl text-base leading-relaxed text-steel">
-                {item.body}
-              </p>
-            ) : null}
-            {item.extra}
-          </div>
+          <CardNumber n={i + 1} />
+          <CardAccent />
+          <h3 className={`mt-10 pr-14 font-display font-bold tracking-tight text-heading ${titleSize}`}>
+            {item.title}
+          </h3>
+          {item.body ? (
+            <p className="mt-3 text-base leading-relaxed text-steel">{item.body}</p>
+          ) : null}
+          {item.extra}
         </Reveal>
       ))}
     </div>
   );
 }
 
-/** One bordered panel split into icon columns, as in "Why Anvilry Labs". */
+/**
+ * Icon items in one of three styles:
+ * - "tiles": white numbered cards (default)
+ * - "dark": navy tiles with a copper icon and a warm glow on hover
+ * - "minimal": no box, a copper bar on the left
+ */
 export function IconPanel({
   items,
   columns = 4,
+  variant = "tiles",
 }: {
   items: { icon: LucideIcon; title: ReactNode; body: ReactNode }[];
   columns?: 2 | 3 | 4;
+  variant?: "tiles" | "dark" | "minimal";
 }) {
   const cols =
     columns === 4
@@ -249,34 +337,73 @@ export function IconPanel({
         ? "md:grid-cols-3"
         : "sm:grid-cols-2";
   return (
-    <Reveal
-      delayMs={80}
-      className={`grid gap-px overflow-hidden rounded-2xl border border-line bg-line shadow-[var(--shadow-soft)] ${cols}`}
-    >
+    <div className={`grid ${variant === "minimal" ? "gap-10" : "gap-5"} ${cols}`}>
       {items.map((item, i) => {
         const Icon = item.icon;
+        const delay = Math.min(i * 70, 280);
+
+        if (variant === "dark") {
+          return (
+            <Reveal
+              key={i}
+              delayMs={delay}
+              className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-forge-navy p-7 text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-heat/60"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-heat/0 blur-3xl transition-colors duration-500 group-hover:bg-heat/30"
+              />
+              <div className="relative flex items-center justify-between">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-heat text-white">
+                  <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
+                </span>
+                <span className="font-mono text-[11px] text-white/40">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+              </div>
+              <h3 className="relative mt-8 font-display text-xl font-bold tracking-tight text-white">
+                {item.title}
+              </h3>
+              <p className="relative mt-2 text-sm leading-relaxed text-white/65">{item.body}</p>
+            </Reveal>
+          );
+        }
+
+        if (variant === "minimal") {
+          return (
+            <Reveal
+              key={i}
+              delayMs={delay}
+              className="group relative border-l-2 border-line pl-6 transition-colors duration-300 hover:border-heat"
+            >
+              <Icon
+                aria-hidden="true"
+                className="h-6 w-6 text-heat transition-transform duration-300 group-hover:-translate-y-0.5"
+                strokeWidth={1.5}
+              />
+              <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-heading">
+                {item.title}
+              </h3>
+              <p className="mt-2 text-base leading-relaxed text-steel">{item.body}</p>
+            </Reveal>
+          );
+        }
+
         return (
-          <div
-            key={i}
-            className="group relative flex flex-col bg-panel p-7 transition-colors duration-300 hover:bg-forge"
-          >
-            <span className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-heat transition-transform duration-500 group-hover:scale-x-100" />
-            <div className="flex items-center justify-between">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-heat/10 text-heat transition-colors duration-300 group-hover:bg-heat group-hover:text-white">
-                <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
-              </span>
-              <span className="font-mono text-[11px] text-steel">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-            </div>
-            <h3 className="mt-8 font-display text-xl font-bold tracking-tight text-heading">
+          <Reveal key={i} delayMs={delay} className={`${cardBase} p-7`}>
+            <CardNumber n={i + 1} />
+            <CardAccent />
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-heat/10 text-heat transition-colors duration-300 group-hover:bg-heat group-hover:text-white">
+              <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
+            </span>
+            <h3 className="mt-6 pr-10 font-display text-xl font-bold tracking-tight text-heading">
               {item.title}
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-steel">{item.body}</p>
-          </div>
+          </Reveal>
         );
       })}
-    </Reveal>
+    </div>
   );
 }
 
@@ -301,9 +428,9 @@ export function LinkCard({
   return (
     <Reveal
       delayMs={delayMs}
-      className={`surface-card group relative flex flex-col overflow-hidden rounded-2xl p-7 sm:p-8 ${className}`}
+      className={`${cardBase} p-7 sm:p-8 ${className}`}
     >
-      <span className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-heat transition-transform duration-500 group-hover:scale-x-100" />
+      <CardAccent />
       <div className="flex items-start justify-between gap-4">
         <div>
           {eyebrow ? (
@@ -354,10 +481,10 @@ export function CheckList({
       {items.map((item, i) => (
         <li key={i} className="flex gap-4 border-t border-line py-5">
           <span
-            className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-heat/10 text-heat"
+            className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-heat text-white"
             aria-hidden="true"
           >
-            <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
+            <Check className="h-3 w-3" strokeWidth={3} />
           </span>
           <span className="text-base leading-relaxed text-ink-soft">{item}</span>
         </li>
@@ -402,7 +529,7 @@ export function ArrowLinkList({
   );
 }
 
-/** Sticky heading on the left, content on the right, as in "Who we help". */
+/** Heading on top, content below, as in "Who we help". */
 export function SplitSection({
   eyebrow,
   title,
@@ -420,8 +547,8 @@ export function SplitSection({
 }) {
   return (
     <section className={`relative overflow-hidden py-20 sm:py-28 ${className}`}>
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-        <Reveal className="lg:sticky lg:top-40 lg:self-start">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8">
+        <Reveal className="max-w-2xl">
           {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
           <h2 className="mt-3 font-display text-[27px] font-bold tracking-tight text-heading">
             {title}

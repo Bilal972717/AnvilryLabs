@@ -116,7 +116,7 @@ export default function FreeAuditPage() {
           </AuditTrigger>
         }
       >
-        <NumberedRows items={steps} />
+        <NumberedRows items={steps} variant="steps" />
       </SplitSection>
 
       <SplitSection
