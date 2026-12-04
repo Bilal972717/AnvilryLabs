@@ -1,6 +1,5 @@
 import Image from "next/image";
 
-/** Home hero backdrop: dev footage under a navy wash, copper glows and a faint grid. */
 export function ForgeBackdrop() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -11,11 +10,11 @@ export function ForgeBackdrop() {
         fill
         priority
         sizes="100vw"
-        className="object-cover object-[70%_50%] opacity-50"
+        className="object-cover object-[70%_50%]"
       />
 
       <video
-        className="absolute inset-0 h-full w-full object-cover object-[70%_50%] opacity-50 motion-reduce:hidden"
+        className="absolute inset-0 h-full w-full object-cover object-[70%_50%] motion-reduce:hidden"
         autoPlay
         muted
         loop
@@ -27,25 +26,12 @@ export function ForgeBackdrop() {
         <source src="/hero-dev.mp4" type="video/mp4" />
       </video>
 
-      {/* Navy wash: solid where the copy sits, opening up toward the footage */}
-      <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(11,18,32,0.97)_0%,rgba(11,18,32,0.9)_35%,rgba(11,18,32,0.55)_65%,rgba(11,18,32,0.35)_100%)]" />
-      <div className="absolute inset-0 bg-linear-to-t from-forge-navy via-transparent to-forge-navy/40" />
+      {/* Lift only where copy sits so text stays readable over the footage */}
+      <div className="absolute inset-0 bg-[linear-gradient(105deg,rgba(255,255,255,0.96)_0%,rgba(255,255,255,0.86)_30%,rgba(255,255,255,0.4)_55%,rgba(255,255,255,0.1)_75%,transparent_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.35)_0%,transparent_22%,transparent_62%,rgba(255,255,255,0.92)_100%)]" />
 
-      {/* Faint grid, fading out from the copy */}
-      <div
-        className="absolute inset-0 opacity-[0.07] [mask-image:radial-gradient(ellipse_70%_60%_at_25%_45%,black,transparent)]"
-        style={{
-          backgroundImage:
-            "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)",
-          backgroundSize: "56px 56px",
-        }}
-      />
-
-      {/* Copper glows */}
-      <div className="glow-drift absolute -left-40 top-1/4 h-[34rem] w-[34rem] rounded-full bg-heat/30 blur-3xl" />
-      <div className="glow-drift absolute -right-24 -top-32 h-[26rem] w-[26rem] rounded-full bg-amber-500/15 blur-3xl [animation-delay:-7s]" />
-
-      <div className="heat-bar absolute inset-x-0 bottom-0 h-1" />
+      <div className="absolute inset-x-0 bottom-0 h-28 bg-linear-to-t from-paper via-paper/70 to-transparent" />
+      <div className="heat-bar absolute inset-x-0 top-0 h-px" />
     </div>
   );
 }
