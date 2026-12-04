@@ -60,7 +60,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
           <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
             Industries · {industry.title}
           </p>
-          <h1 className="mt-4 max-w-3xl font-display text-4xl font-medium tracking-tight text-ink sm:text-6xl">
+          <h1 className="mt-4 max-w-3xl font-display text-4xl font-medium tracking-tight text-heading sm:text-6xl">
             {industry.h1}
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-steel">
@@ -72,7 +72,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
       <section className="mx-auto max-w-6xl space-y-16 px-5 pb-24 sm:px-8">
         <div className="grid gap-10 border-t border-line pt-10 lg:grid-cols-2">
           <Reveal>
-            <h2 className="font-display text-3xl font-bold tracking-tight text-ink">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-heading">
               Common challenges
             </h2>
             <ul className="mt-6 space-y-3">
@@ -85,7 +85,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
             </ul>
           </Reveal>
           <Reveal delayMs={60}>
-            <h2 className="font-display text-3xl font-bold tracking-tight text-ink">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-heading">
               How we approach it
             </h2>
             <ul className="mt-6 space-y-3">
@@ -100,7 +100,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
         </div>
 
         <Reveal className="border-t border-line pt-10">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-ink">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-heading">
             Related services
           </h2>
           <ul className="mt-6 flex flex-wrap gap-3">
@@ -118,13 +118,13 @@ export default async function IndustryDetailPage({ params }: PageProps) {
         </Reveal>
 
         <Reveal className="border-t border-line pt-10">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-ink">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-heading">
             Questions
           </h2>
           <div className="mt-6 divide-y divide-line border-y border-line">
             {industry.faqs.map((item) => (
               <div key={item.q} className="py-5">
-                <h3 className="font-display text-xl font-semibold tracking-tight text-ink">
+                <h3 className="font-display text-xl font-semibold tracking-tight text-heading">
                   {item.q}
                 </h3>
                 <p className="mt-2 max-w-3xl text-base leading-relaxed text-steel">

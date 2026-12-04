@@ -26,7 +26,7 @@ export default function IndustriesPage() {
           <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
             Industries
           </p>
-          <h1 className="mt-4 max-w-3xl font-display text-5xl font-medium tracking-tight text-ink sm:text-6xl">
+          <h1 className="mt-4 max-w-3xl font-display text-5xl font-medium tracking-tight text-heading sm:text-6xl">
             Built for how your sector actually works.
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-steel">
@@ -44,7 +44,7 @@ export default function IndustriesPage() {
               delayMs={index * 40}
               className="border border-line bg-paper-elevated p-6 transition hover:border-heat/35"
             >
-              <h2 className="font-display text-2xl font-bold tracking-tight text-ink">
+              <h2 className="font-display text-2xl font-bold tracking-tight text-heading">
                 <Link href={`/industries/${industry.slug}`}>{industry.title}</Link>
               </h2>
               <p className="mt-3 text-base leading-relaxed text-steel">

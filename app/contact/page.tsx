@@ -40,7 +40,7 @@ export default function ContactPage() {
             </p>
           </div>
 
-          <h1 className="mt-6 font-display text-5xl font-medium tracking-tight text-ink sm:text-6xl">
+          <h1 className="mt-6 font-display text-5xl font-medium tracking-tight text-heading sm:text-6xl">
             Start a{" "}
             <span className="bg-gradient-to-r from-ink via-brass to-heat bg-clip-text text-transparent">
               project.

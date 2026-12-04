@@ -51,7 +51,7 @@ export default function WorkPage() {
           <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
             Work
           </p>
-          <h1 className="mt-4 font-display text-5xl font-medium tracking-tight text-ink sm:text-6xl">
+          <h1 className="mt-4 font-display text-5xl font-medium tracking-tight text-heading sm:text-6xl">
             Proof over promises.
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-lg text-steel">
@@ -88,7 +88,7 @@ export default function WorkPage() {
                 What you get
               </p>
               <div>
-                <h2 className="font-display text-2xl font-bold tracking-tight text-ink">
+                <h2 className="font-display text-2xl font-bold tracking-tight text-heading">
                   {item.title}
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-steel">{item.body}</p>
@@ -104,14 +104,14 @@ export default function WorkPage() {
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
               Format
             </p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-heading sm:text-4xl">
               How we tell it
             </h2>
           </Reveal>
           <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {format.map((item, i) => (
               <Reveal key={item.title} delayMs={i * 50}>
-                <h3 className="font-display text-xl font-bold text-ink">{item.title}</h3>
+                <h3 className="font-display text-xl font-bold text-heading">{item.title}</h3>
                 <p className="mt-2 text-sm text-steel">{item.body}</p>
               </Reveal>
             ))}

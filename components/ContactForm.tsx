@@ -64,7 +64,7 @@ export function ContactForm() {
         <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-brass">
           Next step
         </p>
-        <h2 className="mt-3 font-display text-3xl font-bold text-ink">
+        <h2 className="mt-3 font-display text-3xl font-bold text-heading">
           Finish in your email app.
         </h2>
         <p className="mt-3 max-w-md text-steel">
@@ -109,7 +109,7 @@ export function ContactForm() {
         <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-brass">
           Project enquiry
         </p>
-        <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-ink">
+        <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-heading">
           Tell us what you’re building.
         </h2>
         <p className="mt-1.5 text-sm text-steel">

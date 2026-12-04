@@ -79,7 +79,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
             {service.line} · {service.title}
           </p>
-          <h1 className="mt-4 max-w-3xl font-display text-4xl font-medium tracking-tight text-ink sm:text-6xl">
+          <h1 className="mt-4 max-w-3xl font-display text-4xl font-medium tracking-tight text-heading sm:text-6xl">
             {service.h1}
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-steel">
@@ -93,7 +93,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
       <section className="mx-auto max-w-6xl space-y-16 px-5 pb-24 sm:px-8">
         <Reveal className="border-t border-line pt-10">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-ink">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-heading">
             How we deliver it
           </h2>
           <ol className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -112,7 +112,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         </Reveal>
 
         <Reveal className="border-t border-line pt-10">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-ink">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-heading">
             Deliverables
           </h2>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -129,7 +129,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
         <div className="grid gap-10 border-t border-line pt-10 lg:grid-cols-2">
           <Reveal>
-            <h2 className="font-display text-3xl font-bold tracking-tight text-ink">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-heading">
               Tech stack
             </h2>
             <ul className="mt-6 space-y-3">
@@ -142,7 +142,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             </ul>
           </Reveal>
           <Reveal delayMs={60}>
-            <h2 className="font-display text-3xl font-bold tracking-tight text-ink">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-heading">
               Trust signals
             </h2>
             <ul className="mt-6 space-y-3">
@@ -157,13 +157,13 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         </div>
 
         <Reveal className="border-t border-line pt-10">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-ink">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-heading">
             Questions
           </h2>
           <div className="mt-6 divide-y divide-line border-y border-line">
             {service.faqs.map((item) => (
               <div key={item.q} className="py-5">
-                <h3 className="font-display text-xl font-semibold tracking-tight text-ink">
+                <h3 className="font-display text-xl font-semibold tracking-tight text-heading">
                   {item.q}
                 </h3>
                 <p className="mt-2 max-w-3xl text-base leading-relaxed text-steel">
@@ -176,7 +176,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
         {(relatedServices.length > 0 || relatedArticles.length > 0) && (
           <Reveal className="border-t border-line pt-10">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-ink">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-heading">
               Keep reading
             </h2>
             <div className="mt-6 grid gap-8 sm:grid-cols-2">

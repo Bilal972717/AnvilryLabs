@@ -12,7 +12,7 @@ export function ServiceCta({
 }) {
   return (
     <div className="rounded-2xl border border-line bg-forge-plane px-6 py-10 text-ink sm:px-10">
-      <h2 className="font-display text-3xl font-bold tracking-tight text-ink">
+      <h2 className="font-display text-3xl font-bold tracking-tight text-heading">
         {title}
       </h2>
       <p className="mt-3 max-w-lg text-steel">{body}</p>

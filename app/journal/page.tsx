@@ -25,7 +25,7 @@ export default function JournalPage() {
           <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
             Journal
           </p>
-          <h1 className="mt-4 max-w-3xl font-display text-5xl font-medium tracking-tight text-ink sm:text-6xl">
+          <h1 className="mt-4 max-w-3xl font-display text-5xl font-medium tracking-tight text-heading sm:text-6xl">
             Clear answers before the brief.
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-steel">
@@ -46,7 +46,7 @@ export default function JournalPage() {
               <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
                 {article.date}
               </p>
-              <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-ink">
+              <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-heading">
                 <Link
                   href={`/journal/${article.slug}`}
                   className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat"

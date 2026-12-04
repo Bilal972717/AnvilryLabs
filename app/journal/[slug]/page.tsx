@@ -78,7 +78,7 @@ export default async function JournalArticlePage({ params }: PageProps) {
           <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
             {article.date} · {article.author}
           </p>
-          <h1 className="mt-4 font-display text-4xl font-medium tracking-tight text-ink sm:text-5xl">
+          <h1 className="mt-4 font-display text-4xl font-medium tracking-tight text-heading sm:text-5xl">
             {article.title}
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-steel">
@@ -89,7 +89,7 @@ export default async function JournalArticlePage({ params }: PageProps) {
         <div className="mt-12 space-y-10">
           {article.sections.map((section) => (
             <Reveal key={section.heading}>
-              <h2 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+              <h2 className="font-display text-2xl font-bold tracking-tight text-heading sm:text-3xl">
                 {section.heading}
               </h2>
               <div className="mt-4 space-y-4">

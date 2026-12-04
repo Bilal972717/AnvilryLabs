@@ -79,7 +79,7 @@ export default function ProcessPage() {
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-brass">
               Process
             </p>
-            <h1 className="mt-5 font-display text-[clamp(2.75rem,8vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.03em] text-ink">
+            <h1 className="mt-5 font-display text-[clamp(2.75rem,8vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.03em] text-heading">
               Six stages.{" "}
               <span className="bg-gradient-to-r from-ink via-brass to-heat bg-clip-text text-transparent">
                 No surprises.
@@ -103,7 +103,7 @@ export default function ProcessPage() {
           <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
             The forge path
           </p>
-          <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+          <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight text-heading sm:text-4xl">
             What happens in each stage.
           </h2>
           <p className="mt-4 max-w-xl text-base text-steel sm:text-lg">
@@ -129,7 +129,7 @@ export default function ProcessPage() {
                 </span>
 
                 <div>
-                  <h3 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+                  <h3 className="font-display text-3xl font-bold tracking-tight text-heading sm:text-4xl">
                     {stage.title}
                   </h3>
                   <p className="mt-3 max-w-md text-base leading-relaxed text-steel">
@@ -173,7 +173,7 @@ export default function ProcessPage() {
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
               Our commitments
             </p>
-            <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-4xl">
+            <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight text-heading sm:text-4xl">
               What we hold ourselves to.
             </h2>
           </Reveal>
@@ -204,7 +204,7 @@ export default function ProcessPage() {
           <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
             Next step
           </p>
-          <h2 className="mt-3 max-w-2xl font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+          <h2 className="mt-3 max-w-2xl font-display text-4xl font-bold tracking-tight text-heading sm:text-5xl">
             Ready to start at Brief?
           </h2>
           <p className="mt-4 max-w-lg text-lg text-steel">

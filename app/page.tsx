@@ -180,7 +180,7 @@ export default function Home() {
               </p>
             </div>
 
-            <h1 className="animate-rise-delay-1 mt-6 font-display text-[clamp(3.75rem,11vw,7.75rem)] font-medium leading-[0.84] tracking-[-0.045em] text-ink">
+            <h1 className="animate-rise-delay-1 mt-6 font-display text-[clamp(3.75rem,11vw,7.75rem)] font-medium leading-[0.84] tracking-[-0.045em] text-heading">
               Anvilry
               <span className="block">Labs</span>
             </h1>
@@ -262,7 +262,7 @@ export default function Home() {
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
               Who we help
             </p>
-            <h2 className="mt-3 max-w-2xl font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+            <h2 className="mt-3 max-w-2xl font-display text-4xl font-bold tracking-tight text-heading sm:text-5xl">
               Built for people who want it done properly.
             </h2>
             <p className="mt-4 max-w-xl text-base text-steel">
@@ -279,7 +279,7 @@ export default function Home() {
               >
                 <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-heat/0 blur-2xl transition duration-500 group-hover:bg-heat/8" />
                 <p className="relative font-mono text-[11px] text-brass">{item.n}</p>
-                <h3 className="relative mt-3 font-display text-2xl font-bold tracking-tight text-ink">
+                <h3 className="relative mt-3 font-display text-2xl font-bold tracking-tight text-heading">
                   {item.title}
                 </h3>
                 <p className="relative mt-3 text-base leading-relaxed text-steel">{item.body}</p>
@@ -298,7 +298,7 @@ export default function Home() {
               <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
                 Craft you can see
               </p>
-              <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+              <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-heading sm:text-5xl">
                 Design and engineering, side by side.
               </h2>
               <p className="mt-4 max-w-md text-base text-steel">
@@ -334,7 +334,7 @@ launch(site).thenCare();`}</code>
                 <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
                   Services
                 </p>
-                <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+                <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-heading sm:text-5xl">
                   What we build.
                 </h2>
                 <p className="mt-4 max-w-xl text-base text-steel">
@@ -361,7 +361,7 @@ launch(site).thenCare();`}</code>
                   <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-brass">
                     {item.line}
                   </p>
-                  <h3 className="font-display text-2xl font-bold tracking-tight text-ink">
+                  <h3 className="font-display text-2xl font-bold tracking-tight text-heading">
                     {item.title}
                   </h3>
                   <p className="text-base leading-relaxed text-steel">{item.body}</p>
@@ -380,7 +380,7 @@ launch(site).thenCare();`}</code>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
               Process reel
             </p>
-            <h2 className="mt-3 max-w-2xl font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+            <h2 className="mt-3 max-w-2xl font-display text-4xl font-bold tracking-tight text-heading sm:text-5xl">
               Watch a project take shape.
             </h2>
             <p className="mt-4 max-w-xl text-base text-steel">
@@ -409,7 +409,7 @@ launch(site).thenCare();`}</code>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
               Free consultation
             </p>
-            <h2 className="mt-3 max-w-xl font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            <h2 className="mt-3 max-w-xl font-display text-3xl font-bold tracking-tight text-heading sm:text-4xl">
               Talk through what you’re building.
             </h2>
             <p className="mt-3 max-w-lg text-base text-steel">
@@ -426,7 +426,7 @@ launch(site).thenCare();`}</code>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
               Free audit
             </p>
-            <h2 className="mt-3 max-w-xl font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            <h2 className="mt-3 max-w-xl font-display text-3xl font-bold tracking-tight text-heading sm:text-4xl">
               Find out what is holding your site back.
             </h2>
             <p className="mt-3 max-w-lg text-base text-steel">
@@ -455,7 +455,7 @@ launch(site).thenCare();`}</code>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
               Problems we solve
             </p>
-            <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+            <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-heading sm:text-5xl">
               The problems behind the brief.
             </h2>
           </Reveal>
@@ -469,7 +469,7 @@ launch(site).thenCare();`}</code>
                 <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
                   Problem
                 </p>
-                <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-ink">
+                <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-heading">
                   {item.title}
                 </h3>
                 <p className="mt-3 text-base leading-relaxed text-steel">{item.body}</p>
@@ -486,7 +486,7 @@ launch(site).thenCare();`}</code>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
               Industries
             </p>
-            <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+            <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-heading sm:text-5xl">
               Industries we work in.
             </h2>
           </Reveal>
@@ -512,7 +512,7 @@ launch(site).thenCare();`}</code>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
               Why Anvilry Labs
             </p>
-            <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+            <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-heading sm:text-5xl">
               One team, end to end.
             </h2>
           </Reveal>
@@ -524,7 +524,7 @@ launch(site).thenCare();`}</code>
                 className="surface-card rounded-2xl bg-forge/40 p-6"
               >
                 <p className="font-mono text-[11px] text-brass">{item.n}</p>
-                <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-ink">
+                <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-heading">
                   {item.title}
                 </h3>
                 <p className="mt-3 text-base text-steel">{item.body}</p>
@@ -561,7 +561,7 @@ launch(site).thenCare();`}</code>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
               FAQ
             </p>
-            <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+            <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-heading sm:text-5xl">
               Questions, answered.
             </h2>
           </Reveal>
@@ -580,7 +580,7 @@ launch(site).thenCare();`}</code>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
               Software, properly forged.
             </p>
-            <h2 className="mx-auto mt-5 max-w-3xl font-display text-4xl font-bold tracking-tight text-ink sm:text-6xl">
+            <h2 className="mx-auto mt-5 max-w-3xl font-display text-4xl font-bold tracking-tight text-heading sm:text-6xl">
               Tell us what you’re building.
             </h2>
             <p className="mx-auto mt-4 max-w-lg text-base text-steel">

@@ -68,7 +68,7 @@ export default function ServicesPage() {
           <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
             Services
           </p>
-          <h1 className="mt-4 font-display text-5xl font-medium tracking-tight text-ink sm:text-6xl">
+          <h1 className="mt-4 font-display text-5xl font-medium tracking-tight text-heading sm:text-6xl">
             Built to last. Easy to find.
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-lg text-steel">
@@ -83,7 +83,7 @@ export default function ServicesPage() {
         {lines.map((line, i) => (
           <Reveal key={line.n} delayMs={i * 40} className="border-t border-line pt-10">
             <p className="font-mono text-[11px] text-heat-deep">{line.n}</p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-heading sm:text-4xl">
               <Link
                 href={line.href}
                 className="transition hover:text-heat-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat"

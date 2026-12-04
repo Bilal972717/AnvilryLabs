@@ -65,7 +65,7 @@ export default function FreeAuditPage() {
             <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
               Free audit
             </p>
-            <h1 className="mt-4 max-w-3xl font-display text-4xl font-medium tracking-tight text-ink sm:text-6xl">
+            <h1 className="mt-4 max-w-3xl font-display text-4xl font-medium tracking-tight text-heading sm:text-6xl">
               Find out what is holding your site back.
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-steel">
@@ -88,7 +88,7 @@ export default function FreeAuditPage() {
 
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
         <Reveal>
-          <h2 className="font-display text-3xl font-bold tracking-tight text-ink">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-heading">
             What you get
           </h2>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -105,13 +105,13 @@ export default function FreeAuditPage() {
         </Reveal>
 
         <Reveal className="mt-16">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-ink">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-heading">
             Questions
           </h2>
           <div className="mt-6 divide-y divide-line border-y border-line">
             {faqs.map((item) => (
               <div key={item.q} className="py-5">
-                <h3 className="font-display text-xl font-semibold tracking-tight text-ink">
+                <h3 className="font-display text-xl font-semibold tracking-tight text-heading">
                   {item.q}
                 </h3>
                 <p className="mt-2 max-w-3xl text-base leading-relaxed text-steel">

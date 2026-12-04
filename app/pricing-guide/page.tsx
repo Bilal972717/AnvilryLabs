@@ -74,7 +74,7 @@ export default function PricingGuidePage() {
           <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
             Pricing guide
           </p>
-          <h1 className="mt-4 max-w-3xl font-display text-4xl font-medium tracking-tight text-ink sm:text-6xl">
+          <h1 className="mt-4 max-w-3xl font-display text-4xl font-medium tracking-tight text-heading sm:text-6xl">
             Clear pricing. No hidden costs.
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-steel">
@@ -87,7 +87,7 @@ export default function PricingGuidePage() {
 
       <section className="mx-auto max-w-6xl space-y-16 px-5 pb-24 sm:px-8">
         <Reveal className="border-t border-line pt-10">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-ink">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-heading">
             What moves the cost
           </h2>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -96,7 +96,7 @@ export default function PricingGuidePage() {
                 key={item.title}
                 className="border border-line bg-paper-elevated p-5"
               >
-                <h3 className="font-display text-xl font-bold tracking-tight text-ink">
+                <h3 className="font-display text-xl font-bold tracking-tight text-heading">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-steel">
@@ -108,7 +108,7 @@ export default function PricingGuidePage() {
         </Reveal>
 
         <Reveal className="border-t border-line pt-10">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-ink">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-heading">
             Service tracks
           </h2>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -118,7 +118,7 @@ export default function PricingGuidePage() {
                 href={item.href}
                 className="border border-line bg-paper-elevated p-5 transition hover:border-heat/35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heat"
               >
-                <h3 className="font-display text-xl font-bold tracking-tight text-ink">
+                <h3 className="font-display text-xl font-bold tracking-tight text-heading">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-steel">
@@ -133,7 +133,7 @@ export default function PricingGuidePage() {
         </Reveal>
 
         <Reveal className="border-t border-line pt-10">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-ink">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-heading">
             How a quote works
           </h2>
           <ol className="mt-6 space-y-4">

@@ -40,7 +40,7 @@ export default function AboutPage() {
           <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
             About
           </p>
-          <h1 className="mt-4 font-display text-5xl font-medium tracking-tight text-ink sm:text-6xl">
+          <h1 className="mt-4 font-display text-5xl font-medium tracking-tight text-heading sm:text-6xl">
             Raw material, shaped properly.
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-steel">
@@ -55,14 +55,14 @@ export default function AboutPage() {
           <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
             The name
           </p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-heading sm:text-4xl">
             Anvil. Ry. Labs.
           </h2>
         </Reveal>
         <div className="mt-10 grid gap-8 md:grid-cols-3">
           {nameParts.map((part, i) => (
             <Reveal key={part.title} delayMs={i * 70} className="border-t border-line pt-6">
-              <h3 className="font-display text-2xl font-bold text-ink">{part.title}</h3>
+              <h3 className="font-display text-2xl font-bold text-heading">{part.title}</h3>
               <p className="mt-3 text-base leading-relaxed text-steel">{part.body}</p>
             </Reveal>
           ))}
@@ -97,14 +97,14 @@ export default function AboutPage() {
           <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-steel">
             Principles
           </p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink">
+          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-heading">
             How we work.
           </h2>
         </Reveal>
         <div className="mt-10 divide-y divide-line border-y border-line">
           {principles.map((item, i) => (
             <Reveal key={item.title} delayMs={i * 40} className="grid gap-2 py-6 sm:grid-cols-[1fr_1fr]">
-              <h3 className="font-display text-xl font-bold text-ink">{item.title}</h3>
+              <h3 className="font-display text-xl font-bold text-heading">{item.title}</h3>
               <p className="text-base text-steel">{item.body}</p>
             </Reveal>
           ))}
