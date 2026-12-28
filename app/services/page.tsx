@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { AuditTrigger } from "@/components/AuditTrigger";
 import { ConsultationTrigger } from "@/components/ConsultationTrigger";
 import { Reveal } from "@/components/Reveal";
@@ -11,16 +10,31 @@ import {
   btnPrimary,
   btnSecondary,
 } from "@/components/site/kit";
+import { pageMetadata } from "@/lib/seo";
 import { servicePages } from "@/lib/services";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Services",
   description:
-    "Bespoke Builds, Accelerated Builds, Managed Platforms and Findability — plus web, app, CMS, ecommerce and SEO pages from Anvilry Labs.",
-  alternates: { canonical: "/services" },
-};
+    "Shopify, WooCommerce, migrations and speed optimization, plus custom software, web development, CMS platforms and ecommerce SEO from Anvilry Labs.",
+  path: "/services",
+});
 
 const lines = [
+  {
+    n: "00",
+    title: "Shopify & WooCommerce",
+    href: "/services/ecommerce",
+    body: "Store builds, migrations, speed and international selling for Shopify, Shopify Plus and WooCommerce brands in the US, UK, EU and GCC.",
+    children: [
+      { label: "Shopify development", href: "/services/shopify-development" },
+      { label: "Shopify migration", href: "/services/shopify-migration" },
+      { label: "Shopify speed optimization", href: "/services/shopify-speed-optimization" },
+      { label: "Ecommerce SEO", href: "/services/ecommerce-seo" },
+      { label: "WooCommerce development", href: "/services/woocommerce-development" },
+      { label: "Web development in Dubai", href: "/web-development-dubai" },
+    ],
+  },
   {
     n: "01",
     title: "Bespoke Builds",
@@ -28,7 +42,9 @@ const lines = [
     body: "Custom websites, web apps, mobile apps and software built from scratch. Exactly what the business needs, built to scale.",
     children: [
       { label: "Web development", href: "/services/web-development" },
-      { label: "App development", href: "/services/app-development" },
+      { label: "Web development in Dubai", href: "/web-development-dubai" },
+      { label: "Mobile app development", href: "/services/app-development" },
+      { label: "Mobile apps in Dubai", href: "/mobile-app-development-dubai" },
       { label: "Custom software", href: "/services/custom-software" },
     ],
   },
@@ -55,6 +71,8 @@ const lines = [
     href: "/services/findability",
     body: "SEO is part of the build, not an afterthought. Traffic and enquiries from the right people.",
     children: [
+      { label: "Ecommerce SEO", href: "/services/ecommerce-seo" },
+      { label: "SEO in Dubai", href: "/seo-company-dubai" },
       { label: "Free audit", href: "/free-audit" },
     ],
   },
@@ -67,7 +85,7 @@ export default function ServicesPage() {
         variant="split"
         video="/hero-dev.mp4"
         chips={[
-          { label: "Service lines", value: "Four, one team" },
+          { label: "Service lines", value: "Commerce + four" },
           { label: "SEO", value: "From sprint one" },
         ]}
         image="/hero-dev-poster.jpg"
@@ -78,7 +96,7 @@ export default function ServicesPage() {
         ]}
         eyebrow="Services"
         title="Built to last. Easy to find."
-        lead="Four service lines, with dedicated pages for the searches that lead to real enquiries. We describe the work by the outcome, not only the technology."
+        lead="Commerce plus four service lines, with dedicated pages for the searches that lead to real enquiries. We describe the work by the outcome, not only the technology."
         actions={
           <>
             <ConsultationTrigger location="services_hero" className={btnPrimary}>
@@ -99,7 +117,7 @@ export default function ServicesPage() {
             aside="Same standard on every line: written scope, a named contact and a working demo at each milestone."
           />
 
-          <div className="mt-12 grid gap-4 md:grid-cols-3">
+          <div className="mt-12 grid gap-4 md:grid-cols-2">
             {lines.map((line, i) => (
               <LinkCard
                 key={line.n}
@@ -108,7 +126,7 @@ export default function ServicesPage() {
                 title={line.title}
                 body={line.body}
                 delayMs={i * 80}
-                className={i === 0 ? "md:col-span-3" : ""}
+                className={i === 0 ? "md:col-span-2" : ""}
               >
                 {line.children.length > 0 ? (
                   <ArrowLinkList

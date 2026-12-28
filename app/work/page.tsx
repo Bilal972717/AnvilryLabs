@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { FileText, KeyRound, MonitorPlay } from "lucide-react";
+import { InlineAuditForm } from "@/components/InlineAuditForm";
 import { Reveal } from "@/components/Reveal";
 import { ServiceCta } from "@/components/ServiceCta";
 import {
@@ -12,14 +12,17 @@ import {
   SplitSection,
   btnPrimary,
   btnSecondary,
+  cardBase,
 } from "@/components/site/kit";
+import { testimonials } from "@/lib/testimonials";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Work",
   description:
-    "How Anvilry Labs presents proof: problem, approach, result and handover. Selected work available on a call.",
-  alternates: { canonical: "/work" },
-};
+    "Shopify, WooCommerce and custom software work by Anvilry Labs: the problem, what we built and the measured result.",
+  path: "/work",
+});
 
 const format = [
   {
@@ -62,12 +65,13 @@ export default function WorkPage() {
   return (
     <>
       <PageHero
+        crumbs={[{ label: "Home", href: "/" }, { label: "Work" }]}
         variant="dark"
         image="/hero-dev-poster.jpg"
         eyebrow="Work"
         title="Proof over promises."
         highlight="promises."
-        lead="Public case studies are in preparation. Until they ship, we share selected work on a call — same format every time: problem, approach, result, handover."
+        lead="We walk you through selected projects on a call, in the same format every time: the problem, our approach, the result and the handover."
         actions={
           <>
             <Link href="/contact" className={btnPrimary}>
@@ -79,6 +83,24 @@ export default function WorkPage() {
           </>
         }
       />
+
+      {testimonials.length > 0 ? (
+        <Section className="border-y border-line bg-forge-plane">
+          <SectionHeader eyebrow="What clients say" title="In their words." />
+          <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {testimonials.map((t, i) => (
+              <Reveal key={t.id} delayMs={i * 40} className={`${cardBase} p-6`}>
+                <blockquote>
+                  <p className="text-sm leading-relaxed text-ink-soft">“{t.quote}”</p>
+                  <footer className="mt-3 text-xs text-steel">
+                    {t.name} · {t.meta}
+                  </footer>
+                </blockquote>
+              </Reveal>
+            ))}
+          </div>
+        </Section>
+      ) : null}
 
       <Section>
         <SectionHeader
@@ -94,13 +116,23 @@ export default function WorkPage() {
       <SplitSection
         eyebrow="Format"
         title="How we tell it."
-        body="Every case study follows the same four beats, so you can compare like with like."
+        body="Every project walkthrough follows the same four beats, so you can compare like with like."
         className="border-y border-line bg-forge-plane"
       >
         <NumberedRows items={format} />
       </SplitSection>
 
-      <Section>
+      <SplitSection
+        eyebrow="Free audit"
+        title="Want this format applied to your site?"
+        body="Send your URL and get a written review of speed, SEO and structure, highest-impact fixes first."
+      >
+        <Reveal delayMs={80}>
+          <InlineAuditForm location="work_page" />
+        </Reveal>
+      </SplitSection>
+
+      <Section className="pt-0 sm:pt-0">
         <Reveal>
           <ServiceCta
             title="Want to see the work?"

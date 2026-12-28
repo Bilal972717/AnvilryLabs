@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import { FileText, Layers, LifeBuoy, Plug } from "lucide-react";
+import { TrackView } from "@/components/Analytics";
 import { Reveal } from "@/components/Reveal";
 import { ServiceCta } from "@/components/ServiceCta";
 import {
@@ -12,20 +12,14 @@ import {
   SplitSection,
   TextLink,
 } from "@/components/site/kit";
-import { absoluteUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Pricing guide",
   description:
     "How Anvilry Labs prices websites and software: fixed scope, written quotes, and what moves cost — without hidden fees.",
-  alternates: { canonical: "/pricing-guide" },
-  openGraph: {
-    title: "Website & software pricing guide · Anvilry Labs",
-    description:
-      "What drives cost, how fixed quotes work, and which service line fits your timeline and budget.",
-    url: absoluteUrl("/pricing-guide"),
-  },
-};
+  path: "/pricing-guide",
+});
 
 const levers = [
   {
@@ -51,6 +45,11 @@ const levers = [
 ];
 
 const tracks = [
+  {
+    title: "Shopify & WooCommerce",
+    body: "Store builds, migrations, speed and ecommerce SEO. Priced by catalogue size, integrations and how custom the theme is.",
+    href: "/services/ecommerce",
+  },
   {
     title: "Accelerated Builds",
     body: "Fastest path to a polished marketing site. Smaller investment, shorter timeline, template foundation tailored to your brand.",
@@ -83,6 +82,7 @@ const quoteSteps = [
 export default function PricingGuidePage() {
   return (
     <>
+      <TrackView event="pricing_guide_view" />
       <PageHero
         image="/hero-dev-poster.jpg"
         imagePosition="70% 50%"
@@ -121,6 +121,7 @@ export default function PricingGuidePage() {
               title={item.title}
               body={item.body}
               delayMs={i * 60}
+              className={i === 0 ? "md:col-span-2" : ""}
             />
           ))}
         </div>

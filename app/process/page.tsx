@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { AuditTrigger } from "@/components/AuditTrigger";
 import { Check, ChevronRight } from "lucide-react";
@@ -17,13 +16,14 @@ import {
   btnPrimary,
   btnSecondary,
 } from "@/components/site/kit";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Process",
   description:
     "The Anvilry Labs process: six stages, written scope, working demos every milestone, and a clean handover.",
-  alternates: { canonical: "/process" },
-};
+  path: "/process",
+});
 
 const stages = [
   {
@@ -83,6 +83,7 @@ export default function ProcessPage() {
   return (
     <div className="bg-workshop">
       <PageHero
+        crumbs={[{ label: "Home", href: "/" }, { label: "Process" }]}
         variant="dark"
         image="/hero-lab.jpg"
         eyebrow="Process"

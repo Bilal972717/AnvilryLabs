@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { ServiceCta } from "@/components/ServiceCta";
@@ -9,13 +8,14 @@ import {
   SectionHeader,
 } from "@/components/site/kit";
 import { journalArticles } from "@/lib/journal";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Journal",
   description:
     "Answer-first guides on websites, software, SEO and working with an agency — from Anvilry Labs.",
-  alternates: { canonical: "/journal" },
-};
+  path: "/journal",
+});
 
 export default function JournalPage() {
   return (
@@ -43,7 +43,7 @@ export default function JournalPage() {
             <LinkCard
               key={article.slug}
               href={`/journal/${article.slug}`}
-              eyebrow={article.date}
+              eyebrow={`${article.date} · ${article.author}`}
               title={article.title}
               body={article.summary}
               delayMs={Math.min(index * 60, 240)}

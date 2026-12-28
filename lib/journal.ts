@@ -1,3 +1,5 @@
+import { commerceArticles } from "@/lib/journal-commerce";
+
 export type JournalArticle = {
   slug: string;
   title: string;
@@ -7,10 +9,24 @@ export type JournalArticle = {
   author: string;
   serviceSlug: string;
   summary: string;
-  sections: { heading: string; body: string[] }[];
+  sections: JournalSection[];
+  /** Extra service pages to link from the article (internal linking). */
+  relatedServices?: string[];
+  /** Optional FAQ at the end of the article, marked up as FAQPage. */
+  faqs?: { q: string; a: string }[];
 };
 
-export const journalArticles: JournalArticle[] = [
+export type JournalSection = {
+  heading: string;
+  body: string[];
+  /** Optional bullet or numbered list shown after the paragraphs. */
+  list?: string[];
+  ordered?: boolean;
+  /** Optional paragraphs shown after the list. */
+  after?: string[];
+};
+
+const coreArticles: JournalArticle[] = [
   {
     slug: "custom-or-template-website",
     title: "Custom or template website: how to choose",
@@ -503,6 +519,12 @@ export const journalArticles: JournalArticle[] = [
     ],
   },
 ];
+
+/** Newest first, so the index leads with fresh posts. */
+export const journalArticles: JournalArticle[] = [
+  ...commerceArticles,
+  ...coreArticles,
+].sort((a, b) => b.date.localeCompare(a.date));
 
 export function getArticle(slug: string) {
   return journalArticles.find((article) => article.slug === slug);

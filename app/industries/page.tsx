@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { FileText, KeyRound, MonitorPlay, UserRound } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { ServiceCta } from "@/components/ServiceCta";
@@ -10,13 +9,14 @@ import {
   SectionHeader,
 } from "@/components/site/kit";
 import { industryPages } from "@/lib/industries";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Industries",
   description:
     "Industry-focused website and software work from Anvilry Labs — ecommerce, SaaS, professional services, health and hospitality.",
-  alternates: { canonical: "/industries" },
-};
+  path: "/industries",
+});
 
 const standard = [
   {

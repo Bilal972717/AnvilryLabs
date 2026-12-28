@@ -9,6 +9,8 @@ export type IndustryPage = {
   approach: string[];
   services: string[];
   faqs: { q: string; a: string }[];
+  /** Testimonial id from lib/testimonials, shown as a real example. */
+  testimonialId?: string;
 };
 
 export const industryPages: IndustryPage[] = [
@@ -33,7 +35,15 @@ export const industryPages: IndustryPage[] = [
       "Plan redirects when replacing an old shop",
       "Instrument add-to-cart and checkout events",
     ],
-    services: ["ecommerce", "findability", "managed-platforms"],
+    services: [
+      "ecommerce",
+      "shopify-development",
+      "woocommerce-development",
+      "shopify-migration",
+      "shopify-speed-optimization",
+      "findability",
+    ],
+    testimonialId: "kelvin-shopify-uk",
     faqs: [
       {
         q: "Shopify or custom storefront?",
@@ -67,6 +77,7 @@ export const industryPages: IndustryPage[] = [
       "Clear ownership so you are not locked in",
     ],
     services: ["bespoke-builds", "web-development", "app-development", "findability"],
+    testimonialId: "rittam-webflow",
     faqs: [
       {
         q: "Can you build marketing site and app together?",
@@ -100,6 +111,7 @@ export const industryPages: IndustryPage[] = [
       "Enquiry routing and response expectations in writing",
     ],
     services: ["web-development", "cms-builds", "findability", "accelerated-builds"],
+    testimonialId: "andrey-sukhinin",
     faqs: [
       {
         q: "Accelerated or bespoke?",
@@ -132,7 +144,8 @@ export const industryPages: IndustryPage[] = [
       "CMS structures for services, practitioners and FAQs",
       "Analytics on the steps that matter",
     ],
-    services: ["web-development", "ecommerce", "managed-platforms", "findability"],
+    services: ["web-development", "ecommerce", "shopify-development", "managed-platforms", "findability"],
+    testimonialId: "good-weather-co",
     faqs: [
       {
         q: "Do you integrate booking tools?",

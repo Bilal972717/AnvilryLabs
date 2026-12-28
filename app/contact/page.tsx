@@ -1,17 +1,19 @@
-import type { Metadata } from "next";
 import { AnvilryLogo } from "@/components/AnvilryLogo";
+import { BookingEmbed } from "@/components/BookingEmbed";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ContactForm } from "@/components/ContactForm";
 import { ArrowUpRight, Clock, Mail, Receipt, UserRound } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { Eyebrow, HeroBackdrop } from "@/components/site/kit";
 import { siteConfig } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Contact",
   description:
     "Contact Anvilry Labs to start a project or ask a question. We reply within one working day.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 const points = [
   {
@@ -38,7 +40,8 @@ export default function ContactPage() {
 
       <div className="relative mx-auto grid max-w-6xl gap-12 px-5 pb-20 pt-14 sm:px-8 sm:pb-28 sm:pt-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <Reveal className="lg:sticky lg:top-40 lg:self-start">
-          <Eyebrow accent>Contact</Eyebrow>
+          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Contact" }]} />
+          <Eyebrow accent className="mt-8">Contact</Eyebrow>
           <h1 className="mt-6 font-display text-[2.5rem] lg:text-[72px] font-medium leading-[1.05] tracking-[-0.03em] text-heading">
             Start a project.
           </h1>
@@ -100,6 +103,10 @@ export default function ContactPage() {
           <div className="p-6 text-left sm:p-8">
             <ContactForm />
           </div>
+        </Reveal>
+
+        <Reveal delayMs={120} className="lg:col-span-2">
+          <BookingEmbed />
         </Reveal>
       </div>
     </section>

@@ -1,6 +1,7 @@
 "use client";
 
 import { Minus, Plus } from "lucide-react";
+import Link from "next/link";
 import { useId, useState } from "react";
 import { homeFaqs, type FaqItem } from "@/lib/faqs";
 
@@ -56,6 +57,17 @@ export function Faq({ items = homeFaqs }: { items?: FaqItem[] }) {
               <div className="overflow-hidden">
                 <p className="pb-5 pr-12 text-base leading-relaxed text-steel">
                   {item.a}
+                  {item.link ? (
+                    <>
+                      {" "}
+                      <Link
+                        href={item.link.href}
+                        className="font-semibold text-brass underline decoration-heat/60 underline-offset-4 hover:text-ink"
+                      >
+                        {item.link.label} →
+                      </Link>
+                    </>
+                  ) : null}
                 </p>
               </div>
             </div>

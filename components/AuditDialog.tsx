@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import type { LeadMode } from "@/components/AuditProvider";
 import { CustomSelect } from "@/components/CustomSelect";
@@ -10,7 +11,8 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { trackEvent } from "@/lib/analytics";
+import { THANK_YOU_PATH, buildMailto, normalizeWebsite, submitLead } from "@/lib/lead";
+import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 type AuditDialogProps = {
@@ -40,7 +42,7 @@ const auditIncludes = [
   "Speed and Core Web Vitals",
   "Technical SEO structure",
   "Highest-impact fixes first",
-  "Reply within one working day",
+  `Written audit ${siteConfig.auditTurnaround}`,
 ];
 
 const consultationIncludes = [
@@ -55,7 +57,7 @@ const copyByMode = {
     eyebrow: "Free audit",
     title: "Get your free website and SEO audit.",
     description:
-      "A short written review with the highest-impact fixes first. No obligation.",
+      `A short written review with the highest-impact fixes first, delivered ${siteConfig.auditTurnaround}. No obligation.`,
     formHint: "Tell us where to look and what matters most.",
     subject: "Free website & SEO audit request",
     bodyLine: "Please send my free written audit.",
@@ -89,18 +91,13 @@ type Draft = {
   subject: string;
 };
 
-function normalizeWebsite(raw: string) {
-  const trimmed = raw.trim();
-  if (!trimmed) return trimmed;
-  if (/^https?:\/\//i.test(trimmed)) return trimmed;
-  return `https://${trimmed}`;
-}
-
 export function AuditDialog({ open, mode, onClose }: AuditDialogProps) {
   const copy = copyByMode[mode];
   const [draft, setDraft] = useState<Draft | null>(null);
   const [copied, setCopied] = useState(false);
   const [focus, setFocus] = useState(copy.focusOptions[0]!);
+  const [submitting, setSubmitting] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
     if (!open) {
@@ -110,12 +107,14 @@ export function AuditDialog({ open, mode, onClose }: AuditDialogProps) {
     setFocus(copyByMode[mode].focusOptions[0]!);
   }, [open, mode]);
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (submitting) return;
     const form = new FormData(e.currentTarget);
     const name = String(form.get("name") || "").trim();
     const website = normalizeWebsite(String(form.get("website") || ""));
     const email = String(form.get("email") || "").trim();
+    const honeypot = String(form.get("company_url") || "");
     const subject = copy.subject;
     const body =
       mode === "audit"
@@ -123,14 +122,24 @@ export function AuditDialog({ open, mode, onClose }: AuditDialogProps) {
         : `Name: ${name}\nEmail: ${email}\nWhat you’re building: ${focus}${
             website ? `\nWebsite: ${website}` : ""
           }\n\n${copy.bodyLine}`;
-    const mailto = `mailto:hello@anvilrylabs.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
+    setSubmitting(true);
+    const stored = await submitLead(
+      { type: mode, name, email, website, focus, company_url: honeypot },
+      "dialog",
+    );
+    setSubmitting(false);
+
+    if (stored) {
+      onClose();
+      router.push(THANK_YOU_PATH[mode]);
+      return;
+    }
+
+    // Fallback: no lead endpoint configured or it failed. Use the mail app.
+    const mailto = buildMailto(subject, body);
     setDraft({ name, website, email, focus, body, mailto, subject });
     setCopied(false);
-    trackEvent(
-      mode === "audit" ? "audit_request_submit" : "consultation_request_submit",
-      { focus, has_website: Boolean(website) },
-    );
     window.location.href = mailto;
   }
 
@@ -300,11 +309,20 @@ export function AuditDialog({ open, mode, onClose }: AuditDialogProps) {
                     value={focus}
                     onChange={setFocus}
                   />
+                  <input
+                    type="text"
+                    name="company_url"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden"
+                  />
                   <button
                     type="submit"
-                    className="btn-heat mt-1 w-full rounded-lg px-4 py-3.5 text-sm font-semibold text-ink"
+                    disabled={submitting}
+                    className="btn-heat mt-1 w-full rounded-lg px-4 py-3.5 text-sm font-semibold text-ink disabled:opacity-70"
                   >
-                    {copy.submitLabel}
+                    {submitting ? "Sending…" : copy.submitLabel}
                   </button>
                 </form>
               )}

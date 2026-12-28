@@ -1,8 +1,9 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { CustomSelect } from "@/components/CustomSelect";
-import { trackEvent } from "@/lib/analytics";
+import { THANK_YOU_PATH, buildMailto, normalizeWebsite, submitLead } from "@/lib/lead";
 
 const fieldClass =
   "w-full rounded-lg border border-line bg-panel-muted px-3.5 py-3 text-sm text-ink outline-none transition placeholder:text-steel/80 focus:border-heat/50 focus:ring-2 focus:ring-heat/30";
@@ -29,20 +30,42 @@ export function ContactForm() {
   const [draft, setDraft] = useState<Draft | null>(null);
   const [copied, setCopied] = useState(false);
   const [interest, setInterest] = useState("Not sure yet");
+  const [submitting, setSubmitting] = useState(false);
+  const router = useRouter();
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (submitting) return;
     const form = new FormData(e.currentTarget);
     const name = String(form.get("name") || "").trim();
     const email = String(form.get("email") || "").trim();
     const about = String(form.get("about") || "").trim();
+    const website = normalizeWebsite(String(form.get("website") || ""));
     const subject = `Project enquiry from ${name || "website"}`;
-    const body = `Name: ${name}\nEmail: ${email}\nInterested in: ${interest}\n\nAbout the project:\n${about}`;
-    const mailto = `mailto:hello@anvilrylabs.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const body = `Name: ${name}\nEmail: ${email}${website ? `\nWebsite: ${website}` : ""}\nInterested in: ${interest}\n\nAbout the project:\n${about}`;
 
+    setSubmitting(true);
+    const stored = await submitLead(
+      {
+        type: "enquiry",
+        name,
+        email,
+        website,
+        focus: interest,
+        message: about,
+        company_url: String(form.get("company_url") || ""),
+      },
+      "contact_page",
+    );
+    setSubmitting(false);
+    if (stored) {
+      router.push(THANK_YOU_PATH.enquiry);
+      return;
+    }
+
+    const mailto = buildMailto(subject, body);
     setDraft({ name, email, interest, about, subject, body, mailto });
     setCopied(false);
-    trackEvent("contact_form_submit", { interest });
     window.location.href = mailto;
   }
 
@@ -123,7 +146,7 @@ export function ContactForm() {
           <input name="name" required autoComplete="name" placeholder="Your name" className={fieldClass} />
         </label>
         <label className="block">
-          <span className="mb-1.5 block text-xs font-medium text-ink-soft">Email</span>
+          <span className="mb-1.5 block text-xs font-medium text-ink-soft">Work email</span>
           <input
             name="email"
             type="email"
@@ -134,6 +157,19 @@ export function ContactForm() {
           />
         </label>
       </div>
+
+      <label className="block">
+        <span className="mb-1.5 block text-xs font-medium text-ink-soft">
+          Website <span className="text-steel">(optional)</span>
+        </span>
+        <input
+          name="website"
+          inputMode="url"
+          autoComplete="url"
+          placeholder="yourcompany.com"
+          className={fieldClass}
+        />
+      </label>
 
       <CustomSelect
         name="interest"
@@ -156,14 +192,23 @@ export function ContactForm() {
         />
       </label>
 
+      <input
+        type="text"
+        name="company_url"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hidden"
+      />
       <button
         type="submit"
-        className="btn-heat w-full rounded-lg px-4 py-3.5 text-sm font-semibold text-ink"
+        disabled={submitting}
+        className="btn-heat w-full rounded-lg px-4 py-3.5 text-sm font-semibold text-ink disabled:opacity-70"
       >
-        Send enquiry
+        {submitting ? "Sending…" : "Send enquiry"}
       </button>
       <p className="text-center text-xs text-steel">
-        Opens your email app with a prepared message. Or write us at{" "}
+        We reply within one working day. Prefer email? Write to{" "}
         <a href="mailto:hello@anvilrylabs.com" className="text-brass hover:underline">
           hello@anvilrylabs.com
         </a>

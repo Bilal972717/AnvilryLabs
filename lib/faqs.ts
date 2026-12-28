@@ -1,6 +1,8 @@
 export type FaqItem = {
   q: string;
   a: string;
+  /** Optional link rendered after the answer (not included in schema text). */
+  link?: { href: string; label: string };
 };
 
 export const homeFaqs: FaqItem[] = [
@@ -18,7 +20,8 @@ export const homeFaqs: FaqItem[] = [
   },
   {
     q: "How do you price?",
-    a: "Pricing is agreed up front. Changes are quoted before they are built, so there are no hidden costs.",
+    a: "Pricing is agreed up front. Changes are quoted before they are built, so there are no hidden costs. The pricing guide explains what moves the number.",
+    link: { href: "/pricing-guide", label: "Read the pricing guide" },
   },
   {
     q: "Who owns the code?",
@@ -30,7 +33,8 @@ export const homeFaqs: FaqItem[] = [
   },
   {
     q: "What does the free audit include?",
-    a: "A written review of speed, technical SEO and structure, with the highest-impact fixes listed first.",
+    a: "A written review of speed, technical SEO and structure, with the highest-impact fixes listed first. It arrives within 2 working days of your request.",
+    link: { href: "/free-audit", label: "How the audit works" },
   },
 ];
 

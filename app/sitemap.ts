@@ -16,11 +16,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/free-audit",
     "/pricing-guide",
     "/journal",
+    "/web-development-dubai",
+    "/mobile-app-development-dubai",
+    "/seo-company-dubai",
+    "/privacy",
+    "/terms",
   ].map((path) => ({
     url: `${siteConfig.url}${path}`,
     lastModified: new Date(),
     changeFrequency: path === "" || path === "/services" ? ("weekly" as const) : ("monthly" as const),
-    priority: path === "" ? 1 : path === "/free-audit" || path === "/services" ? 0.9 : 0.7,
+    priority:
+      path === ""
+        ? 1
+        : path === "/free-audit" || path === "/services" || path.endsWith("-dubai")
+          ? 0.9
+          : path === "/privacy" || path === "/terms"
+            ? 0.2
+            : 0.7,
   }));
 
   const services = servicePages.map((page) => ({

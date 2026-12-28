@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -9,7 +8,6 @@ import {
   Target,
   Users,
 } from "lucide-react";
-import Script from "next/script";
 import { AuditTrigger } from "@/components/AuditTrigger";
 import { ConsultationTrigger } from "@/components/ConsultationTrigger";
 import { EngagementStats } from "@/components/EngagementStats";
@@ -26,15 +24,16 @@ import {
 import { TestimonialsCarousel } from "@/components/TestimonialsCarousel";
 import { faqPageJsonLd, homeFaqs } from "@/lib/faqs";
 import { industryPages } from "@/lib/industries";
+import { pageMetadata } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Anvilry Labs — Software, properly forged.",
-  },
+export const metadata = pageMetadata({
+  title: "Anvilry Labs | Custom Software, Web & Shopify Development",
+  absoluteTitle: true,
   description:
-    "Custom software, websites, apps and SEO from Anvilry Labs. Fixed scope, named contact, free consultation and free written audit for new enquiries.",
-  alternates: { canonical: "/" },
-};
+    "Custom software development company for web, app, Shopify and WooCommerce builds, then made easy to find with SEO. Fixed scope, named contact, free written audit.",
+  path: "/",
+});
 
 const audiences = [
   {
@@ -62,6 +61,34 @@ const audiences = [
 const serviceLines = [
   {
     n: "01",
+    line: "Commerce",
+    tagline: "Shopify and WooCommerce stores that load fast and sell.",
+    href: "/services/ecommerce",
+    items: [
+      {
+        title: "Shopify development",
+        body: "Custom themes, sections and fixes for Shopify and Shopify Plus.",
+        href: "/services/shopify-development",
+      },
+      {
+        title: "WooCommerce development",
+        body: "Stores, plugin clean-ups and integrations that hold up.",
+        href: "/services/woocommerce-development",
+      },
+      {
+        title: "Shopify migration",
+        body: "Move to Shopify with products, customers and rankings intact.",
+        href: "/services/shopify-migration",
+      },
+      {
+        title: "Speed optimization",
+        body: "Core Web Vitals fixed on the pages shoppers use, proven with field data.",
+        href: "/services/shopify-speed-optimization",
+      },
+    ],
+  },
+  {
+    n: "02",
     line: "Bespoke",
     tagline: "Designed and engineered from scratch, around how you work.",
     href: "/services/bespoke-builds",
@@ -84,7 +111,7 @@ const serviceLines = [
     ],
   },
   {
-    n: "02",
+    n: "03",
     line: "Accelerated",
     tagline: "Launch in weeks without looking like everyone else.",
     href: "/services/accelerated-builds",
@@ -97,7 +124,7 @@ const serviceLines = [
     ],
   },
   {
-    n: "03",
+    n: "04",
     line: "Managed",
     tagline: "Platforms your team runs day to day, with us behind them.",
     href: "/services/managed-platforms",
@@ -107,28 +134,18 @@ const serviceLines = [
         body: "Sites your team can run, with training and support.",
         href: "/services/cms-builds",
       },
-      {
-        title: "Ecommerce stores",
-        body: "Stores built for speed, conversion and easy management.",
-        href: "/services/ecommerce",
-      },
     ],
   },
   {
-    n: "04",
+    n: "05",
     line: "Findability",
     tagline: "Being found, and knowing what it is worth.",
     href: "/services/findability",
     items: [
       {
-        title: "SEO",
-        body: "Technical audits, on-page work and content strategy.",
-        href: "/services/findability",
-      },
-      {
-        title: "Reporting",
-        body: "Monthly numbers in plain language, with next steps.",
-        href: "/services/findability",
+        title: "Ecommerce SEO",
+        body: "Technical audits, structured data and content that brings buyers.",
+        href: "/services/ecommerce-seo",
       },
     ],
   },
@@ -207,21 +224,14 @@ export default function Home() {
   return (
     <>
       <JsonLd data={faqPageJsonLd(homeFaqs)} />
-      <Script
-        src="https://www.googletagmanager.com/gtm.js?id=G-TC4CR073C0"
-        strategy="afterInteractive"
-      />
-      <Script id="gtm-datalayer" strategy="afterInteractive">
-        {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', 'G-TC4CR073C0');
-        `}
-      </Script>
-      <Script
-        src="https://www.googletagmanager.com/gtm.js?id=GTM-KRQ2SS42"
-        strategy="afterInteractive"
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+          ],
+        }}
       />
 
       {/* Hero */}
@@ -241,8 +251,13 @@ export default function Home() {
               <span className="block">Labs</span>
             </h1>
 
+            <p className="animate-rise-delay-1 mt-5 font-mono text-[11px] uppercase leading-relaxed tracking-[0.08em] text-heat-deep sm:text-xs">
+              Custom software development company · Web, app, Shopify &amp; WooCommerce development
+            </p>
+
             <p className="animate-rise-delay-2 mt-7 max-w-md text-lg leading-relaxed text-ink-soft sm:mt-8 sm:text-xl">
-              Software that holds up — then made easy to find.
+              Custom software, websites and Shopify and WooCommerce stores that
+              hold up — then made easy to find.
             </p>
 
             <div className="animate-rise-delay-3 mt-9 flex flex-wrap items-center gap-3 sm:mt-11">
@@ -355,8 +370,8 @@ launch(site).thenCare();`}</code>
                   What we build.
                 </h2>
                 <p className="mt-4 max-w-xl text-base text-steel">
-                  Four service lines, one standard. We describe the work by the
-                  outcome.
+                  Shopify, WooCommerce and four service lines, one standard. We
+                  describe the work by the outcome.
                 </p>
               </div>
               <Link
@@ -370,12 +385,15 @@ launch(site).thenCare();`}</code>
           </Reveal>
 
           <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {serviceLines.map((group, i) => (
+            {serviceLines.map((group, i) => {
+              const featured = i < 2;
+              const wide = group.items.length >= 4;
+              return (
               <Reveal
                 key={group.line}
                 delayMs={i * 80}
                 className={`surface-card group relative overflow-hidden rounded-2xl p-7 sm:p-8 ${
-                  i === 0 ? "md:col-span-3" : ""
+                  featured ? "md:col-span-3" : ""
                 }`}
               >
                 <CardAccent />
@@ -386,7 +404,7 @@ launch(site).thenCare();`}</code>
                     </p>
                     <p
                       className={`mt-3 font-display font-bold leading-snug tracking-tight text-heading ${
-                        i === 0 ? "max-w-xl text-2xl sm:text-3xl" : "text-xl"
+                        featured ? "max-w-xl text-2xl sm:text-3xl" : "text-xl"
                       }`}
                     >
                       {group.tagline}
@@ -403,12 +421,20 @@ launch(site).thenCare();`}</code>
 
                 <div className="pt-8">
                   <ul
-                    className={`grid border-t border-line ${i === 0 ? "md:grid-cols-3 md:gap-x-10" : ""}`}
+                    className={`grid border-t border-line ${
+                      featured
+                        ? wide
+                          ? "md:grid-cols-2 md:gap-x-10 lg:grid-cols-4"
+                          : "md:grid-cols-3 md:gap-x-10"
+                        : ""
+                    }`}
                   >
                     {group.items.map((item) => (
                       <li
                         key={item.title}
-                        className={`border-b border-line last:border-b-0 ${i === 0 ? "md:border-b-0" : ""}`}
+                        className={`border-b border-line last:border-b-0 ${
+                          featured ? (wide ? "lg:border-b-0" : "md:border-b-0") : ""
+                        }`}
                       >
                         <Link
                           href={item.href}
@@ -432,7 +458,8 @@ launch(site).thenCare();`}</code>
                   </ul>
                 </div>
               </Reveal>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -617,6 +644,16 @@ launch(site).thenCare();`}</code>
               body="We’ll tell you exactly how we’d approach it, with clear next steps in writing."
               location="home_final_cta"
             />
+            <p className="mt-6 text-center text-sm text-steel">
+              Want a sense of cost first?{" "}
+              <Link
+                href="/pricing-guide"
+                className="font-semibold text-brass underline decoration-heat/60 underline-offset-4 hover:text-ink"
+              >
+                See how we price projects
+              </Link>
+              .
+            </p>
           </Reveal>
         </div>
       </section>

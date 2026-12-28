@@ -5,9 +5,11 @@ import { ConsultationTrigger } from "@/components/ConsultationTrigger";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
+import { InlineAuditForm } from "@/components/InlineAuditForm";
 import { ServiceCta } from "@/components/ServiceCta";
 import {
   CheckList,
+  Eyebrow,
   LinkCard,
   NumberedRows,
   PageHero,
@@ -18,10 +20,12 @@ import {
   btnPrimary,
   btnSecondary,
 } from "@/components/site/kit";
+import { getTestimonial } from "@/lib/testimonials";
 import { faqPageJsonLd } from "@/lib/faqs";
 import { getIndustry, industrySlugs } from "@/lib/industries";
+import { pageMetadata } from "@/lib/seo";
 import { getService } from "@/lib/services";
-import { absoluteUrl, siteConfig } from "@/lib/site";
+import { siteConfig } from "@/lib/site";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -36,16 +40,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const industry = getIndustry(slug);
   if (!industry) return {};
 
-  return {
+  return pageMetadata({
     title: industry.metaTitle.replace(` · ${siteConfig.name}`, ""),
     description: industry.metaDescription,
-    alternates: { canonical: `/industries/${industry.slug}` },
-    openGraph: {
-      title: industry.metaTitle,
-      description: industry.metaDescription,
-      url: absoluteUrl(`/industries/${industry.slug}`),
-    },
-  };
+    path: `/industries/${industry.slug}`,
+    type: "website",
+  });
 }
 
 export default async function IndustryDetailPage({ params }: PageProps) {
@@ -56,6 +56,10 @@ export default async function IndustryDetailPage({ params }: PageProps) {
   const relatedServices = industry.services
     .map((serviceSlug) => getService(serviceSlug))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
+
+  const testimonial = industry.testimonialId
+    ? getTestimonial(industry.testimonialId)
+    : undefined;
 
   return (
     <>
@@ -122,6 +126,33 @@ export default async function IndustryDetailPage({ params }: PageProps) {
           </div>
         </Section>
       ) : null}
+
+      {testimonial ? (
+        <Section className="border-t border-line bg-forge-plane">
+          <Reveal>
+            <Eyebrow>From a client</Eyebrow>
+            <blockquote className="mt-4 max-w-3xl border-l-2 border-heat pl-5">
+              <p className="font-display text-xl leading-snug text-heading sm:text-2xl">
+                “{testimonial.quote}”
+              </p>
+              <footer className="mt-4 text-sm text-steel">
+                {testimonial.name} · {testimonial.meta}
+              </footer>
+            </blockquote>
+          </Reveal>
+        </Section>
+      ) : null}
+
+      <SplitSection
+        eyebrow="Free audit"
+        title="Get a free audit of your site."
+        body="A written review of speed, SEO and structure, highest-impact fixes first, within 2 working days."
+        className="border-t border-line bg-workshop"
+      >
+        <Reveal delayMs={80}>
+          <InlineAuditForm location={`industry_${industry.slug}`} />
+        </Reveal>
+      </SplitSection>
 
       <SplitSection
         eyebrow="FAQ"

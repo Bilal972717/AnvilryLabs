@@ -1,4 +1,15 @@
 import type { FaqItem } from "@/lib/faqs";
+import { commerceServicePages } from "@/lib/services-commerce";
+
+export type ServiceSection = {
+  /** Anchor id, e.g. "dubai" for /services/shopify-development#dubai. */
+  id?: string;
+  eyebrow?: string;
+  heading: string;
+  body: string[];
+  list?: string[];
+  links?: { href: string; label: string; body?: string }[];
+};
 
 export type ServicePage = {
   slug: string;
@@ -16,9 +27,25 @@ export type ServicePage = {
   faqs: FaqItem[];
   relatedArticles: string[];
   relatedServices: string[];
+  /** 2-3 sentences on who the page is for (plan template step 2). */
+  audienceDetail?: string;
+  /** Three problems we solve (plan template step 3). */
+  problems?: string[];
+  /** Testimonial id from lib/testimonials (plan template step 5). */
+  testimonialId?: string;
+  /** "From" figure or price framing (plan template step 6). Leave unset until confirmed. */
+  priceFrom?: string;
+  /** schema.org areaServed override, ISO codes. */
+  markets?: string[];
+  /**
+   * Extra content blocks shown after "who it is for": one per source
+   * platform or sub-service, a cost section with a real range, and a
+   * "will I lose SEO" answer where relevant (re-audit plan, competitor pattern).
+   */
+  sections?: ServiceSection[];
 };
 
-export const servicePages: ServicePage[] = [
+const coreServicePages: ServicePage[] = [
   {
     slug: "bespoke-builds",
     line: "Bespoke",
@@ -80,12 +107,12 @@ export const servicePages: ServicePage[] = [
     slug: "web-development",
     line: "Bespoke",
     title: "Web development",
-    metaTitle: "Web development agency · Anvilry Labs",
+    metaTitle: "Web Development Agency & Website Redesign · Anvilry Labs",
     metaDescription:
-      "Fast, secure websites designed and engineered from scratch — for businesses that need clarity, performance and room to grow.",
-    h1: "Websites that hold up under real use.",
+      "Web development agency for UK and US businesses: new websites and website redesign services, engineered from scratch with speed and SEO built in. Fixed scope.",
+    h1: "A web development agency for websites that hold up under real use.",
     intro:
-      "We design and build websites from the ground up: clear structure, strong performance and SEO built in. For companies that need more than a brochure and less than a full product platform. Scope and price are agreed before we build.",
+      "We are a web development agency that designs and builds websites from the ground up, and rebuilds the ones that no longer work: clear structure, strong performance and SEO built in. Website redesign services included, from WordPress rebuilds to full replatforms. For UK and US companies that need more than a brochure and less than a full product platform. Scope and price are agreed before we build.",
     audience: "SMBs, professional services and growing brands",
     process: [
       "Discovery and information architecture",
@@ -136,14 +163,65 @@ export const servicePages: ServicePage[] = [
   {
     slug: "app-development",
     line: "Bespoke",
-    title: "App development",
-    metaTitle: "Mobile app development agency · Anvilry Labs",
+    title: "Mobile app development",
+    metaTitle: "Mobile App Development Company: iOS & Android · Anvilry Labs",
     metaDescription:
-      "iOS and Android apps from idea to the stores — scoped clearly, demoed in milestones, handed over with ownership.",
-    h1: "Apps that ship — and stay maintainable.",
+      "Mobile app development company building iOS and Android apps from idea to the App Store and Google Play. Fixed scope, installable milestone builds, you own the code.",
+    h1: "A mobile app development company for apps that ship and stay maintainable.",
     intro:
-      "We build mobile apps for iOS and Android with the same discipline as our web work: written scope, milestone demos and a clean handover. Suited to products that need native feel, offline behaviour or store distribution. Pricing is fixed to the agreed Blueprint.",
-    audience: "Startups and product teams",
+      "We are a mobile app development company that builds iOS and Android apps with the same discipline as our web work: written scope, milestone builds you can install on your own phone, and a clean handover. Suited to products that need native feel, offline behaviour, push notifications or store distribution. Pricing is fixed to the agreed Blueprint.",
+    audience: "Startups, product teams and businesses adding an app",
+    audienceDetail:
+      "For founders turning an idea into a first release, product teams that need extra engineering capacity, and established businesses adding an app for customers or staff. Also for teams inheriting an app that has become hard to change.",
+    problems: [
+      "A quote that doubles once the build starts, because scope was never written down",
+      "An app built by a freelancer who has disappeared, with no access to the code or store accounts",
+      "Releases that break on some devices because nothing is tested before submission",
+    ],
+    sections: [
+      {
+        eyebrow: "iOS and Android",
+        heading: "Native or cross-platform?",
+        body: [
+          "Most business apps are best built once in a cross-platform framework such as React Native or Flutter, which shares one codebase across iOS and Android and cuts cost and maintenance. Native Swift and Kotlin make sense for heavy device features, demanding graphics or apps where platform feel is the product.",
+          "We recommend in writing, with the trade-offs in cost, speed and long-term maintenance, before you commit.",
+        ],
+      },
+      {
+        eyebrow: "What we build",
+        heading: "The app, and everything behind it.",
+        body: ["A store listing is only the visible part. Most projects include:"],
+        list: [
+          "iOS and Android apps with offline support and push notifications",
+          "APIs, authentication and admin dashboards for your team",
+          "Payments, subscriptions and in-app purchases",
+          "Integrations with your website, CRM or ecommerce store",
+          "Analytics, crash reporting and automated release builds",
+        ],
+      },
+      {
+        eyebrow: "Cost",
+        heading: "What moves the cost of an app.",
+        body: [
+          "The number of screens and user roles, whether you need a backend and admin tools, integrations, offline behaviour, and whether you build for one platform or two. We turn your brief into a Blueprint with a fixed price, so you know the full cost before production starts.",
+        ],
+        links: [{ href: "/pricing-guide", label: "Read the pricing guide" }],
+      },
+      {
+        eyebrow: "Dubai and the UAE",
+        heading: "Mobile app development in Dubai.",
+        body: [
+          "We build Arabic and English apps for brands in Dubai and the wider GCC, with right-to-left layouts and the payment options Gulf customers expect.",
+        ],
+        links: [
+          {
+            href: "/mobile-app-development-dubai",
+            label: "Mobile app development company in Dubai",
+            body: "Bilingual iOS and Android apps for UAE businesses.",
+          },
+        ],
+      },
+    ],
     process: [
       "Product brief and platform choice",
       "UX flows and technical Blueprint",
@@ -172,6 +250,14 @@ export const servicePages: ServicePage[] = [
     ],
     faqs: [
       {
+        q: "How much does it cost to build an app?",
+        a: "It depends on screens, user roles, backend needs, integrations and platforms. We give a fixed price after a short Blueprint, so the full cost is agreed before production.",
+      },
+      {
+        q: "How long does it take to build an app?",
+        a: "A focused first release usually takes a few months. We plan in milestones, and you install a working build at each one.",
+      },
+      {
         q: "Native or cross-platform?",
         a: "We recommend based on budget, timeline and product needs — then document the trade-offs in Blueprint.",
       },
@@ -183,6 +269,14 @@ export const servicePages: ServicePage[] = [
         q: "Can you build the backend too?",
         a: "Yes. Many app projects include API, auth and admin tools as part of the same engagement.",
       },
+      {
+        q: "Who owns the app and the store accounts?",
+        a: "You do. The code is in your repository and the App Store and Google Play listings are under your developer accounts from day one.",
+      },
+      {
+        q: "Can you take over an existing app?",
+        a: "Yes. We start with a code and release audit, then list fixes in order of risk before adding new features.",
+      },
     ],
     relatedArticles: ["how-to-brief-a-software-agency", "custom-or-template-website"],
     relatedServices: ["bespoke-builds", "custom-software", "web-development"],
@@ -191,12 +285,12 @@ export const servicePages: ServicePage[] = [
     slug: "custom-software",
     line: "Bespoke",
     title: "Custom software",
-    metaTitle: "Custom software development · Anvilry Labs",
+    metaTitle: "Custom Software Development Company · Anvilry Labs",
     metaDescription:
-      "Web apps and platforms shaped around how your business works — with clear scope, milestone demos and full ownership.",
-    h1: "Tools built for your process, not the other way round.",
+      "Custom software development company building web apps, portals and internal tools around how your business works. Clear scope, milestone demos and full ownership.",
+    h1: "A custom software development company that builds for your process, not the other way round.",
     intro:
-      "Custom software means internal tools, client portals and platforms that match how your team actually operates. We scope carefully, ship in visible milestones and leave you with code you own. Quotes are agreed before production starts.",
+      "Custom software development services for internal tools, client portals and platforms that match how your team actually operates, from startups to established operations teams. We scope carefully, ship in visible milestones and leave you with code you own. Custom software development cost is quoted as a fixed price before production starts.",
     audience: "Operations-heavy SMBs and growing companies",
     process: [
       "Map workflows and pain points",
@@ -418,14 +512,64 @@ export const servicePages: ServicePage[] = [
   {
     slug: "ecommerce",
     line: "Managed",
-    title: "Ecommerce stores",
-    metaTitle: "Ecommerce web development agency · Anvilry Labs",
+    title: "Ecommerce web design",
+    metaTitle: "Ecommerce Web Design Agency: Shopify & WooCommerce · Anvilry Labs",
     metaDescription:
-      "Stores built for speed, conversion and easy management — with clear scope, SEO basics and a handover you control.",
-    h1: "Stores that load fast and sell clearly.",
+      "Ecommerce web design and development agency for Shopify, Shopify Plus and WooCommerce stores in the UK and US. Builds, migrations, speed and SEO with fixed scope.",
+    h1: "Ecommerce web design agency for stores that need to sell more.",
     intro:
-      "We build ecommerce sites that prioritise speed, clarity and operable day-to-day management. Product structure, checkout and performance are part of the Blueprint — not afterthoughts. Pricing depends on catalogue size, integrations and customisation.",
-    audience: "Retail and product brands",
+      "We are an ecommerce web design agency for Shopify, Shopify Plus and WooCommerce. We design, build and improve stores that load fast, convert clearly and are easy for your team to run, then help them get found. Product structure, checkout and performance are part of the Blueprint, not afterthoughts. Ecommerce website development price depends on catalogue size, integrations and customisation, and is fixed before we start.",
+    audience: "Shopify and Shopify Plus brands",
+    audienceDetail:
+      "For product brands doing meaningful revenue online who need a store that keeps up: new builds, redesigns, Plus upgrades and ongoing development. We also build on WooCommerce and custom storefronts when Shopify is not the right fit.",
+    problems: [
+      "A store that looks fine on desktop but is slow and awkward on the phones most customers use",
+      "Growth ideas such as bundles, B2B pricing or new markets blocked by the current setup",
+      "An agency or freelancer relationship where you do not own the code or know what changed",
+    ],
+    testimonialId: "kelvin-shopify-uk",
+    markets: ["US", "GB", "EU"],
+    sections: [
+      {
+        eyebrow: "Commerce services",
+        heading: "Pick the job your store needs.",
+        body: [
+          "Each service has its own page with scope, process, cost and FAQs.",
+        ],
+        links: [
+          {
+            href: "/services/shopify-development",
+            label: "Shopify development",
+            body: "Shopify Plus, themes, Liquid, APIs, Recharge, Klaviyo and Matrixify.",
+          },
+          {
+            href: "/services/shopify-migration",
+            label: "Shopify migration",
+            body: "Fixed-scope moves from WooCommerce and other platforms, with redirects.",
+          },
+          {
+            href: "/services/shopify-speed-optimization",
+            label: "Shopify speed optimization",
+            body: "Core Web Vitals fixes with before and after numbers.",
+          },
+          {
+            href: "/services/ecommerce-seo",
+            label: "Ecommerce SEO",
+            body: "Technical SEO, collection and product pages, structured data.",
+          },
+          {
+            href: "/services/woocommerce-development",
+            label: "WooCommerce development",
+            body: "Builds, plugin clean-ups and integrations for WooCommerce stores.",
+          },
+          {
+            href: "/web-development-dubai",
+            label: "Ecommerce in Dubai and the UAE",
+            body: "Arabic and English stores, Gulf payments and local SEO.",
+          },
+        ],
+      },
+    ],
     process: [
       "Catalogue, checkout and ops mapping",
       "Platform and theme or custom UI decision",
@@ -465,24 +609,42 @@ export const servicePages: ServicePage[] = [
         q: "Is SEO included for products?",
         a: "Template-level SEO (titles, structure, performance) is part of the build. Ongoing content and Findability retainers are separate.",
       },
+      {
+        q: "Do we need Shopify Plus?",
+        a: "Only if you need what it adds: checkout customisation, Shopify Functions, B2B, automation with Flow or higher volume. Many brands do well on standard plans. We will tell you honestly.",
+      },
+      {
+        q: "Can you take over an existing Shopify store?",
+        a: "Yes. We start with an audit of the theme, apps and tracking, then propose fixes in priority order.",
+      },
     ],
     relatedArticles: [
+      "how-much-does-a-shopify-store-cost",
+      "shopify-vs-woocommerce",
       "ecommerce-speed-and-conversion",
-      "how-to-launch-without-losing-traffic",
     ],
-    relatedServices: ["managed-platforms", "findability", "web-development"],
+    relatedServices: ["shopify-development", "shopify-migration", "shopify-speed-optimization"],
   },
   {
     slug: "findability",
     line: "Findability",
     title: "Findability (SEO)",
-    metaTitle: "SEO services for small business · Anvilry Labs",
+    metaTitle: "SEO Services & Technical SEO Audits · Anvilry Labs",
     metaDescription:
-      "Technical SEO, on-page work and content strategy so the right people find you — with plain-language reporting.",
-    h1: "Get found by the people ready to enquire.",
+      "SEO services for service businesses and online stores: technical SEO audits, on-page work, structured data and content that brings enquiries, not just traffic.",
+    h1: "SEO that brings enquiries and buyers, not just traffic.",
     intro:
       "Findability is SEO as part of how the site is built and improved: technical foundations, on-page clarity and content that answers real questions. Aimed at businesses that want qualified enquiries, not vanity traffic. Engagements are scoped — audits, project SEO or ongoing retainers.",
-    audience: "SMBs and service businesses",
+    audience: "Ecommerce stores and service businesses",
+    audienceDetail:
+      "For Shopify and WooCommerce stores whose collection and product pages should rank but do not, and for service businesses that want enquiries from search. Best when the site is technically sound or about to be rebuilt.",
+    problems: [
+      "Collection and product pages that are not indexed, or compete with filtered duplicates",
+      "Missing product structured data, so listings show no price, stock or reviews in search",
+      "Content that targets what you call things rather than what buyers search for",
+    ],
+    testimonialId: "rc-design-ga4",
+    markets: ["US", "GB", "EU", "AE", "SA"],
     process: [
       "Technical and content baseline",
       "Keyword and intent map tied to services",
@@ -512,7 +674,11 @@ export const servicePages: ServicePage[] = [
     faqs: [
       {
         q: "What does the free audit include?",
-        a: "A short written review of speed, technical SEO and structure, with the highest-impact fixes listed first. No obligation.",
+        a: "A short written review of speed, technical SEO and structure, with the highest-impact fixes listed first, delivered within 2 working days. No obligation.",
+      },
+      {
+        q: "Do you do SEO for Shopify and WooCommerce stores?",
+        a: "Yes. Ecommerce SEO is most of our Findability work: indexing and faceted navigation, product structured data, collection page content, internal linking and speed.",
       },
       {
         q: "How soon will we rank?",
@@ -527,8 +693,13 @@ export const servicePages: ServicePage[] = [
       "technical-seo-audit-checklist",
       "core-web-vitals-for-business-owners",
     ],
-    relatedServices: ["web-development", "accelerated-builds", "ecommerce"],
+    relatedServices: ["ecommerce-seo", "shopify-speed-optimization", "shopify-migration"],
   },
+];
+
+export const servicePages: ServicePage[] = [
+  ...coreServicePages,
+  ...commerceServicePages,
 ];
 
 export function getService(slug: string) {

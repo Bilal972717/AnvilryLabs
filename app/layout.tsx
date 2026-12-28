@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@/components/Analytics";
 import { AuditProvider } from "@/components/AuditProvider";
 import { FixedAuditButton } from "@/components/FixedAuditButton";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { CookieConsent } from "@/components/CookieConsent";
 import { JsonLd } from "@/components/JsonLd";
-import { siteConfig } from "@/lib/site";
+import { siteConfig, sameAs } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 
@@ -29,10 +31,10 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Anvilry Labs — Software, properly forged.",
+    default: "Anvilry Labs | Custom Software, Web & Shopify Development",
     template: "%s · Anvilry Labs",
   },
-  description: siteConfig.description,
+  description: "Custom software development company for web, app, Shopify and WooCommerce builds, then made easy to find with SEO. Fixed scope, named contact, full ownership.",
   metadataBase: new URL(siteConfig.url),
   alternates: {
     canonical: "/",
@@ -49,8 +51,8 @@ export const metadata: Metadata = {
     apple: "/apple-icon.png",
   },
   openGraph: {
-    title: "Anvilry Labs — Software, properly forged.",
-    description: siteConfig.description,
+    title: "Anvilry Labs | Custom Software, Web & Shopify Development",
+    description: "Custom software development company for web, app, Shopify and WooCommerce builds, then made easy to find with SEO. Fixed scope, named contact, full ownership.",
     url: siteConfig.url,
     siteName: siteConfig.name,
     locale: "en_GB",
@@ -66,26 +68,52 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Anvilry Labs — Software, properly forged.",
-    description: siteConfig.description,
+    title: "Anvilry Labs | Custom Software, Web & Shopify Development",
+    description: "Custom software development company for web, app, Shopify and WooCommerce builds, then made easy to find with SEO. Fixed scope, named contact, full ownership.",
     images: ["/og-banner.jpg"],
   },
   robots: {
     index: true,
     follow: true,
   },
+  // Search Console / Bing Webmaster verification. Set the env vars to the
+  // token from each tool's "HTML tag" method (or verify via DNS instead).
+  verification: {
+    google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION }
+      : undefined,
+  },
 };
 
 const organizationLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${siteConfig.url}/#organization`,
   name: siteConfig.name,
   url: siteConfig.url,
   email: siteConfig.email,
   description: siteConfig.description,
   slogan: siteConfig.tagline,
   logo: `${siteConfig.url}/logo-primary-light.png`,
-  sameAs: siteConfig.sameAs,
+  image: `${siteConfig.url}/og-banner.jpg`,
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    email: siteConfig.email,
+    availableLanguage: ["English"],
+    areaServed: ["US", "GB", "EU", "AE", "SA"],
+  },
+  ...(sameAs.length ? { sameAs } : {}),
+};
+
+const websiteLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${siteConfig.url}/#website`,
+  name: siteConfig.name,
+  url: siteConfig.url,
+  publisher: { "@id": `${siteConfig.url}/#organization` },
 };
 
 const professionalServiceLd = {
@@ -96,13 +124,16 @@ const professionalServiceLd = {
   email: siteConfig.email,
   description: siteConfig.description,
   areaServed: ["US", "GB", "EU", "AE", "SA"],
+  parentOrganization: { "@id": `${siteConfig.url}/#organization` },
   serviceType: [
+    "Shopify development",
+    "WooCommerce development",
+    "Shopify migration",
+    "Website speed optimization",
+    "Ecommerce SEO",
     "Custom software development",
     "Web development",
     "Mobile app development",
-    "CMS website development",
-    "Ecommerce development",
-    "SEO services",
   ],
 };
 
@@ -119,6 +150,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col bg-paper font-sans text-ink">
         <JsonLd data={organizationLd} />
+        <JsonLd data={websiteLd} />
         <JsonLd data={professionalServiceLd} />
         <a
           href="#main"
@@ -134,6 +166,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <FixedAuditButton />
         </AuditProvider>
+        <Analytics />
+        <CookieConsent />
       </body>
     </html>
   );

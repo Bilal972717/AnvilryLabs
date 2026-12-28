@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
+import { InlineAuditForm } from "@/components/InlineAuditForm";
 import { ServiceCta } from "@/components/ServiceCta";
 import { Eyebrow, LinkCard, PageHero, Section } from "@/components/site/kit";
+import { faqPageJsonLd } from "@/lib/faqs";
 import { getArticle, journalSlugs } from "@/lib/journal";
+import { pageMetadata } from "@/lib/seo";
 import { getService } from "@/lib/services";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 
@@ -21,17 +24,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const article = getArticle(slug);
   if (!article) return {};
 
-  return {
+  return pageMetadata({
     title: article.metaTitle.replace(` · ${siteConfig.name}`, ""),
     description: article.metaDescription,
-    alternates: { canonical: `/journal/${article.slug}` },
-    openGraph: {
-      title: article.metaTitle,
-      description: article.metaDescription,
-      url: absoluteUrl(`/journal/${article.slug}`),
-      type: "article",
-    },
-  };
+    path: `/journal/${article.slug}`,
+    type: "article",
+  });
 }
 
 export default async function JournalArticlePage({ params }: PageProps) {
@@ -39,7 +37,9 @@ export default async function JournalArticlePage({ params }: PageProps) {
   const article = getArticle(slug);
   if (!article) notFound();
 
-  const relatedService = getService(article.serviceSlug);
+  const relatedServiceList = [article.serviceSlug, ...(article.relatedServices ?? [])]
+    .map((slug) => getService(slug))
+    .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
   const articleLd = {
     "@context": "https://schema.org",
@@ -48,22 +48,25 @@ export default async function JournalArticlePage({ params }: PageProps) {
     description: article.metaDescription,
     datePublished: article.date,
     dateModified: article.date,
-    author: {
-      "@type": "Organization",
-      name: article.author,
-      url: siteConfig.url,
-    },
+    author: { "@type": "Organization", name: article.author, url: siteConfig.url },
     publisher: {
       "@type": "Organization",
+      "@id": `${siteConfig.url}/#organization`,
       name: siteConfig.name,
       url: siteConfig.url,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteConfig.url}/logo-primary-light.png`,
+      },
     },
+    image: `${siteConfig.url}/og-banner.jpg`,
     mainEntityOfPage: absoluteUrl(`/journal/${article.slug}`),
   };
 
   return (
     <>
       <JsonLd data={articleLd} />
+      {article.faqs?.length ? <JsonLd data={faqPageJsonLd(article.faqs)} /> : null}
 
       <PageHero
         promises={false}
@@ -121,23 +124,81 @@ export default async function JournalArticlePage({ params }: PageProps) {
                       {paragraph}
                     </p>
                   ))}
+                  {section.list ? (
+                    section.ordered ? (
+                      <ol className="list-decimal space-y-2 pl-6 text-base leading-relaxed text-ink-soft marker:font-mono marker:text-sm marker:text-heat-deep sm:text-lg">
+                        {section.list.map((item) => (
+                          <li key={item.slice(0, 48)}>{item}</li>
+                        ))}
+                      </ol>
+                    ) : (
+                      <ul className="list-disc space-y-2 pl-6 text-base leading-relaxed text-ink-soft marker:text-heat-deep sm:text-lg">
+                        {section.list.map((item) => (
+                          <li key={item.slice(0, 48)}>{item}</li>
+                        ))}
+                      </ul>
+                    )
+                  ) : null}
+                  {section.after?.map((paragraph) => (
+                    <p
+                      key={paragraph.slice(0, 48)}
+                      className="text-base leading-relaxed text-ink-soft sm:text-lg"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
                 </div>
               </Reveal>
             ))}
 
-            {relatedService ? (
+            {article.faqs?.length ? (
+              <Reveal className="border-t border-line py-10">
+                <Eyebrow>FAQ</Eyebrow>
+                <h2 className="mt-2 font-display text-[27px] font-bold tracking-tight text-heading">
+                  Common questions
+                </h2>
+                <div className="mt-4 divide-y divide-line border-y border-line">
+                  {article.faqs.map((item) => (
+                    <div key={item.q} className="py-4">
+                      <h3 className="font-display text-lg font-semibold text-heading">{item.q}</h3>
+                      <p className="mt-1.5 text-base leading-relaxed text-steel">{item.a}</p>
+                    </div>
+                  ))}
+                </div>
+              </Reveal>
+            ) : null}
+
+            {relatedServiceList.length > 0 ? (
               <div className="mt-6">
-                <Eyebrow>Related service</Eyebrow>
-                <div className="mt-4 grid">
-                  <LinkCard
-                    href={`/services/${relatedService.slug}`}
-                    eyebrow={relatedService.line}
-                    title={relatedService.title}
-                    body={relatedService.audience}
-                  />
+                <Eyebrow>
+                  {relatedServiceList.length > 1 ? "Related services" : "Related service"}
+                </Eyebrow>
+                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                  {relatedServiceList.map((service) => (
+                    <LinkCard
+                      key={service.slug}
+                      href={`/services/${service.slug}`}
+                      eyebrow={service.line}
+                      title={service.title}
+                      body={service.audience}
+                      className={relatedServiceList.length === 1 ? "sm:col-span-2" : ""}
+                    />
+                  ))}
                 </div>
               </div>
             ) : null}
+
+            <Reveal className="surface-card mt-12 rounded-2xl p-6 sm:p-8">
+              <Eyebrow>Free audit</Eyebrow>
+              <h2 className="mt-2 font-display text-[27px] font-bold tracking-tight text-heading">
+                Want this checked on your own site?
+              </h2>
+              <p className="mt-2 text-base text-steel">
+                Send your URL and we will send a written audit of speed, SEO and
+                structure within 2 working days. No obligation.
+              </p>
+              <InlineAuditForm location={`journal_${article.slug}`} compact className="mt-5" />
+            </Reveal>
           </div>
         </article>
       </section>

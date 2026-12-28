@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
 import { AuditTrigger } from "@/components/AuditTrigger";
+import { BookingEmbed } from "@/components/BookingEmbed";
 import { ConsultationTrigger } from "@/components/ConsultationTrigger";
 import { Faq } from "@/components/Faq";
+import { InlineAuditForm } from "@/components/InlineAuditForm";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
 import { ServiceCta } from "@/components/ServiceCta";
@@ -13,30 +14,24 @@ import {
   Section,
   SplitSection,
   btnPrimary,
-  btnSecondary,
 } from "@/components/site/kit";
 import { faqPageJsonLd, type FaqItem } from "@/lib/faqs";
-import { absoluteUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Free website & SEO audit",
   description:
     "Claim a free written audit of your site’s speed, technical SEO and structure — with the highest-impact fixes listed first. No obligation.",
-  alternates: { canonical: "/free-audit" },
-  openGraph: {
-    title: "Free website & SEO audit · Anvilry Labs",
-    description:
-      "A short written review of speed, SEO and structure. Highest-impact fixes first. No obligation.",
-    url: absoluteUrl("/free-audit"),
-  },
-};
+  path: "/free-audit",
+});
 
 const includes = [
   "Speed and Core Web Vitals snapshot",
   "Technical SEO and indexability checks",
   "Structure and on-page priorities",
   "Highest-impact fixes listed first",
-  "Reply within one working day",
+  "Written audit within 2 working days",
+  "Optional 20-minute walkthrough call",
 ];
 
 const faqs: FaqItem[] = [
@@ -49,8 +44,8 @@ const faqs: FaqItem[] = [
     a: "No. The audit stands alone. If you want help implementing fixes, we quote that separately.",
   },
   {
-    q: "How fast do you reply?",
-    a: "Within one working day with a clear next step.",
+    q: "When will I get the audit?",
+    a: "Within 2 working days of your request. We confirm receipt straight away and reply to questions within one working day.",
   },
   {
     q: "What do you need from me?",
@@ -69,7 +64,7 @@ const steps = [
   },
   {
     title: "You get it in writing",
-    body: "A short report with the highest-impact fixes first, within one working day.",
+    body: "A short report with the highest-impact fixes first, within 2 working days.",
   },
 ];
 
@@ -86,16 +81,20 @@ export default function FreeAuditPage() {
         eyebrow="Free audit"
         title="Find out what is holding your site back."
         highlight="holding your site back."
-        lead="A short, written review of your site’s speed, SEO and structure — with the highest-impact fixes first. No obligation."
+        lead="A short, written review of your site’s speed, SEO and structure — with the highest-impact fixes first, delivered within 2 working days. No obligation."
         actions={
-          <>
-            <AuditTrigger location="free_audit_hero" className={btnPrimary}>
-              Claim my free audit
-            </AuditTrigger>
-            <ConsultationTrigger location="free_audit_hero" className={btnSecondary}>
-              Book a free consultation
-            </ConsultationTrigger>
-          </>
+          <div className="w-full">
+            <InlineAuditForm location="free_audit_hero" />
+            <div className="mt-5 flex flex-wrap items-center gap-3 text-sm text-steel">
+              <span>Rather talk first?</span>
+              <ConsultationTrigger
+                location="free_audit_hero"
+                className="font-semibold text-brass underline decoration-heat/60 underline-offset-4 hover:text-ink"
+              >
+                Book a free consultation
+              </ConsultationTrigger>
+            </div>
+          </div>
         }
         aside={
           <div className="surface-card rounded-2xl p-7">
@@ -110,7 +109,7 @@ export default function FreeAuditPage() {
       <SplitSection
         eyebrow="How it works"
         title="Three steps. No sales script."
-        body="For new enquiries from businesses that want qualified traffic, not vanity metrics."
+        body="Built for Shopify, WooCommerce and service businesses that want qualified traffic, not vanity metrics."
         action={
           <AuditTrigger location="free_audit_steps" className={btnPrimary}>
             Claim my free audit
@@ -132,6 +131,9 @@ export default function FreeAuditPage() {
 
       <Section>
         <Reveal>
+          <BookingEmbed />
+        </Reveal>
+        <Reveal className="mt-16">
           <ServiceCta
             title="Rather start with a call?"
             body="Book a free consultation, or claim the written audit."

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { FlaskConical, Hammer, PenTool } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
@@ -15,13 +14,15 @@ import {
   btnPrimary,
   btnSecondary,
 } from "@/components/site/kit";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "About",
   description:
-    "About Anvilry Labs — craftsperson care, engineer rigor, and software built to hold up then made easy to find.",
-  alternates: { canonical: "/about" },
-};
+    "About Anvilry Labs, a web, app and custom software agency: craftsperson care, engineer rigor, and software built to hold up then made easy to find.",
+  path: "/about",
+});
+
 
 const nameParts = [
   {
@@ -53,6 +54,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
+        crumbs={[{ label: "Home", href: "/" }, { label: "About" }]}
         variant="split"
         image="/hero-lab.jpg"
         chips={[
